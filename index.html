@@ -1,42 +1,770 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roadie — Your albums. Your crew. Your taste.</title>
-<meta name="description" content="Roadie is the social music curation app for people who take albums seriously. Like Letterboxd, but for music.">
-<style>
-  :root { --yellow: #FFD60A; }
-  * { box-sizing: border-box; margin: 0; }
-  body {
-    background: #000; color: #fff; min-height: 100svh;
-    display: grid; place-items: center; text-align: center;
-    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    padding: 24px;
-  }
-  .wordmark {
-    font: 700 64px/1 "Iowan Old Style", Palatino, Georgia, serif;
-    color: var(--yellow); letter-spacing: -0.02em;
-  }
-  h1 { font: 600 22px/1.4 -apple-system, BlinkMacSystemFont, sans-serif; margin-top: 20px; }
-  p  { color: rgba(235,235,245,0.6); max-width: 42ch; margin: 12px auto 0; }
-  .badge {
-    display: inline-block; margin-top: 28px; padding: 12px 22px;
-    background: var(--yellow); color: #000; border-radius: 999px;
-    font-weight: 600; font-size: 15px; text-decoration: none;
-  }
-  footer { position: fixed; bottom: 20px; left: 0; right: 0;
-    font-size: 12px; color: rgba(235,235,245,0.3); }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Roadie is the album-first music companion. Build your queue, curate your crates, share your Top 4 — and discover what your friends are spinning. No account, no server: your library lives in your iCloud.">
+    <title>Roadie — Your albums. Your crew. Your taste.</title>
+    <link rel="icon" type="image/png" href="appIcon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --yellow: #FFD60A;
+            --black: #000000;
+            --card: #0A0A0A;
+            --card-border: rgba(255,255,255,0.06);
+            --white: #FFFFFF;
+            --gray: rgb(235, 235, 245);
+            --dim: rgba(235, 235, 245, 0.5);
+            --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: var(--font);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* SKIP LINK */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 16px;
+            background: var(--yellow);
+            color: var(--black);
+            padding: 12px 24px;
+            font-weight: 700;
+            font-size: 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            z-index: 200;
+            transition: top 0.2s;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* FOCUS VISIBLE */
+        :focus-visible {
+            outline: 2px solid var(--yellow);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        nav svg { height: 22px; width: auto; }
+
+        .nav-right { display: flex; gap: 24px; align-items: center; }
+        .nav-link {
+            color: var(--dim);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-link:hover { color: var(--white); }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            background: var(--yellow);
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            border-radius: 12px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px) scale(1.02);
+            box-shadow: 0 6px 24px rgba(255,214,10,0.3);
+        }
+
+        .btn:active { transform: scale(0.98); }
+
+        .btn-lg {
+            padding: 16px 32px;
+            font-size: 16px;
+            border-radius: 16px;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 32px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-cards {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .floating-card {
+            position: absolute;
+            border-radius: 12px;
+            opacity: 0.10;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(2deg); }
+            50% { transform: translateY(-15px) rotate(-1deg); }
+            75% { transform: translateY(-40px) rotate(1.5deg); }
+        }
+
+        .hero-content { position: relative; z-index: 2; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(255,214,10,0.08);
+            border: 1px solid rgba(255,214,10,0.15);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--yellow);
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: pop 0.6s 0.2s forwards;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--yellow);
+            border-radius: 50%;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 7vw, 80px);
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 16px;
+            opacity: 0;
+            animation: pop 0.6s 0.4s forwards;
+        }
+
+        .hero h1 .yellow { color: var(--yellow); }
+
+        .hero-sub {
+            font-size: clamp(16px, 2vw, 20px);
+            color: var(--dim);
+            max-width: 480px;
+            line-height: 1.6;
+            margin: 0 auto 40px;
+            opacity: 0;
+            animation: pop 0.6s 0.6s forwards;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: pop 0.6s 0.8s forwards;
+        }
+
+        .btn-ghost {
+            background: rgba(255,255,255,0.06);
+            color: var(--white);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255,255,255,0.1);
+            box-shadow: none;
+        }
+
+        /* FEATURES GRID */
+        .features {
+            padding: 80px 32px 120px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .features-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .features-header h2 {
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .features-header p {
+            font-size: 17px;
+            color: var(--dim);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 32px 32px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            cursor: default;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255,214,10,0.2);
+            box-shadow: 0 12px 48px rgba(255,214,10,0.10);
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,214,10,0.3), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .feature-card:hover::after { opacity: 1; }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255,214,10,0.08);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--yellow);
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--gray);
+        }
+
+        .feature-card .phone-mini {
+            margin-top: 28px;
+            width: 100%;
+            min-height: 200px;
+            height: auto;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            overflow: hidden;
+            padding: 16px;
+        }
+
+        .mini-header {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--yellow);
+            margin-bottom: 12px;
+        }
+
+        .mini-row {
+            display: flex; gap: 8px; margin-bottom: 8px; align-items: center;
+        }
+        .mini-thumb { width: 40px; height: 40px; background: rgba(255,214,10,0.08); border-radius: 4px; flex-shrink: 0; }
+        .mini-lines { display: flex; flex-direction: column; gap: 4px; }
+        .mini-l1 { width: 90px; height: 8px; background: rgba(255,255,255,0.12); border-radius: 2px; }
+        .mini-l2 { width: 60px; height: 6px; background: rgba(255,255,255,0.06); border-radius: 2px; }
+
+        .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .mini-grid-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, rgba(255,214,10,0.1), rgba(255,214,10,0.03));
+            border-radius: 6px;
+        }
+
+        .mini-avatar { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,214,10,0.08); flex-shrink: 0; }
+
+        /* TAGLINE BAND */
+        .tagline-band {
+            padding: 100px 32px;
+            text-align: center;
+            position: relative;
+        }
+
+        .tagline-band::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 15%; right: 15%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,214,10,0.2), transparent);
+        }
+
+        .tagline-band h2 {
+            font-size: clamp(24px, 3.5vw, 40px);
+            font-weight: 700;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.4;
+        }
+
+        .tagline-band h2 strong { color: var(--white); }
+        .tagline-band h2 .y { color: var(--yellow); }
+
+        /* CTA SECTION */
+        .cta-section {
+            padding: 120px 32px;
+            text-align: center;
+        }
+
+        .cta-card {
+            max-width: 640px;
+            margin: 0 auto;
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 64px 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-card::before {
+            content: '';
+            position: absolute;
+            top: -100px; left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 200px;
+            background: radial-gradient(ellipse, rgba(255,214,10,0.1), transparent 70%);
+        }
+
+        .cta-card .app-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 16px;
+            margin: 0 auto 24px;
+            overflow: hidden;
+        }
+
+        .cta-card .app-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cta-card h2 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .cta-card p {
+            font-size: 16px;
+            color: var(--dim);
+            margin-bottom: 32px;
+        }
+
+        .cta-card .platforms {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--dim);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 40px 32px;
+            border-top: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer svg { height: 16px; opacity: 0.3; }
+        footer p { font-size: 13px; color: var(--dim); }
+
+        /* ANIMATIONS */
+        @keyframes pop {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger children */
+        .reveal-stagger .feature-card {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .reveal-stagger.visible .feature-card:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0s; }
+        .reveal-stagger.visible .feature-card:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.1s; }
+        .reveal-stagger.visible .feature-card:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.2s; }
+        .reveal-stagger.visible .feature-card:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.3s; }
+
+        /* MOBILE STICKY CTA */
+        .mobile-cta-bar {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 12px 20px;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--card-border);
+            z-index: 100;
+        }
+
+        .mobile-cta-bar .btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* REDUCED MOTION */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+            .reveal-stagger .feature-card {
+                opacity: 1;
+                transform: none;
+            }
+
+            .hero-badge,
+            .hero h1,
+            .hero-sub,
+            .hero-cta {
+                opacity: 1;
+                transform: none;
+            }
+
+            .floating-card {
+                animation: none;
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav { padding: 16px 20px; }
+            .nav-link { display: none; }
+            .hero { padding: 100px 20px 60px; }
+            .features { padding: 60px 20px 80px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .feature-card { padding: 32px 24px; }
+            .tagline-band { padding: 80px 20px; }
+            .cta-section { padding: 80px 20px; }
+            .cta-card { padding: 48px 28px; }
+            footer { padding: 32px 20px; flex-direction: column; gap: 12px; }
+            .mobile-cta-bar { display: block; }
+        }
+    </style>
 </head>
 <body>
-<main>
-  <div class="wordmark">roadie</div>
-  <h1>Your albums. Your crew. Your taste.</h1>
-  <p>The social music curation app for people who take albums seriously — like Letterboxd, but for music.</p>
-  <p>On TestFlight now. App Store soon.</p>
-  <!-- Swap in the chosen landing design (Editorial / Stage / Record Shop) from the app repo's site/ folder -->
-</main>
-<footer>© 2026 Roadie</footer>
+
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <!-- NAV -->
+    <nav aria-label="Main navigation">
+        <svg viewBox="0 0 299 78" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Roadie" role="img">
+            <path d="M264.802 58.5183C266.202 64.8202 271.204 69.2216 277.706 69.2216C283.107 69.2216 287.209 66.8208 291.21 63.2197C292.61 62.0193 293.31 61.019 295.311 61.019C296.712 61.019 298.212 62.2194 298.212 63.7199C298.212 67.321 292.81 71.5223 290.109 73.0227C284.908 76.1237 279.706 77.224 273.504 77.224C259.9 77.224 246.596 68.3213 246.596 53.6167C246.596 36.8116 261.101 26.8085 276.705 26.8085C285.608 26.8085 297.212 30.9097 297.212 41.413C297.212 48.8153 290.109 55.9175 264.802 58.5183ZM263.901 51.8162C270.503 51.316 281.607 48.6152 281.607 40.3126C281.607 36.5115 279.606 33.8106 275.605 33.8106C267.202 33.8106 263.401 44.814 263.901 51.8162Z" fill="#FFD60A"/>
+            <path d="M230.811 21.1063C226.409 21.1063 221.308 18.5055 221.308 13.604C221.308 8.30237 226.209 5.20142 231.011 5.20142C235.912 5.20142 240.814 7.80222 240.814 13.2039C240.814 18.4055 235.312 21.1063 230.811 21.1063ZM224.309 62.219V47.4144C224.309 38.5117 223.909 37.9115 221.108 36.311C219.907 35.6108 218.607 35.1107 218.607 33.5102C218.607 31.7096 219.907 30.9094 223.408 29.909C227.71 28.7087 233.411 26.8081 236.512 26.8081C240.514 26.8081 240.614 32.5098 240.614 36.6111V62.219C240.614 67.1205 240.614 68.3209 242.114 69.4212C243.715 70.1215 244.615 70.8217 244.615 72.5222C244.615 75.6232 242.114 75.7232 239.913 75.7232H225.009C222.808 75.7232 220.307 75.6232 220.307 72.5222C220.307 70.8217 221.208 70.1215 222.808 69.4212C224.309 68.3209 224.309 67.1205 224.309 62.219Z" fill="#FFD60A"/>
+            <path d="M195.588 30.1093V20.6064C195.588 11.7036 195.188 11.1034 192.387 9.50293C191.187 8.80272 189.886 8.30256 189.886 6.70207C189.886 4.90152 191.187 4.10127 194.688 3.10096C198.989 1.90059 204.691 0 207.792 0C211.793 0 211.893 5.70176 211.893 9.80303V62.0191C211.893 67.1207 212.293 68.3211 214.594 69.4214C215.994 70.1217 217.095 70.8219 217.095 72.5224C217.095 75.6234 213.994 75.7234 211.693 75.7234H201.49C196.288 75.7234 196.288 74.0229 196.288 69.5215C192.887 75.2232 187.686 77.2238 181.584 77.2238C167.98 77.2238 158.377 66.3205 158.377 52.8163C158.377 38.1118 169.18 26.8083 183.885 26.8083C188.386 26.8083 191.687 27.9086 195.588 30.1093ZM195.588 57.9179V44.5137C195.588 41.8129 195.388 39.3121 193.487 37.1115C191.887 35.2109 189.386 34.1105 186.885 34.1105C177.983 34.1105 175.682 45.0139 175.682 52.1161C175.682 59.0182 177.583 69.2214 186.385 69.2214C189.486 69.2214 192.387 67.6209 194.088 65.0201C195.488 62.7194 195.588 60.5187 195.588 57.9179Z" fill="#FFD60A"/>
+            <path d="M152.067 46.2145V62.0193C152.067 66.7208 152.167 68.1212 153.967 69.0215C156.168 70.1218 157.268 70.8221 157.268 72.5226C157.268 75.7236 154.267 75.7236 151.867 75.7236H141.463C136.462 75.7236 136.462 74.0231 136.462 69.5217C133.061 75.1234 127.059 77.224 120.957 77.224C111.554 77.224 102.952 72.0224 102.952 61.7193C102.952 47.5149 120.957 44.0138 131.961 44.0138H135.362C135.362 38.0119 132.461 33.5105 126.059 33.5105C119.957 33.5105 119.057 39.9125 112.755 39.9125C109.854 39.9125 106.553 38.6121 106.553 35.111C106.553 28.1089 122.358 26.8085 127.259 26.8085C144.664 26.8085 152.067 34.5108 152.067 46.2145ZM135.862 50.3157H134.061C126.959 50.3157 119.757 53.8168 119.757 61.8193C119.757 65.6205 121.957 69.0215 126.059 69.0215C129.36 69.0215 131.961 66.9209 133.761 64.22C135.862 60.819 135.862 60.7189 135.862 50.3157Z" fill="#FFD60A"/>
+            <path d="M71.3301 77.224C54.825 77.224 43.0214 67.1209 43.0214 52.2163C43.0214 39.9125 53.4246 26.8085 72.2304 26.8085C86.3347 26.8085 99.9389 36.7115 99.9389 51.7162C99.9389 67.421 85.8346 77.224 71.3301 77.224ZM71.4301 70.2219C81.4332 70.2219 82.7336 58.8184 82.7336 51.0159C82.7336 43.8137 80.5329 33.9107 71.6302 33.9107C62.5274 33.9107 60.2267 44.1138 60.2267 51.5161C60.2267 59.0184 61.8272 70.2219 71.4301 70.2219Z" fill="#FFD60A"/>
+            <path d="M6.90216 62.2194V43.9138C6.90216 41.513 5.90182 39.0122 2.70083 37.5118C1.20037 36.8116 0 36.0113 0 34.2108C0 31.71 3.00095 30.5096 4.90154 29.7094C7.00219 28.9091 13.2041 26.8085 15.4048 26.8085C18.5057 26.8085 20.5063 29.9094 21.1065 37.2117C23.5073 32.3102 28.4088 26.8085 34.2106 26.8085C38.5119 26.8085 41.7129 29.9094 41.7129 34.2108C41.7129 37.3117 39.9124 41.1129 36.4113 41.1129C33.8105 41.1129 31.8098 39.8125 29.7092 39.8125C27.6085 39.8125 23.2072 42.2132 23.2072 54.317V62.2194C23.2072 67.521 23.2072 68.1212 25.908 69.5217C27.2084 70.2219 28.3087 70.9221 28.3087 72.5226C28.3087 75.7236 25.3078 75.7236 22.9071 75.7236H7.20223C4.80149 75.7236 1.80057 75.7236 1.80057 72.5226C1.80057 70.9221 2.90093 70.2219 4.20133 69.5217C6.50204 68.3213 6.90216 67.9212 6.90216 62.2194Z" fill="#FFD60A"/>
+        </svg>
+        <div class="nav-right">
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#download" class="btn">Download</a>
+        </div>
+    </nav>
+
+    <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" aria-label="Introduction">
+        <div class="hero-bg-cards" aria-hidden="true">
+            <div class="floating-card" style="width: 120px; height: 120px; background: rgba(255,214,10,0.06); top: 15%; left: 8%; animation-delay: 0s;"></div>
+            <div class="floating-card" style="width: 90px; height: 90px; background: rgba(255,214,10,0.04); top: 25%; right: 12%; animation-delay: -5s;"></div>
+            <div class="floating-card" style="width: 140px; height: 140px; background: rgba(255,214,10,0.05); bottom: 20%; left: 15%; animation-delay: -10s;"></div>
+            <div class="floating-card" style="width: 100px; height: 100px; background: rgba(255,214,10,0.03); bottom: 30%; right: 8%; animation-delay: -15s;"></div>
+            <div class="floating-card" style="width: 80px; height: 80px; background: rgba(255,214,10,0.04); top: 40%; left: 45%; animation-delay: -7s;"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-badge">In beta on iPhone — TestFlight open</div>
+            <h1>Track it.<br>Crate it.<br><span class="yellow">Share it.</span></h1>
+            <p class="hero-sub">The album-first music companion. Build your queue, curate your crates, show the world your Top 4.</p>
+            <div class="hero-cta">
+                <a href="#download" class="btn btn-lg">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                    Get Roadie
+                </a>
+                <a href="#features" class="btn btn-lg btn-ghost">See Features</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="features" aria-label="Features">
+        <div class="features-header reveal">
+            <h2>Everything you need to<br>live with music</h2>
+            <p>Four features. Zero algorithms.</p>
+        </div>
+
+        <div class="features-grid reveal-stagger">
+
+            <!-- UP NEXT -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                </div>
+                <h3>Up Next</h3>
+                <p>Your active listening queue. Add albums you want to spin — no algorithmic noise, just your picks.</p>
+                <div class="phone-mini">
+                    <div class="mini-header">Up Next</div>
+                    <div class="mini-row"><div class="mini-thumb"></div><div class="mini-lines"><div class="mini-l1"></div><div class="mini-l2"></div></div></div>
+                    <div class="mini-row"><div class="mini-thumb"></div><div class="mini-lines"><div class="mini-l1"></div><div class="mini-l2"></div></div></div>
+                    <div class="mini-row"><div class="mini-thumb"></div><div class="mini-lines"><div class="mini-l1"></div><div class="mini-l2"></div></div></div>
+                </div>
+            </div>
+
+            <!-- CRATES -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                </div>
+                <h3>Crates</h3>
+                <p>Organize albums by mood, genre, season — whatever moves you. Like digging through bins at a record shop. And when a friend’s crate is that good? Steal it — one tap lifts the whole thing into your library.</p>
+                <div class="phone-mini">
+                    <div class="mini-header">Crates</div>
+                    <div class="mini-grid">
+                        <div class="mini-grid-item"></div><div class="mini-grid-item"></div>
+                        <div class="mini-grid-item"></div><div class="mini-grid-item"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TOP 4 -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <h3>Top 4</h3>
+                <p>Four albums that define your taste. Your musical identity card — pin what matters and wear it proud.</p>
+                <div class="phone-mini">
+                    <div class="mini-header">Your Top 4</div>
+                    <div class="mini-grid">
+                        <div class="mini-grid-item" style="background: linear-gradient(135deg, rgba(255,214,10,0.18), rgba(255,214,10,0.05));"></div>
+                        <div class="mini-grid-item" style="background: linear-gradient(135deg, rgba(255,214,10,0.14), rgba(255,214,10,0.04));"></div>
+                        <div class="mini-grid-item" style="background: linear-gradient(135deg, rgba(255,214,10,0.1), rgba(255,214,10,0.03));"></div>
+                        <div class="mini-grid-item" style="background: linear-gradient(135deg, rgba(255,214,10,0.08), rgba(255,214,10,0.02));"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROAD CREW -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                </div>
+                <h3>Road Crew</h3>
+                <p>See what your friends are spinning. Follow people, not playlists. Discover through trust, not trends.</p>
+                <div class="phone-mini">
+                    <div class="mini-header">Road Crew</div>
+                    <div class="mini-row"><div class="mini-avatar"></div><div class="mini-lines"><div class="mini-l1" style="width: 70px;"></div><div class="mini-l2" style="width: 45px;"></div></div></div>
+                    <div class="mini-grid" style="margin-top: 8px;">
+                        <div class="mini-grid-item" style="height: 42px; aspect-ratio: auto;"></div>
+                        <div class="mini-grid-item" style="height: 42px; aspect-ratio: auto;"></div>
+                        <div class="mini-grid-item" style="height: 42px; aspect-ratio: auto;"></div>
+                        <div class="mini-grid-item" style="height: 42px; aspect-ratio: auto;"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PRIVACY + PRO -->
+    <section class="features" id="privacy" aria-label="Privacy and pricing">
+        <div class="features-header reveal">
+            <h2>No account. No server.<br>No catch.</h2>
+            <p>The boring reasons Roadie is different.</p>
+        </div>
+        <div class="features-grid reveal-stagger">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </div>
+                <h3>Private by design</h3>
+                <p>No login. No password. No tracking. Your library lives in your own iCloud — Roadie doesn’t run a server, so your listening history isn’t sitting on one. What you choose to share with your crew is exactly what they see, and nothing more.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20"/></svg>
+                </div>
+                <h3>Free now. Pro later.</h3>
+                <p>Everything you see today is free — and stays free. Down the track, Roadie Pro adds the power-user extras: unlimited crates, listening stats, library export. Your Top 4, your crew, and sharing will never sit behind a paywall.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAGLINE -->
+    <section class="tagline-band reveal" aria-label="About Roadie">
+        <h2><strong>Letterboxd for music.</strong><br>Track what you listen to. Curate what matters.<br>Show the world <span class="y">your sound.</span></h2>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section reveal" id="download" aria-label="Download">
+        <div class="cta-card">
+            <div class="app-icon">
+                <img src="appIcon.png" alt="Roadie app icon">
+            </div>
+            <h2>Get Roadie</h2>
+            <p>Roadie is in open beta. The App Store release lands later this year — beta listeners keep everything.</p>
+            <!-- TODO(terry): paste the public TestFlight link below -->
+            <a href="#" class="btn btn-lg">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                Join the TestFlight beta
+            </a>
+            <div class="platforms">iPhone &bull; iOS 18+ &bull; Free in beta</div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- MOBILE STICKY CTA -->
+    <div class="mobile-cta-bar">
+        <a href="#download" class="btn btn-lg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            Get Roadie
+        </a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <svg viewBox="0 0 299 78" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M264.802 58.5183C266.202 64.8202 271.204 69.2216 277.706 69.2216C283.107 69.2216 287.209 66.8208 291.21 63.2197C292.61 62.0193 293.31 61.019 295.311 61.019C296.712 61.019 298.212 62.2194 298.212 63.7199C298.212 67.321 292.81 71.5223 290.109 73.0227C284.908 76.1237 279.706 77.224 273.504 77.224C259.9 77.224 246.596 68.3213 246.596 53.6167C246.596 36.8116 261.101 26.8085 276.705 26.8085C285.608 26.8085 297.212 30.9097 297.212 41.413C297.212 48.8153 290.109 55.9175 264.802 58.5183ZM263.901 51.8162C270.503 51.316 281.607 48.6152 281.607 40.3126C281.607 36.5115 279.606 33.8106 275.605 33.8106C267.202 33.8106 263.401 44.814 263.901 51.8162Z" fill="#FFD60A"/>
+            <path d="M230.811 21.1063C226.409 21.1063 221.308 18.5055 221.308 13.604C221.308 8.30237 226.209 5.20142 231.011 5.20142C235.912 5.20142 240.814 7.80222 240.814 13.2039C240.814 18.4055 235.312 21.1063 230.811 21.1063ZM224.309 62.219V47.4144C224.309 38.5117 223.909 37.9115 221.108 36.311C219.907 35.6108 218.607 35.1107 218.607 33.5102C218.607 31.7096 219.907 30.9094 223.408 29.909C227.71 28.7087 233.411 26.8081 236.512 26.8081C240.514 26.8081 240.614 32.5098 240.614 36.6111V62.219C240.614 67.1205 240.614 68.3209 242.114 69.4212C243.715 70.1215 244.615 70.8217 244.615 72.5222C244.615 75.6232 242.114 75.7232 239.913 75.7232H225.009C222.808 75.7232 220.307 75.6232 220.307 72.5222C220.307 70.8217 221.208 70.1215 222.808 69.4212C224.309 68.3209 224.309 67.1205 224.309 62.219Z" fill="#FFD60A"/>
+            <path d="M195.588 30.1093V20.6064C195.588 11.7036 195.188 11.1034 192.387 9.50293C191.187 8.80272 189.886 8.30256 189.886 6.70207C189.886 4.90152 191.187 4.10127 194.688 3.10096C198.989 1.90059 204.691 0 207.792 0C211.793 0 211.893 5.70176 211.893 9.80303V62.0191C211.893 67.1207 212.293 68.3211 214.594 69.4214C215.994 70.1217 217.095 70.8219 217.095 72.5224C217.095 75.6234 213.994 75.7234 211.693 75.7234H201.49C196.288 75.7234 196.288 74.0229 196.288 69.5215C192.887 75.2232 187.686 77.2238 181.584 77.2238C167.98 77.2238 158.377 66.3205 158.377 52.8163C158.377 38.1118 169.18 26.8083 183.885 26.8083C188.386 26.8083 191.687 27.9086 195.588 30.1093ZM195.588 57.9179V44.5137C195.588 41.8129 195.388 39.3121 193.487 37.1115C191.887 35.2109 189.386 34.1105 186.885 34.1105C177.983 34.1105 175.682 45.0139 175.682 52.1161C175.682 59.0182 177.583 69.2214 186.385 69.2214C189.486 69.2214 192.387 67.6209 194.088 65.0201C195.488 62.7194 195.588 60.5187 195.588 57.9179Z" fill="#FFD60A"/>
+            <path d="M152.067 46.2145V62.0193C152.067 66.7208 152.167 68.1212 153.967 69.0215C156.168 70.1218 157.268 70.8221 157.268 72.5226C157.268 75.7236 154.267 75.7236 151.867 75.7236H141.463C136.462 75.7236 136.462 74.0231 136.462 69.5217C133.061 75.1234 127.059 77.224 120.957 77.224C111.554 77.224 102.952 72.0224 102.952 61.7193C102.952 47.5149 120.957 44.0138 131.961 44.0138H135.362C135.362 38.0119 132.461 33.5105 126.059 33.5105C119.957 33.5105 119.057 39.9125 112.755 39.9125C109.854 39.9125 106.553 38.6121 106.553 35.111C106.553 28.1089 122.358 26.8085 127.259 26.8085C144.664 26.8085 152.067 34.5108 152.067 46.2145ZM135.862 50.3157H134.061C126.959 50.3157 119.757 53.8168 119.757 61.8193C119.757 65.6205 121.957 69.0215 126.059 69.0215C129.36 69.0215 131.961 66.9209 133.761 64.22C135.862 60.819 135.862 60.7189 135.862 50.3157Z" fill="#FFD60A"/>
+            <path d="M71.3301 77.224C54.825 77.224 43.0214 67.1209 43.0214 52.2163C43.0214 39.9125 53.4246 26.8085 72.2304 26.8085C86.3347 26.8085 99.9389 36.7115 99.9389 51.7162C99.9389 67.421 85.8346 77.224 71.3301 77.224ZM71.4301 70.2219C81.4332 70.2219 82.7336 58.8184 82.7336 51.0159C82.7336 43.8137 80.5329 33.9107 71.6302 33.9107C62.5274 33.9107 60.2267 44.1138 60.2267 51.5161C60.2267 59.0184 61.8272 70.2219 71.4301 70.2219Z" fill="#FFD60A"/>
+            <path d="M6.90216 62.2194V43.9138C6.90216 41.513 5.90182 39.0122 2.70083 37.5118C1.20037 36.8116 0 36.0113 0 34.2108C0 31.71 3.00095 30.5096 4.90154 29.7094C7.00219 28.9091 13.2041 26.8085 15.4048 26.8085C18.5057 26.8085 20.5063 29.9094 21.1065 37.2117C23.5073 32.3102 28.4088 26.8085 34.2106 26.8085C38.5119 26.8085 41.7129 29.9094 41.7129 34.2108C41.7129 37.3117 39.9124 41.1129 36.4113 41.1129C33.8105 41.1129 31.8098 39.8125 29.7092 39.8125C27.6085 39.8125 23.2072 42.2132 23.2072 54.317V62.2194C23.2072 67.521 23.2072 68.1212 25.908 69.5217C27.2084 70.2219 28.3087 70.9221 28.3087 72.5226C28.3087 75.7236 25.3078 75.7236 22.9071 75.7236H7.20223C4.80149 75.7236 1.80057 75.7236 1.80057 72.5226C1.80057 70.9221 2.90093 70.2219 4.20133 69.5217C6.50204 68.3213 6.90216 67.9212 6.90216 62.2194Z" fill="#FFD60A"/>
+        </svg>
+        <p>&copy; 2026 Roadie. Made for music lovers.</p>
+    </footer>
+
+    <script>
+        // Check reduced motion preference
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Scroll reveal
+        const reveals = document.querySelectorAll('.reveal, .reveal-stagger');
+
+        if (prefersReducedMotion) {
+            // Immediately show all reveal elements
+            reveals.forEach(el => el.classList.add('visible'));
+        } else {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.15 });
+            reveals.forEach(el => observer.observe(el));
+        }
+
+        // No tilt effect — removed to avoid affordance mismatch with cursor: default.
+        // Hover lift + glow are handled purely in CSS.
+
+        // Throttled mousemove handler placeholder (no mousemove handlers remain after tilt removal)
+    </script>
+
 </body>
 </html>
