@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["5DB2W8GSC2.com.terrygillespie.roadie"],
+        "components": [
+          { "/": "/crew/*", "comment": "Crew invite links open the app" }
+        ]
+      }
+    ]
+  },
+  "appclips": {
+    "apps": ["5DB2W8GSC2.com.terrygillespie.roadie.Clip"]
+  }
+}
