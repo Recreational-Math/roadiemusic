@@ -1146,6 +1146,12 @@
             transition: transform 0.25s;
         }
 
+        /* iPad and iPhone Duo card: real screenshots that follow the page's theme. */
+        .dev-shots { display: grid; gap: 18px; margin-top: auto; padding-top: 8px; }
+        .dev-shot { margin: 0; }
+        .dev-shot img { display: block; width: 100%; height: auto; border-radius: 14px;
+            border: 1px solid var(--line); box-shadow: 0 18px 40px rgb(0 0 0 / .22); background: var(--surface); }
+        .dev-shot figcaption { margin-top: 8px; font-size: 12px; color: var(--dim); text-align: center; }
         .mobile-cta-bar .btn { width: 100%; justify-content: center; }
         /* Apple's official App Store badge (images/badges, from Apple's marketing tools):
            black on light appearances, white on dark; never recoloured. */
@@ -1501,48 +1507,19 @@
                 </div>
                 <h3>iPad and iPhone Duo</h3>
                 <p>Roadie now runs natively on iPad, with a sidebar for your crates and keyboard shortcuts. On iPhone Duo it works folded, open or half open, with screens split around the&nbsp;fold.</p>
-                <div class="phone-mini" aria-hidden="true">
-                    <div class="mk-devices">
-                        <figure class="mk-device ipad">
-                            <div class="mk-ipad">
-                                <div class="mk-side">
-                                    <div class="mk-side-top"><span>Edit</span><i></i></div>
-                                    <ul><li class="on">Up Next</li><li>Road Crew</li><li>Profile</li><li>Add</li></ul>
-                                    <div class="cap">Crates</div>
-                                    <ul><li>Sunday Morning</li><li>Loud</li><li class="ink">+ New crate</li></ul>
-                                </div>
-                                <div class="mk-main">
-                                    <div class="mk-nav"><svg class="mk-wm" viewBox="0 0 299 78"><use href="#wm"/></svg><svg class="mk-ic"><use href="#ic-search"/></svg><span class="mk-sp"></span><svg class="mk-ic"><use href="#ic-list"/></svg><svg class="mk-ic"><use href="#ic-more"/></svg></div>
-                                    <div class="mk-grid6">
-                                        <i class="cv" data-k="u1" style="--cover: url(images/covers/in-rainbows.jpg)"></i><i class="cv" data-k="u2" style="--cover: url(images/covers/blue-rev.jpg)"></i><i class="cv" data-k="u3" style="--cover: url(images/covers/currents.jpg)"></i><i class="cv" data-k="u4" style="--cover: url(images/covers/jubilee.jpg)"></i><i class="cv" data-k="u5" style="--cover: url(images/covers/swim.jpg)"></i><i class="cv" data-k="u6" style="--cover: url(images/covers/in-colour.jpg)"></i>
-                                        <i class="cv" data-k="u7" style="--cover: url(images/covers/souvlaki.jpg)"></i><i class="cv" data-k="u8" style="--cover: url(images/covers/discovery.jpg)"></i><i class="cv" data-k="u9" style="--cover: url(images/covers/loveless.jpg)"></i><i class="cv" data-k="u10" style="--cover: url(images/covers/merriweather.jpg)"></i><i class="cv" data-k="u11" style="--cover: url(images/covers/lonerism.jpg)"></i><i class="cv" data-k="u12" style="--cover: url(images/covers/yo-la-tengo.jpg)"></i>
-                                    </div>
-                                    <div class="mk-crates">
-                                        <div class="mk-crate"><div class="mk-mosaic"><i class="cv" data-k="u1" style="--cover: url(images/covers/in-rainbows.jpg)"></i><i class="cv" data-k="u2" style="--cover: url(images/covers/blue-rev.jpg)"></i><i class="cv" data-k="u3" style="--cover: url(images/covers/currents.jpg)"></i><i class="cv" data-k="u4" style="--cover: url(images/covers/jubilee.jpg)"></i></div><b>Sunday Morning</b><small>4 albums</small></div>
-                                        <div class="mk-crate"><div class="mk-mosaic"><i class="cv" data-k="u5" style="--cover: url(images/covers/swim.jpg)"></i><i class="cv" data-k="u6" style="--cover: url(images/covers/in-colour.jpg)"></i><i class="cv" data-k="u7" style="--cover: url(images/covers/souvlaki.jpg)"></i><i class="mk-empty"></i></div><b>Loud</b><small>3 albums</small></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <figcaption>iPad, with the sidebar</figcaption>
-                        </figure>
-                        <figure class="mk-device duo">
-                            <div class="mk-duo">
-                                <div class="mk-pane">
-                                    <div class="mk-nav"><svg class="mk-wm" viewBox="0 0 299 78"><use href="#wm"/></svg><svg class="mk-ic"><use href="#ic-search"/></svg></div>
-                                    <div class="mk-grid2">
-                                        <i class="cv" data-k="u1" style="--cover: url(images/covers/in-rainbows.jpg)"></i><i class="cv" data-k="u2" style="--cover: url(images/covers/blue-rev.jpg)"></i><i class="cv" data-k="u3" style="--cover: url(images/covers/currents.jpg)"></i><i class="cv" data-k="u4" style="--cover: url(images/covers/jubilee.jpg)"></i><i class="cv" data-k="u5" style="--cover: url(images/covers/swim.jpg)"></i><i class="cv" data-k="u6" style="--cover: url(images/covers/in-colour.jpg)"></i>
-                                    </div>
-                                </div>
-                                <div class="mk-pane right">
-                                    <div class="mk-row"><span>Crates</span><span class="mk-plus" style="font-size: 1.6em">+</span></div>
-                                    <div class="mk-crate"><div class="mk-mosaic"><i class="cv" data-k="u1" style="--cover: url(images/covers/in-rainbows.jpg)"></i><i class="cv" data-k="u2" style="--cover: url(images/covers/blue-rev.jpg)"></i><i class="cv" data-k="u3" style="--cover: url(images/covers/currents.jpg)"></i><i class="cv" data-k="u4" style="--cover: url(images/covers/jubilee.jpg)"></i></div><b>Sunday Morning</b><small>4 albums</small></div>
-                                </div>
-                                <div class="mk-rail"><i></i><i></i><i></i><i></i></div>
-                            </div>
-                            <figcaption>iPhone Duo, open</figcaption>
-                        </figure>
-                    </div>
+                <div class="dev-shots">
+                    <figure class="dev-shot">
+                        <img src="images/screens/roadie-dark-ipadland.jpg" data-shot="ipadland" width="1000" height="750" loading="lazy" decoding="async"
+                             alt="Roadie on iPad in landscape: the sidebar with Up Next, Road Crew, Profile, Add and your crates, beside a grid of album covers.">
+                        <figcaption>iPad, with the sidebar</figcaption>
+                    </figure>
+                    <figure class="dev-shot">
+                        <img src="images/screens/roadie-dark-duo.jpg" data-shot="duo" width="1000" height="703" loading="lazy" decoding="async"
+                             alt="Roadie on iPhone Duo, half open: album covers on one side of the fold, your crates on the other.">
+                        <figcaption>iPhone Duo, half open</figcaption>
+                    </figure>
                 </div>
+                <script>window.RoadieTheme && RoadieTheme.syncShots();</script>
             </div>
 
             <!-- ACCESSIBILITY -->
