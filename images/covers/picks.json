@@ -2,11 +2,6 @@
  "source": "Hand-picked indie, alternative and electronic albums; artwork from Apple Music",
  "albums": [
   {
-   "title": "Dragon New Warm Mountain I Believe In You",
-   "artist": "Big Thief",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/14/c8/ea/14c8ea65-2155-8d44-f0c5-6faa8f51f95d/191400040878.png/300x300bb.jpg"
-  },
-  {
    "title": "Jubilee",
    "artist": "Japanese Breakfast",
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/93/8b/8b/938b8b5d-1022-414f-995e-a25608fc68c3/17251.jpg/300x300bb.jpg"
@@ -30,11 +25,6 @@
    "title": "Modern Vampires of the City",
    "artist": "Vampire Weekend",
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b2/c7/94/b2c79469-1105-1a37-c092-5f889f6ed15a/634904055653.png/300x300bb.jpg"
-  },
-  {
-   "title": "Teen Dream",
-   "artist": "Beach House",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/6c/f3/73/6cf37305-454a-1fd8-d1cc-bada5cbf8ef8/9332727016370_cover.jpg/300x300bb.jpg"
   },
   {
    "title": "In Rainbows",
@@ -202,11 +192,6 @@
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/21/2f/ea/212fea18-5fdc-ba4d-5dd7-1b07aaa88b67/656605211565.tif/300x300bb.jpg"
   },
   {
-   "title": "Is This It",
-   "artist": "The Strokes",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cf/18/7b/cf187bcd-029d-5167-bab6-87219f32d95a/078636804521.jpg/300x300bb.jpg"
-  },
-  {
    "title": "The OOZ",
    "artist": "King Krule",
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/62/e2/ca/62e2ca0c-98c7-880e-7cfd-778e597f8c00/191404087251.png/300x300bb.jpg"
@@ -270,11 +255,6 @@
    "title": "Garden of Delete",
    "artist": "Oneohtrix Point Never",
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/9b/ec/3c/9bec3c65-ac42-5d3d-1690-76c107ae051f/WARP266_packshot_3000.jpg/300x300bb.jpg"
-  },
-  {
-   "title": "Arca",
-   "artist": "Arca",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/5f/be/33/5fbe33cc-f182-8909-1b0f-1c6b43abc77f/cover.jpg/300x300bb.jpg"
   },
   {
    "title": "Music Has the Right to Children",
@@ -392,11 +372,6 @@
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3d/0c/41/3d0c41e8-1f19-ce87-524a-0a2cbd9a79cf/184923125061_cover.jpg/300x300bb.jpg"
   },
   {
-   "title": "Designer",
-   "artist": "Aldous Harding",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c3/02/6c/c3026c53-598c-e31b-c452-419677a0e6d5/dj.bzknjjtt.jpg/300x300bb.jpg"
-  },
-  {
    "title": "Have You in My Wilderness",
    "artist": "Julia Holter",
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/aa/ee/11/aaee1181-2bfa-31bf-44e9-c15f67df43ca/887828034192.png/300x300bb.jpg"
@@ -442,11 +417,6 @@
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/bd/1f/10/bd1f1041-c8cd-78d6-efdf-ff34b70e7bfb/4423.jpg/300x300bb.jpg"
   },
   {
-   "title": "Day/Night",
-   "artist": "Parcels",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/34/f9/48/34f948ce-6b13-7df4-f662-e6bfce74f9dd/5060899077335_cover.jpg/300x300bb.jpg"
-  },
-  {
    "title": "Two Star & The Dream Police",
    "artist": "Mk.gee",
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1a/78/c9/1a78c9fb-667e-9f77-61b6-35c2f7eabf81/193436368681_Cover.jpg/300x300bb.jpg"
@@ -472,19 +442,9 @@
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8f/e3/6c/8fe36c7a-d280-2d0e-8e67-4ee0fd4523cd/810090095448.png/300x300bb.jpg"
   },
   {
-   "title": "Freetown Sound",
-   "artist": "Blood Orange",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c7/d0/eb/c7d0eb2b-05ed-132d-5d47-e65ee3770485/887828036967.png/300x300bb.jpg"
-  },
-  {
    "title": "A Seat at the Table",
    "artist": "Solange",
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/76/2b/c4/762bc430-fae3-3262-ef16-bd74bad9cdea/886446143170.jpg/300x300bb.jpg"
-  },
-  {
-   "title": "Blonde",
-   "artist": "Frank Ocean",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/bb/45/68/bb4568f3-68cd-619d-fbcb-4e179916545d/BlondCover-Final.jpg/300x300bb.jpg"
   },
   {
    "title": "Untourable Album",
@@ -500,6 +460,41 @@
    "title": "Oshin",
    "artist": "DIIV",
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/46/1e/29/461e29e2-5f73-8524-396e-70e123fe4031/cover.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Slowdive",
+   "artist": "Slowdive",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/81/42/f5/8142f595-dc02-1b4f-0cea-b265ac6c85f3/656605143262.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "I Can Hear the Heart Beating as One",
+   "artist": "Yo La Tengo",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/86/bb/c8/86bbc8c1-dc0e-72bc-253f-7e01acdc076a/744861022237.png/300x300bb.jpg"
+  },
+  {
+   "title": "Lonerism",
+   "artist": "Tame Impala",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b7/40/9b/b7409bc6-24fa-b956-5613-4be8dc62be06/12UMGIM64219.rgb.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Currents",
+   "artist": "Tame Impala",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/64/48/5c/64485cc9-968c-68cc-764e-9a7c71733def/00602567155454.rgb.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "AM",
+   "artist": "Arctic Monkeys",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/69/9c/b5/699cb5d6-115c-ff73-9d26-e57ea4350d72/887828031795.png/300x300bb.jpg"
+  },
+  {
+   "title": "OK Computer",
+   "artist": "Radiohead",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/07/60/ba/0760ba0f-148c-b18f-d0ff-169ee96f3af5/634904078164.png/300x300bb.jpg"
+  },
+  {
+   "title": "Melodrama",
+   "artist": "Lorde",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/58/11/b1/5811b172-e180-25a6-69e6-4385fbbfb5dc/17UM1IM02207.rgb.jpg/300x300bb.jpg"
   }
  ]
 }
