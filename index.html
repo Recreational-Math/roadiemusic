@@ -22,10 +22,7 @@
     <meta name="twitter:title" content="Roadie — Your albums. Your crew. Your taste.">
     <meta name="twitter:description" content="Set your Top 4, keep Up Next and follow your Road Crew. Now on iPad, with a full player, six themes and sixteen app icons.">
     <meta name="twitter:image" content="https://roadiemusic.com.au/images/screens/01-ipadPro13-up-next.jpg">
-
-    <!-- TODO(terry): replace APPSTOREID with Roadie's numeric App Store ID (here, on the
-         "Download on the App Store" link in #download, and in 404.html). Safari's smart banner. -->
-    <meta name="apple-itunes-app" content="app-id=APPSTOREID">
+    <meta name="apple-itunes-app" content="app-id=6759518803">
 
     <link rel="icon" type="image/png" href="appIcon.png">
     <script>
@@ -1613,10 +1610,7 @@
             </div>
             <h2>Get Roadie</h2>
             <p>Free on the App Store. Your Top 4 is waiting.</p>
-            <!-- TODO(terry): replace APPSTOREID in the href below with Roadie's numeric App Store ID.
-                 This is the one place the App Store URL lives: every other download link
-                 (marked data-app-store) copies it from here, and falls back to #download without JS. -->
-            <a href="https://apps.apple.com/app/roadie/idAPPSTOREID" class="btn btn-lg" id="app-store-link">
+            <a href="https://apps.apple.com/au/app/roadie-music/id6759518803" class="btn btn-lg" id="app-store-link">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
                 Download on the App Store
             </a>
@@ -1742,5 +1736,25 @@
         // Throttled mousemove handler placeholder (no mousemove handlers remain after tilt removal)
     </script>
 
+    <script>
+        // Album art: each visit picks random covers from Apple Music's Top Albums
+        // chart (a copy in images/covers/chart.json). A cover only replaces the
+        // local fallback once it has loaded, so nothing ever shows blank.
+        (function () {
+            var squares = Array.prototype.slice.call(document.querySelectorAll('[style*="images/covers/"]'));
+            if (!squares.length || !window.fetch) return;
+            fetch('images/covers/chart.json').then(function (r) { return r.json(); }).then(function (chart) {
+                var albums = chart.albums.slice();
+                for (var i = albums.length - 1; i > 0; i--) {
+                    var j = Math.floor(Math.random() * (i + 1)), t = albums[i]; albums[i] = albums[j]; albums[j] = t;
+                }
+                squares.forEach(function (el, n) {
+                    var album = albums[n % albums.length], img = new Image();
+                    img.onload = function () { el.style.backgroundImage = 'url("' + album.art + '")'; };
+                    img.src = album.art;
+                });
+            }).catch(function () {});
+        })();
+    </script>
 </body>
 </html>
