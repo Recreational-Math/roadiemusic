@@ -289,7 +289,7 @@
         .floating-card {
             position: absolute;
             border-radius: 12px;
-            opacity: 0.10;
+            opacity: 0.22;
             animation: float 20s infinite ease-in-out;
         }
 
@@ -505,6 +505,14 @@
             aspect-ratio: 1;
             background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 10%, transparent), color-mix(in srgb, var(--ink) 3%, transparent));
             border-radius: 6px;
+        }
+
+        /* Album art in the mockups: covers set inline as background-image. */
+        .mini-thumb, .mini-grid-item, .mini-tiles i, .mini-duo i.art, .floating-card, .mini-widget.cover {
+            background-size: cover; background-position: center; background-repeat: no-repeat;
+        }
+        .mini-thumb[style*="images/covers"], .mini-grid-item[style*="images/covers"], .mini-tiles i[style*="images/covers"] {
+            box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent);
         }
 
         .mini-avatar { width: 32px; height: 32px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 8%, transparent); flex-shrink: 0; }
@@ -892,8 +900,10 @@
         }
 
         .mini-widget.cover {
-            background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 22%, transparent), color-mix(in srgb, var(--ink) 4%, transparent));
+            background: linear-gradient(to top, rgb(0 0 0 / .55), transparent 60%), url(images/covers/currents.jpg) center/cover;
         }
+        .mini-widget.cover .mini-l1 { background: rgb(255 255 255 / .85); }
+        .mini-widget.cover .mini-l2 { background: rgb(255 255 255 / .6); }
 
         .mini-widget.wide {
             aspect-ratio: 2 / 1;
@@ -1251,11 +1261,11 @@
     <!-- HERO -->
     <section class="hero" aria-label="Introduction">
         <div class="hero-bg-cards" aria-hidden="true">
-            <div class="floating-card" style="width: 120px; height: 120px; background: color-mix(in srgb, var(--ink) 6%, transparent); top: 15%; left: 8%; animation-delay: 0s;"></div>
-            <div class="floating-card" style="width: 90px; height: 90px; background: color-mix(in srgb, var(--ink) 4%, transparent); top: 25%; right: 12%; animation-delay: -5s;"></div>
-            <div class="floating-card" style="width: 140px; height: 140px; background: color-mix(in srgb, var(--ink) 5%, transparent); bottom: 20%; left: 15%; animation-delay: -10s;"></div>
-            <div class="floating-card" style="width: 100px; height: 100px; background: color-mix(in srgb, var(--ink) 3%, transparent); bottom: 30%; right: 8%; animation-delay: -15s;"></div>
-            <div class="floating-card" style="width: 80px; height: 80px; background: color-mix(in srgb, var(--ink) 4%, transparent); top: 40%; left: 45%; animation-delay: -7s;"></div>
+            <div class="floating-card" style="width: 120px; height: 120px; background-image: url(images/covers/in-rainbows.jpg); top: 15%; left: 8%; animation-delay: 0s;"></div>
+            <div class="floating-card" style="width: 90px; height: 90px; background-image: url(images/covers/melodrama.jpg); top: 25%; right: 12%; animation-delay: -5s;"></div>
+            <div class="floating-card" style="width: 140px; height: 140px; background-image: url(images/covers/am.jpg); bottom: 20%; left: 15%; animation-delay: -10s;"></div>
+            <div class="floating-card" style="width: 100px; height: 100px; background-image: url(images/covers/ocean.jpg); bottom: 30%; right: 8%; animation-delay: -15s;"></div>
+            <div class="floating-card" style="width: 80px; height: 80px; background-image: url(images/covers/moon-river.jpg); top: 40%; left: 45%; animation-delay: -7s;"></div>
         </div>
 
         <div class="hero-content">
@@ -1338,9 +1348,9 @@
                 <p>Your active listening queue. Add albums you want to spin — no algorithmic noise, just your picks.</p>
                 <div class="phone-mini">
                     <div class="mini-header">Up Next</div>
-                    <div class="mini-row"><div class="mini-thumb"></div><div class="mini-lines"><div class="mini-l1"></div><div class="mini-l2"></div></div></div>
-                    <div class="mini-row"><div class="mini-thumb"></div><div class="mini-lines"><div class="mini-l1"></div><div class="mini-l2"></div></div></div>
-                    <div class="mini-row"><div class="mini-thumb"></div><div class="mini-lines"><div class="mini-l1"></div><div class="mini-l2"></div></div></div>
+                    <div class="mini-row"><div class="mini-thumb" style="background-image: url(images/covers/in-rainbows.jpg)"></div><div class="mini-lines"><div class="mini-l1"></div><div class="mini-l2"></div></div></div>
+                    <div class="mini-row"><div class="mini-thumb" style="background-image: url(images/covers/melodrama.jpg)"></div><div class="mini-lines"><div class="mini-l1"></div><div class="mini-l2"></div></div></div>
+                    <div class="mini-row"><div class="mini-thumb" style="background-image: url(images/covers/tough.jpg)"></div><div class="mini-lines"><div class="mini-l1"></div><div class="mini-l2"></div></div></div>
                 </div>
             </div>
 
@@ -1354,8 +1364,8 @@
                 <div class="phone-mini">
                     <div class="mini-header">Crates</div>
                     <div class="mini-grid">
-                        <div class="mini-grid-item"></div><div class="mini-grid-item"></div>
-                        <div class="mini-grid-item"></div><div class="mini-grid-item"></div>
+                        <div class="mini-grid-item" style="background-image: url(images/covers/ocean.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/currents.jpg)"></div>
+                        <div class="mini-grid-item" style="background-image: url(images/covers/good-kid.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/damn.jpg)"></div>
                     </div>
                 </div>
             </div>
@@ -1370,10 +1380,10 @@
                 <div class="phone-mini">
                     <div class="mini-header">Your Top 4</div>
                     <div class="mini-grid">
-                        <div class="mini-grid-item" style="background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 18%, transparent), color-mix(in srgb, var(--ink) 5%, transparent));"></div>
-                        <div class="mini-grid-item" style="background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 14%, transparent), color-mix(in srgb, var(--ink) 4%, transparent));"></div>
-                        <div class="mini-grid-item" style="background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 10%, transparent), color-mix(in srgb, var(--ink) 3%, transparent));"></div>
-                        <div class="mini-grid-item" style="background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 8%, transparent), color-mix(in srgb, var(--ink) 2%, transparent));"></div>
+                        <div class="mini-grid-item" style="background-image: url(images/covers/am.jpg); "></div>
+                        <div class="mini-grid-item" style="background-image: url(images/covers/ok-computer.jpg); "></div>
+                        <div class="mini-grid-item" style="background-image: url(images/covers/is-this-it.jpg); "></div>
+                        <div class="mini-grid-item" style="background-image: url(images/covers/funeral.jpg); "></div>
                     </div>
                 </div>
             </div>
@@ -1389,10 +1399,10 @@
                     <div class="mini-header">Road Crew</div>
                     <div class="mini-row"><div class="mini-avatar"></div><div class="mini-lines"><div class="mini-l1" style="width: 70px;"></div><div class="mini-l2" style="width: 45px;"></div></div></div>
                     <div class="mini-grid" style="margin-top: 8px;">
-                        <div class="mini-grid-item" style="height: 42px; aspect-ratio: auto;"></div>
-                        <div class="mini-grid-item" style="height: 42px; aspect-ratio: auto;"></div>
-                        <div class="mini-grid-item" style="height: 42px; aspect-ratio: auto;"></div>
-                        <div class="mini-grid-item" style="height: 42px; aspect-ratio: auto;"></div>
+                        <div class="mini-grid-item" style="background-image: url(images/covers/ocean.jpg); height: 42px; aspect-ratio: auto;"></div>
+                        <div class="mini-grid-item" style="background-image: url(images/covers/currents.jpg); height: 42px; aspect-ratio: auto;"></div>
+                        <div class="mini-grid-item" style="background-image: url(images/covers/good-kid.jpg); height: 42px; aspect-ratio: auto;"></div>
+                        <div class="mini-grid-item" style="background-image: url(images/covers/moon-river.jpg); height: 42px; aspect-ratio: auto;"></div>
                     </div>
                 </div>
             </div>
@@ -1447,10 +1457,10 @@
                     <div class="mini-device-row">
                         <div class="mini-ipad">
                             <div class="mini-sidebar"><i></i><i></i><i></i><i></i><i></i></div>
-                            <div class="mini-tiles"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                            <div class="mini-tiles"><i style="background-image: url(images/covers/am.jpg)"></i><i style="background-image: url(images/covers/ok-computer.jpg)"></i><i style="background-image: url(images/covers/is-this-it.jpg)"></i><i style="background-image: url(images/covers/funeral.jpg)"></i><i style="background-image: url(images/covers/ocean.jpg)"></i><i style="background-image: url(images/covers/currents.jpg)"></i></div>
                         </div>
                         <div class="mini-duo">
-                            <div><i class="art"></i><i></i><i style="width: 60%;"></i></div>
+                            <div><i class="art" style="background-image: url(images/covers/in-rainbows.jpg)"></i><i></i><i style="width: 60%;"></i></div>
                             <div><i></i><i style="width: 70%;"></i><i></i><i style="width: 50%;"></i></div>
                         </div>
                     </div>
@@ -1537,7 +1547,7 @@
                         <div class="mini-widget cover"><div class="mini-l1"></div><div class="mini-l2"></div></div>
                         <div class="mini-widget"><div class="mini-avatar" style="width: 22px; height: 22px;"></div><div class="mini-l1"></div><div class="mini-l2"></div></div>
                         <div class="mini-widget wide">
-                            <div class="mini-grid"><div class="mini-grid-item"></div><div class="mini-grid-item"></div><div class="mini-grid-item"></div><div class="mini-grid-item"></div></div>
+                            <div class="mini-grid"><div class="mini-grid-item" style="background-image: url(images/covers/am.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/ok-computer.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/is-this-it.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/funeral.jpg)"></div></div>
                             <div class="mini-lines"><div class="mini-l1" style="width: 50px;"></div><div class="mini-l2" style="width: 34px;"></div></div>
                         </div>
                     </div>
