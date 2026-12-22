@@ -112,11 +112,6 @@
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/5f/b3/e0/5fb3e08d-c2cd-3da4-6ad7-c5dc61803683/cover.jpg/300x300bb.jpg"
   },
   {
-   "title": "Settle",
-   "artist": "Disclosure",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b3/f2/0d/b3f20d4a-4616-139a-08f6-2e02d4d0da7f/13UMGIM46983.rgb.jpg/300x300bb.jpg"
-  },
-  {
    "title": "Justice",
    "artist": "Justice",
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/62/e4/01/62e40187-e672-17e5-f31f-9aee262703a3/mzi.bifzeufu.jpg/300x300bb.jpg"
@@ -252,16 +247,6 @@
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/86/72/30/86723032-da83-af74-0888-7cb7588130d6/0044003196520_Cover.jpg/300x300bb.jpg"
   },
   {
-   "title": "Garden of Delete",
-   "artist": "Oneohtrix Point Never",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/9b/ec/3c/9bec3c65-ac42-5d3d-1690-76c107ae051f/WARP266_packshot_3000.jpg/300x300bb.jpg"
-  },
-  {
-   "title": "Music Has the Right to Children",
-   "artist": "Boards of Canada",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/b5/4c/c2/b54cc20d-03f5-f2c4-4a0d-9b51ad65af89/dj.txuslqgv.jpg/300x300bb.jpg"
-  },
-  {
    "title": "Tender Buttons",
    "artist": "Broadcast",
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/51/f4/91/mzi.gcqyntqr.jpg/300x300bb.jpg"
@@ -295,21 +280,6 @@
    "title": "Mezzanine",
    "artist": "Massive Attack",
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/0a/98/55/0a98555b-8d9d-3b46-660a-b91261557d17/00724384559953.rgb.jpg/300x300bb.jpg"
-  },
-  {
-   "title": "Ágætis Byrjun",
-   "artist": "Sigur Rós",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/f7/34/fd/f734fd6c-aeca-8052-825c-706d1c665a8b/190296941856.jpg/300x300bb.jpg"
-  },
-  {
-   "title": "In the Aeroplane Over the Sea",
-   "artist": "Neutral Milk Hotel",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/12/e3/5c/12e35c39-de5c-b501-3ef0-00f19fb3d513/56627.jpg/300x300bb.jpg"
-  },
-  {
-   "title": "Person Pitch",
-   "artist": "Panda Bear",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/8c/68/18/8c6818e7-df33-f282-f7fd-b4f586ab1da1/194606000967.png/300x300bb.jpg"
   },
   {
    "title": "Halcyon Digest",
@@ -447,11 +417,6 @@
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/76/2b/c4/762bc430-fae3-3262-ef16-bd74bad9cdea/886446143170.jpg/300x300bb.jpg"
   },
   {
-   "title": "Untourable Album",
-   "artist": "Men I Trust",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/9a/9a/31/9a9a31b8-9667-188c-ff8f-d7b73f2aa9a9/artwork.jpg/300x300bb.jpg"
-  },
-  {
    "title": "Jinx",
    "artist": "Crumb",
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/83/13/f1/8313f143-ba0e-ee4c-eb85-5c259b1ec5e3/656605343648.jpg/300x300bb.jpg"
@@ -495,6 +460,46 @@
    "title": "Melodrama",
    "artist": "Lorde",
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/58/11/b1/5811b172-e180-25a6-69e6-4385fbbfb5dc/17UM1IM02207.rgb.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Crush",
+   "artist": "Floating Points",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a6/17/99/a61799d7-ac93-031d-e58c-44d4674576cb/5054429138481.png/300x300bb.jpg"
+  },
+  {
+   "title": "Our Love",
+   "artist": "Caribou",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/6a/3c/9d/6a3c9df1-73e7-a437-41e8-3ee215cbd121/4250506825850_cover.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Dummy",
+   "artist": "Portishead",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c1/71/93/c1719342-df7d-e9c5-c87c-53dae5afb289/00042282855329.rgb.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Emperor Tomato Ketchup",
+   "artist": "Stereolab",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/19/e5/01/19e5011c-a666-1823-559c-3509aa06abc9/dj.omgprlex.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Haha Sound",
+   "artist": "Broadcast",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/d2/4e/7c/mzi.spwubhum.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Three",
+   "artist": "Four Tet",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/09/5b/ad/095badfd-24fa-ac4f-6147-741d7ae666f6/3663729296894_cover.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Soft Sounds from Another Planet",
+   "artist": "Japanese Breakfast",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/20/47/60/20476017-7ede-d198-3ddb-1c7ae8b48105/656605143361.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Bloom",
+   "artist": "Beach House",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f7/20/17/f72017cd-76bb-4686-a71e-0c506f97d81c/9332727104442_cover.jpg/300x300bb.jpg"
   }
  ]
 }
