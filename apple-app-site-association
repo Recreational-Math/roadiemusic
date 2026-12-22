@@ -5,7 +5,8 @@
       {
         "appIDs": ["5DB2W8GSC2.com.terrygillespie.roadie"],
         "components": [
-          { "/": "/crew/*", "comment": "Crew invite links open the app" }
+          { "/": "/crew/*", "comment": "Crew invite links open the app" },
+          { "/": "/add*", "comment": "Album import links open the app" }
         ]
       }
     ]

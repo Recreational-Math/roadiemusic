@@ -1,31 +1,186 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="roadie" data-appearance="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Roadie is the album-first music companion. Build your queue, curate your crates, share your Top 4 — and discover what your friends are spinning. No account, no server: your library lives in your iCloud.">
+    <meta name="description" content="Roadie is where people who care about albums keep their taste: set your Top 4, line up what to play next, and see what your crew is listening to. Now on iPhone and iPad. Free, no account, no algorithm.">
     <title>Roadie — Your albums. Your crew. Your taste.</title>
+    <link rel="canonical" href="https://roadiemusic.com.au/">
+    <meta name="theme-color" content="#000000">
+
+    <!-- Link previews -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Roadie">
+    <meta property="og:title" content="Roadie — Your albums. Your crew. Your taste.">
+    <meta property="og:description" content="Set your Top 4, keep Up Next and follow your Road Crew. Now on iPad, with a full player, six themes and sixteen app icons.">
+    <meta property="og:url" content="https://roadiemusic.com.au/">
+    <meta property="og:image" content="https://roadiemusic.com.au/images/screens/01-ipadPro13-up-next.jpg">
+    <meta property="og:image:width" content="1050">
+    <meta property="og:image:height" content="1400">
+    <meta property="og:image:alt" content="Roadie on iPad: a grid of albums in Up Next above two crates.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Roadie — Your albums. Your crew. Your taste.">
+    <meta name="twitter:description" content="Set your Top 4, keep Up Next and follow your Road Crew. Now on iPad, with a full player, six themes and sixteen app icons.">
+    <meta name="twitter:image" content="https://roadiemusic.com.au/images/screens/01-ipadPro13-up-next.jpg">
+
+    <!-- TODO(terry): replace APPSTOREID with Roadie's numeric App Store ID (here, on the
+         "Download on the App Store" link in #download, and in 404.html). Safari's smart banner. -->
+    <meta name="apple-itunes-app" content="app-id=APPSTOREID">
+
     <link rel="icon" type="image/png" href="appIcon.png">
+    <script>
+        // Theme before first paint (no flash). A theme or appearance the visitor
+        // picked is remembered; otherwise the theme is random on each visit and
+        // the appearance follows the system. Without JS the page stays Roadie dark.
+        (function () {
+            var THEMES = ['pop', 'indie', 'roadie', 'club', 'punk', 'goth'];
+            var root = document.documentElement;
+            var store = {};
+            try { store.theme = localStorage.getItem('roadie-theme'); store.appearance = localStorage.getItem('roadie-appearance'); } catch (e) {}
+            var dark = window.matchMedia('(prefers-color-scheme: dark)');
+            var state = {
+                theme: THEMES.indexOf(store.theme) >= 0 ? store.theme : THEMES[Math.floor(Math.random() * THEMES.length)],
+                appearance: store.appearance === 'light' || store.appearance === 'dark' ? store.appearance : 'auto'
+            };
+            function resolved() { return state.appearance === 'auto' ? (dark.matches ? 'dark' : 'light') : state.appearance; }
+            function syncShots() {
+                var imgs = document.querySelectorAll('img[data-shot]');
+                for (var i = 0; i < imgs.length; i++) {
+                    var src = 'images/screens/' + state.theme + '-' + resolved() + '-' + imgs[i].getAttribute('data-shot') + '.jpg';
+                    if (imgs[i].getAttribute('src') !== src) imgs[i].setAttribute('src', src);
+                }
+            }
+            function apply() {
+                root.setAttribute('data-theme', state.theme);
+                root.setAttribute('data-appearance', resolved());
+                syncShots();
+                root.dispatchEvent(new CustomEvent('roadie:theme'));
+            }
+            root.classList.add('js');
+            apply();
+            dark.addEventListener('change', function () { if (state.appearance === 'auto') apply(); });
+            window.RoadieTheme = {
+                themes: THEMES,
+                get: function () { return { theme: state.theme, appearance: state.appearance, resolved: resolved() }; },
+                set: function (key, value) {
+                    state[key] = value;
+                    try { localStorage.setItem(key === 'theme' ? 'roadie-theme' : 'roadie-appearance', value); } catch (e) {}
+                    apply();
+                },
+                syncShots: syncShots
+            };
+        })();
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
+        /* THEMES
+           The app's six themes, light and dark, straight from Theme.swift
+           (contrast-tested there). Fills use --accent with --on-accent text;
+           links, icons and highlighted words use --ink; the wordmark uses --logo.
+           --dim is --secondary faded only as far as 4.5:1 on --bg and --surface allows.
+           :root is Roadie dark, which is also what shows with JS off. */
         :root {
-            --yellow: #FFD60A;
-            --black: #000000;
-            --card: #0A0A0A;
-            --card-border: rgba(255,255,255,0.06);
-            --white: #FFFFFF;
-            --gray: rgb(235, 235, 245);
-            --dim: rgba(235, 235, 245, 0.5);
+            color-scheme: dark;
+            --bg: #000000; --surface: #121212; --surface-raised: #1F1F1F;
+            --text: #FFFFFF; --secondary: #EBEBF5; --dim: #86868C;
+            --accent: #FFD60A; --on-accent: #000000; --ink: #FFD60A; --logo: #FFD60A;
             --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+        }
+
+        [data-theme="pop"][data-appearance="dark"] {
+            color-scheme: dark;
+            --bg: #14081A; --surface: #200F29; --surface-raised: #2E1739;
+            --text: #FFFFFF; --secondary: #F6E9FF; --dim: #908498;
+            --accent: #FF4FA3; --on-accent: #1A0010; --ink: #FF6BB3; --logo: #FF4FA3;
+        }
+        [data-theme="pop"][data-appearance="light"] {
+            color-scheme: light;
+            --bg: #FFFFFF; --surface: #FFF0F6; --surface-raised: #FFE0EC;
+            --text: #1A1A1F; --secondary: #1A1A1F; --dim: #68686B;
+            --accent: #FF2D87; --on-accent: #1A0010; --ink: #D1006A; --logo: #FF2D87;
+        }
+        [data-theme="indie"][data-appearance="dark"] {
+            color-scheme: dark;
+            --bg: #1A1714; --surface: #231F1B; --surface-raised: #2E2924;
+            --text: #F3ECDD; --secondary: #F3ECDD; --dim: #969087;
+            --accent: #FF6B52; --on-accent: #1A1714; --ink: #FF7D66; --logo: #FF6B52;
+        }
+        [data-theme="indie"][data-appearance="light"] {
+            color-scheme: light;
+            --bg: #F6F1E7; --surface: #EEE7D9; --surface-raised: #E4DBC9;
+            --text: #1E1B16; --secondary: #1E1B16; --dim: #635F59;
+            --accent: #D83A24; --on-accent: #FFFFFF; --ink: #B5301C; --logo: #D83A24;
+        }
+        [data-theme="roadie"][data-appearance="dark"] {
+            color-scheme: dark;
+            --bg: #000000; --surface: #121212; --surface-raised: #1F1F1F;
+            --text: #FFFFFF; --secondary: #EBEBF5; --dim: #86868C;
+            --accent: #FFD60A; --on-accent: #000000; --ink: #FFD60A; --logo: #FFD60A;
+        }
+        [data-theme="roadie"][data-appearance="light"] {
+            color-scheme: light;
+            --bg: #FFFFFF; --surface: #F4F4F2; --surface-raised: #E9E9E6;
+            --text: #000000; --secondary: #1C1C1E; --dim: #69696A;
+            --accent: #000000; --on-accent: #FFD60A; --ink: #7A5E00; --logo: #7A5E00;
+        }
+        [data-theme="club"][data-appearance="dark"] {
+            color-scheme: dark;
+            --bg: #0B0B2A; --surface: #13133D; --surface-raised: #1C1C52;
+            --text: #F2F4FF; --secondary: #F2F4FF; --dim: #88899D;
+            --accent: #B6FF00; --on-accent: #0B0B2A; --ink: #B6FF00; --logo: #B6FF00;
+        }
+        [data-theme="club"][data-appearance="light"] {
+            color-scheme: light;
+            --bg: #F1F0FF; --surface: #E6E4FF; --surface-raised: #D8D5FF;
+            --text: #0B0B2A; --secondary: #0B0B2A; --dim: #5B5B75;
+            --accent: #3B2BD9; --on-accent: #B6FF00; --ink: #3B2BD9; --logo: #3B2BD9;
+        }
+        [data-theme="punk"][data-appearance="dark"] {
+            color-scheme: dark;
+            --bg: #000000; --surface: #111111; --surface-raised: #1E1E1E;
+            --text: #FFFFFF; --secondary: #FFFFFF; --dim: #858585;
+            --accent: #FF2A2A; --on-accent: #000000; --ink: #FF4040; --logo: #FF2A2A;
+        }
+        [data-theme="punk"][data-appearance="light"] {
+            color-scheme: light;
+            --bg: #FFFFFF; --surface: #F0F0F0; --surface-raised: #E2E2E2;
+            --text: #000000; --secondary: #000000; --dim: #636363;
+            --accent: #E00000; --on-accent: #FFFFFF; --ink: #CC0000; --logo: #E00000;
+        }
+        [data-theme="goth"][data-appearance="dark"] {
+            color-scheme: dark;
+            --bg: #0E0A12; --surface: #17111D; --surface-raised: #221A2A;
+            --text: #E8E0D0; --secondary: #F6EEDD; --dim: #8B8580;
+            --accent: #B5334A; --on-accent: #FFF6E6; --ink: #D9647A; --logo: #D9647A;
+        }
+        [data-theme="goth"][data-appearance="light"] {
+            color-scheme: light;
+            --bg: #EDE6DA; --surface: #E3DACB; --surface-raised: #D6CBB9;
+            --text: #1A1218; --secondary: #1A1218; --dim: #5B5454;
+            --accent: #6E0F1F; --on-accent: #F2EADB; --ink: #6E0F1F; --logo: #6E0F1F;
+        }
+
+        /* Tints derived from the theme (resolved on <html>, where the theme is set) */
+        :root, [data-theme] {
+            --line: color-mix(in srgb, var(--text) 8%, transparent);
+            --line-strong: color-mix(in srgb, var(--text) 12%, transparent);
+        }
+
+        /* A short colour fade when the visitor switches theme (never with reduced motion) */
+        @media (prefers-reduced-motion: no-preference) {
+            html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
+                transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+                            fill 0.2s ease, stroke 0.2s ease, box-shadow 0.2s ease !important;
+            }
         }
 
         html { scroll-behavior: smooth; }
 
         body {
-            background: var(--black);
-            color: var(--white);
+            background: var(--bg);
+            color: var(--text);
             font-family: var(--font);
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
@@ -36,8 +191,8 @@
             position: absolute;
             top: -100px;
             left: 16px;
-            background: var(--yellow);
-            color: var(--black);
+            background: var(--accent);
+            color: var(--on-accent);
             padding: 12px 24px;
             font-weight: 700;
             font-size: 14px;
@@ -52,13 +207,13 @@
 
         /* FOCUS VISIBLE */
         :focus-visible {
-            outline: 2px solid var(--yellow);
+            outline: 2px solid var(--ink);
             outline-offset: 3px;
             border-radius: 4px;
         }
 
         /* NAV */
-        nav {
+        .site-nav {
             position: fixed;
             top: 0; left: 0; right: 0;
             z-index: 100;
@@ -66,13 +221,13 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(0,0,0,0.85);
+            background: color-mix(in srgb, var(--bg) 85%, transparent);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--line);
         }
 
-        nav svg { height: 22px; width: auto; }
+        .site-nav svg { height: 22px; width: auto; color: var(--logo); display: block; }
 
         .nav-right { display: flex; gap: 24px; align-items: center; }
         .nav-link {
@@ -82,15 +237,15 @@
             font-weight: 500;
             transition: color 0.3s;
         }
-        .nav-link:hover { color: var(--white); }
+        .nav-link:hover { color: var(--text); }
 
         .btn {
             display: inline-flex;
             align-items: center;
             gap: 8px;
             padding: 10px 24px;
-            background: var(--yellow);
-            color: var(--black);
+            background: var(--accent);
+            color: var(--on-accent);
             text-decoration: none;
             font-weight: 700;
             font-size: 14px;
@@ -100,7 +255,7 @@
 
         .btn:hover {
             transform: translateY(-1px) scale(1.02);
-            box-shadow: 0 6px 24px rgba(255,214,10,0.3);
+            box-shadow: 0 6px 24px color-mix(in srgb, var(--ink) 30%, transparent);
         }
 
         .btn:active { transform: scale(0.98); }
@@ -152,22 +307,29 @@
             align-items: center;
             gap: 8px;
             padding: 8px 20px;
-            background: rgba(255,214,10,0.08);
-            border: 1px solid rgba(255,214,10,0.15);
+            background: color-mix(in srgb, var(--ink) 8%, transparent);
+            border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
             border-radius: 100px;
             font-size: 13px;
             font-weight: 600;
-            color: var(--yellow);
+            color: var(--ink);
+            text-decoration: none;
             margin-bottom: 32px;
             opacity: 0;
             animation: pop 0.6s 0.2s forwards;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        a.hero-badge:hover {
+            background: color-mix(in srgb, var(--ink) 14%, transparent);
+            border-color: color-mix(in srgb, var(--ink) 30%, transparent);
         }
 
         .hero-badge::before {
             content: '';
             width: 6px;
             height: 6px;
-            background: var(--yellow);
+            background: var(--ink);
             border-radius: 50%;
             animation: blink 2s infinite;
         }
@@ -186,7 +348,7 @@
             animation: pop 0.6s 0.4s forwards;
         }
 
-        .hero h1 .yellow { color: var(--yellow); }
+        .hero h1 .yellow { color: var(--ink); }
 
         .hero-sub {
             font-size: clamp(16px, 2vw, 20px);
@@ -208,13 +370,13 @@
         }
 
         .btn-ghost {
-            background: rgba(255,255,255,0.06);
-            color: var(--white);
-            border: 1px solid rgba(255,255,255,0.2);
+            background: color-mix(in srgb, var(--text) 6%, transparent);
+            color: var(--text);
+            border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
         }
 
         .btn-ghost:hover {
-            background: rgba(255,255,255,0.1);
+            background: color-mix(in srgb, var(--text) 10%, transparent);
             box-shadow: none;
         }
 
@@ -248,8 +410,8 @@
         }
 
         .feature-card {
-            background: var(--card);
-            border: 1px solid var(--card-border);
+            background: var(--surface);
+            border: 1px solid var(--line);
             border-radius: 20px;
             padding: 32px 32px;
             position: relative;
@@ -260,8 +422,8 @@
 
         .feature-card:hover {
             transform: translateY(-4px);
-            border-color: rgba(255,214,10,0.2);
-            box-shadow: 0 12px 48px rgba(255,214,10,0.10);
+            border-color: color-mix(in srgb, var(--ink) 20%, transparent);
+            box-shadow: 0 12px 48px color-mix(in srgb, var(--ink) 10%, transparent);
         }
 
         .feature-card::after {
@@ -269,7 +431,7 @@
             position: absolute;
             top: 0; left: 0; right: 0;
             height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255,214,10,0.3), transparent);
+            background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 30%, transparent), transparent);
             opacity: 0;
             transition: opacity 0.3s;
         }
@@ -279,7 +441,7 @@
         .feature-icon {
             width: 48px;
             height: 48px;
-            background: rgba(255,214,10,0.08);
+            background: color-mix(in srgb, var(--ink) 8%, transparent);
             border-radius: 12px;
             display: flex;
             align-items: center;
@@ -290,7 +452,7 @@
         .feature-icon svg {
             width: 24px;
             height: 24px;
-            stroke: var(--yellow);
+            stroke: var(--ink);
             fill: none;
             stroke-width: 2;
             stroke-linecap: round;
@@ -306,7 +468,7 @@
         .feature-card p {
             font-size: 15px;
             line-height: 1.6;
-            color: var(--gray);
+            color: var(--secondary);
         }
 
         .feature-card .phone-mini {
@@ -314,8 +476,8 @@
             width: 100%;
             min-height: 200px;
             height: auto;
-            background: rgba(255,255,255,0.02);
-            border: 1px solid rgba(255,255,255,0.06);
+            background: color-mix(in srgb, var(--text) 2%, transparent);
+            border: 1px solid color-mix(in srgb, var(--text) 6%, transparent);
             border-radius: 16px;
             overflow: hidden;
             padding: 16px;
@@ -326,26 +488,26 @@
             font-weight: 700;
             letter-spacing: 2px;
             text-transform: uppercase;
-            color: var(--yellow);
+            color: var(--ink);
             margin-bottom: 12px;
         }
 
         .mini-row {
             display: flex; gap: 8px; margin-bottom: 8px; align-items: center;
         }
-        .mini-thumb { width: 40px; height: 40px; background: rgba(255,214,10,0.08); border-radius: 4px; flex-shrink: 0; }
+        .mini-thumb { width: 40px; height: 40px; background: color-mix(in srgb, var(--ink) 8%, transparent); border-radius: 4px; flex-shrink: 0; }
         .mini-lines { display: flex; flex-direction: column; gap: 4px; }
-        .mini-l1 { width: 90px; height: 8px; background: rgba(255,255,255,0.12); border-radius: 2px; }
-        .mini-l2 { width: 60px; height: 6px; background: rgba(255,255,255,0.06); border-radius: 2px; }
+        .mini-l1 { width: 90px; height: 8px; background: color-mix(in srgb, var(--text) 12%, transparent); border-radius: 2px; }
+        .mini-l2 { width: 60px; height: 6px; background: color-mix(in srgb, var(--text) 6%, transparent); border-radius: 2px; }
 
         .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
         .mini-grid-item {
             aspect-ratio: 1;
-            background: linear-gradient(135deg, rgba(255,214,10,0.1), rgba(255,214,10,0.03));
+            background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 10%, transparent), color-mix(in srgb, var(--ink) 3%, transparent));
             border-radius: 6px;
         }
 
-        .mini-avatar { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,214,10,0.08); flex-shrink: 0; }
+        .mini-avatar { width: 32px; height: 32px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 8%, transparent); flex-shrink: 0; }
 
         /* TAGLINE BAND */
         .tagline-band {
@@ -359,20 +521,20 @@
             position: absolute;
             top: 0; left: 15%; right: 15%;
             height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255,214,10,0.2), transparent);
+            background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 20%, transparent), transparent);
         }
 
         .tagline-band h2 {
             font-size: clamp(24px, 3.5vw, 40px);
             font-weight: 700;
-            color: var(--gray);
+            color: var(--secondary);
             max-width: 700px;
             margin: 0 auto;
             line-height: 1.4;
         }
 
-        .tagline-band h2 strong { color: var(--white); }
-        .tagline-band h2 .y { color: var(--yellow); }
+        .tagline-band h2 strong { color: var(--text); }
+        .tagline-band h2 .y { color: var(--ink); }
 
         /* CTA SECTION */
         .cta-section {
@@ -383,8 +545,8 @@
         .cta-card {
             max-width: 640px;
             margin: 0 auto;
-            background: var(--card);
-            border: 1px solid var(--card-border);
+            background: var(--surface);
+            border: 1px solid var(--line);
             border-radius: 20px;
             padding: 64px 48px;
             position: relative;
@@ -398,7 +560,7 @@
             transform: translateX(-50%);
             width: 60%;
             height: 200px;
-            background: radial-gradient(ellipse, rgba(255,214,10,0.1), transparent 70%);
+            background: radial-gradient(ellipse, color-mix(in srgb, var(--ink) 10%, transparent), transparent 70%);
         }
 
         .cta-card .app-icon {
@@ -436,17 +598,476 @@
             color: var(--dim);
         }
 
+        .sr-only {
+            position: absolute;
+            width: 1px; height: 1px;
+            padding: 0; margin: -1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* SCREENS — real app screens, one row; scrolls sideways when it can't fit */
+        .showcase {
+            padding: 40px 0 80px;
+        }
+
+        .showcase .features-header { padding: 0 32px; }
+
+        /* One row; centred when it fits, scrolls sideways inside its own box
+           (never the page) when it doesn't. */
+        .screens-scroller {
+            max-width: 1164px;
+            margin: 0 auto;
+            padding: 0 32px 12px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+        }
+
+        .screens {
+            list-style: none;
+            display: flex;
+            gap: 16px;
+            align-items: flex-end;
+            width: max-content;
+            margin: 0 auto;
+        }
+
+        .screens li { scroll-snap-align: center; }
+
+        .screens li { flex: 0 0 auto; }
+
+        .screens img {
+            display: block;
+            height: 400px;
+            width: auto;
+            border-radius: 28px;
+            border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+            background: var(--surface);
+        }
+
+        .screens .tablet img { border-radius: 20px; }
+
+        .screens figcaption,
+        .shot figcaption {
+            margin-top: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--dim);
+            text-align: center;
+        }
+
+        /* NEW IN 1.1 */
+        .feature-card.wide {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .shot img {
+            display: block;
+            width: 240px;
+            height: auto;
+            border-radius: 28px;
+            border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+        }
+
+        .chips {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 24px;
+        }
+
+        .chips li {
+            padding: 6px 14px;
+            border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .feature-card .howto {
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--dim);
+        }
+
+        /* Theme swatches: each tile is the theme's dark (left) and light (right)
+           background, with its accent as the dot and its accent ink as the label. */
+        .themes {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .theme-tile {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+            padding: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+            background: none;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .theme-tile:hover { transform: translateY(-2px); }
+
+        .theme-tile[aria-pressed="true"] {
+            border-color: var(--ink);
+            box-shadow: 0 0 0 2px var(--ink);
+        }
+
+        .theme-tile span {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 12px 10px;
+            background: var(--sw-bg);
+            color: var(--sw-ink);
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .theme-tile span::before {
+            content: '';
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--sw-ac);
+        }
+
+        .theme.punk .theme-tile span { text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* App icons */
+        .icons {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .icons img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 22%;
+            box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent);
+        }
+
+        /* Mini sketches for the new cards (same family as the ones above) */
+        .mini-device-row { display: flex; gap: 14px; align-items: flex-end; }
+
+        .mini-ipad {
+            flex: 3;
+            aspect-ratio: 4 / 3;
+            border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+            border-radius: 8px;
+            padding: 6px;
+            display: grid;
+            grid-template-columns: 28% 1fr;
+            gap: 6px;
+        }
+
+        .mini-sidebar {
+            background: color-mix(in srgb, var(--ink) 8%, transparent);
+            border-radius: 4px;
+            padding: 6px 5px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .mini-sidebar i { display: block; height: 5px; border-radius: 2px; background: color-mix(in srgb, var(--text) 12%, transparent); }
+        .mini-sidebar i:first-child { background: color-mix(in srgb, var(--ink) 50%, transparent); width: 70%; }
+
+        .mini-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; align-content: start; }
+        .mini-tiles i {
+            display: block;
+            aspect-ratio: 1;
+            border-radius: 3px;
+            background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 14%, transparent), color-mix(in srgb, var(--ink) 4%, transparent));
+        }
+
+        .mini-duo {
+            flex: 2;
+            display: flex;
+            gap: 8px;
+            perspective: 300px;
+        }
+
+        .mini-duo > div {
+            flex: 1;
+            aspect-ratio: 9 / 16;
+            border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+            border-radius: 8px;
+            padding: 5px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .mini-duo > div:first-child { transform: rotateY(18deg); transform-origin: right; }
+        .mini-duo > div:last-child { transform: rotateY(-18deg); transform-origin: left; }
+        .mini-duo i { display: block; border-radius: 3px; background: color-mix(in srgb, var(--text) 10%, transparent); height: 5px; }
+        .mini-duo i.art { aspect-ratio: 1; height: auto; background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 18%, transparent), color-mix(in srgb, var(--ink) 5%, transparent)); }
+
+        .mini-caption {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--dim);
+        }
+
+        .mini-text-sizes {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1;
+            margin: 8px 0 18px;
+        }
+
+        .mini-toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .mini-toggle {
+            width: 34px; height: 20px;
+            border-radius: 10px;
+            background: var(--accent);
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .mini-toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px; right: 2px;
+            width: 16px; height: 16px;
+            border-radius: 50%;
+            background: var(--on-accent);
+        }
+
+        .mini-widgets {
+            display: grid;
+            grid-template-columns: 1fr 1fr 2fr;
+            gap: 10px;
+            align-items: start;
+        }
+
+        .mini-widget {
+            border-radius: 14px;
+            background: color-mix(in srgb, var(--text) 4%, transparent);
+            border: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
+            padding: 8px;
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: 4px;
+        }
+
+        .mini-widget.cover {
+            background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 22%, transparent), color-mix(in srgb, var(--ink) 4%, transparent));
+        }
+
+        .mini-widget.wide {
+            aspect-ratio: 2 / 1;
+            flex-direction: row;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mini-widget.wide .mini-grid { width: 46%; gap: 3px; }
+        .mini-widget.wide .mini-grid-item { border-radius: 3px; }
+        .mini-widget .mini-l1 { width: 80%; max-width: 70px; }
+        .mini-widget .mini-l2 { width: 55%; max-width: 50px; }
+
+        .mini-paste {
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--text) 4%, transparent);
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .mini-paste .mini-l1 { height: 7px; }
+
+        .mini-buttons { display: flex; gap: 8px; }
+        .mini-buttons i {
+            flex: 1;
+            display: block;
+            height: 24px;
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--text) 6%, transparent);
+        }
+        .mini-buttons i:last-child { background: var(--accent); }
+
+        /* THEME SWITCHER (header). Needs JS, so it only shows when JS runs. */
+        .theme-switch { position: relative; display: none; }
+        .js .theme-switch { display: block; }
+
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            background: transparent;
+            border: 1px solid var(--line-strong);
+            border-radius: 100px;
+            color: var(--text);
+            font: 600 14px/1 var(--font);
+            cursor: pointer;
+            transition: border-color 0.3s, background 0.3s;
+        }
+
+        .theme-toggle:hover,
+        .theme-toggle[aria-expanded="true"] {
+            border-color: color-mix(in srgb, var(--ink) 60%, transparent);
+            background: color-mix(in srgb, var(--text) 6%, transparent);
+        }
+
+        .theme-toggle-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 1px var(--line-strong);
+        }
+
+        .theme-panel {
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            width: min(320px, calc(100vw - 40px));
+            padding: 16px;
+            background: var(--surface-raised);
+            border: 1px solid var(--line-strong);
+            border-radius: 16px;
+            box-shadow: 0 16px 48px color-mix(in srgb, #000 35%, transparent);
+            z-index: 150;
+        }
+
+        .theme-panel[hidden] { display: none; }
+
+        .theme-panel-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .theme-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .theme-options button,
+        .appearance-options button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 10px;
+            background: transparent;
+            border: 1px solid var(--line-strong);
+            border-radius: 10px;
+            color: var(--text);
+            font: 600 13px/1.1 var(--font);
+            cursor: pointer;
+            min-height: 40px;
+        }
+
+        .theme-options button:hover,
+        .appearance-options button:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
+
+        .theme-options button[aria-pressed="true"] {
+            border-color: var(--ink);
+            box-shadow: inset 0 0 0 1px var(--ink);
+        }
+
+        .sw {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle, var(--sw-ac) 0 34%, transparent 36%),
+                linear-gradient(135deg, var(--sw-bg) 50%, var(--sw-bg2) 50%);
+            box-shadow: 0 0 0 1px var(--line-strong);
+        }
+
+        .appearance-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--line);
+        }
+
+        .appearance-options button { justify-content: center; }
+
+        .appearance-options button[aria-pressed="true"] {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--on-accent);
+        }
+
         /* FOOTER */
         footer {
             padding: 40px 32px;
-            border-top: 1px solid var(--card-border);
+            border-top: 1px solid var(--line);
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        footer svg { height: 16px; opacity: 0.3; }
+        footer svg { height: 16px; opacity: 0.3; color: var(--logo); }
         footer p { font-size: 13px; color: var(--dim); }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            color: var(--dim);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--text); }
 
         /* ANIMATIONS */
         @keyframes pop {
@@ -454,28 +1075,39 @@
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        .reveal {
+        /* Hidden until revealed only when JS is running (the .js class is set
+           in <head>), so the page reads fine with scripts off. */
+        .js .reveal {
             opacity: 0;
             transform: translateY(24px);
             transition: opacity 0.6s ease, transform 0.6s ease;
         }
 
-        .reveal.visible {
+        .js .reveal.visible {
             opacity: 1;
             transform: translateY(0);
         }
 
         /* Stagger children */
-        .reveal-stagger .feature-card {
+        .js .reveal-stagger .feature-card {
             opacity: 0;
             transform: translateY(20px);
-            transition: opacity 0.5s ease, transform 0.5s ease;
+            transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s, box-shadow 0.3s;
         }
 
-        .reveal-stagger.visible .feature-card:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0s; }
-        .reveal-stagger.visible .feature-card:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.1s; }
-        .reveal-stagger.visible .feature-card:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.2s; }
-        .reveal-stagger.visible .feature-card:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.3s; }
+        .js .reveal-stagger.visible .feature-card { opacity: 1; transform: translateY(0); }
+        .js .reveal-stagger.visible .feature-card:nth-child(2) { transition-delay: 0.1s; }
+        .js .reveal-stagger.visible .feature-card:nth-child(3) { transition-delay: 0.2s; }
+        .js .reveal-stagger.visible .feature-card:nth-child(4) { transition-delay: 0.3s; }
+        .js .reveal-stagger.visible .feature-card:nth-child(5) { transition-delay: 0.4s; }
+        .js .reveal-stagger.visible .feature-card:nth-child(6) { transition-delay: 0.5s; }
+        .js .reveal-stagger.visible .feature-card:nth-child(7) { transition-delay: 0.6s; }
+
+        /* Keep the hover lift once a card has been revealed. */
+        .js .reveal-stagger.visible .feature-card:hover {
+            transform: translateY(-4px);
+            transition-delay: 0s;
+        }
 
         /* MOBILE STICKY CTA */
         .mobile-cta-bar {
@@ -485,10 +1117,10 @@
             left: 0;
             right: 0;
             padding: 12px 20px;
-            background: rgba(0,0,0,0.9);
+            background: color-mix(in srgb, var(--bg) 90%, transparent);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border-top: 1px solid var(--card-border);
+            border-top: 1px solid var(--line);
             z-index: 100;
         }
 
@@ -507,15 +1139,22 @@
                 transition-duration: 0.01ms !important;
             }
 
-            .reveal {
+            .js .reveal,
+            .js .reveal.visible {
                 opacity: 1;
                 transform: none;
             }
 
-            .reveal-stagger .feature-card {
+            .js .reveal-stagger .feature-card,
+            .js .reveal-stagger.visible .feature-card,
+            .js .reveal-stagger.visible .feature-card:hover {
                 opacity: 1;
                 transform: none;
             }
+
+            .hero-badge::before { animation: none; }
+
+            .screens-scroller { scroll-behavior: auto; }
 
             .hero-badge,
             .hero h1,
@@ -532,8 +1171,10 @@
 
         /* RESPONSIVE */
         @media (max-width: 768px) {
-            nav { padding: 16px 20px; }
+            .site-nav { padding: 16px 20px; }
             .nav-link { display: none; }
+            /* The sticky bar below carries the download button on small screens */
+            .site-nav .btn { display: none; }
             .hero { padding: 100px 20px 60px; }
             .features { padding: 60px 20px 80px; }
             .features-grid { grid-template-columns: 1fr; }
@@ -543,6 +1184,21 @@
             .cta-card { padding: 48px 28px; }
             footer { padding: 32px 20px; flex-direction: column; gap: 12px; }
             .mobile-cta-bar { display: block; }
+            /* Room for the sticky bar so the footer isn't hidden behind it */
+            body { padding-bottom: 76px; }
+            .showcase { padding: 20px 0 60px; }
+            .showcase .features-header { padding: 0 20px; }
+            .screens-scroller { padding: 0 20px 12px; scroll-padding: 0 20px; }
+            .screens img { height: 300px; }
+            .feature-card.wide { grid-template-columns: 1fr; gap: 28px; }
+            .shot img { width: 100%; max-width: 240px; margin: 0 auto; }
+        }
+
+        @media (max-width: 520px) {
+            .btn-lg { padding: 16px 20px; font-size: 15px; }
+            .themes { grid-template-columns: 1fr 1fr; }
+            .icons { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+            .mini-device-row { gap: 10px; }
         }
     </style>
 </head>
@@ -551,48 +1207,120 @@
     <a href="#main" class="skip-link">Skip to content</a>
 
     <!-- NAV -->
-    <nav aria-label="Main navigation">
+    <nav class="site-nav" aria-label="Main navigation">
         <svg viewBox="0 0 299 78" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Roadie" role="img">
-            <path d="M264.802 58.5183C266.202 64.8202 271.204 69.2216 277.706 69.2216C283.107 69.2216 287.209 66.8208 291.21 63.2197C292.61 62.0193 293.31 61.019 295.311 61.019C296.712 61.019 298.212 62.2194 298.212 63.7199C298.212 67.321 292.81 71.5223 290.109 73.0227C284.908 76.1237 279.706 77.224 273.504 77.224C259.9 77.224 246.596 68.3213 246.596 53.6167C246.596 36.8116 261.101 26.8085 276.705 26.8085C285.608 26.8085 297.212 30.9097 297.212 41.413C297.212 48.8153 290.109 55.9175 264.802 58.5183ZM263.901 51.8162C270.503 51.316 281.607 48.6152 281.607 40.3126C281.607 36.5115 279.606 33.8106 275.605 33.8106C267.202 33.8106 263.401 44.814 263.901 51.8162Z" fill="#FFD60A"/>
-            <path d="M230.811 21.1063C226.409 21.1063 221.308 18.5055 221.308 13.604C221.308 8.30237 226.209 5.20142 231.011 5.20142C235.912 5.20142 240.814 7.80222 240.814 13.2039C240.814 18.4055 235.312 21.1063 230.811 21.1063ZM224.309 62.219V47.4144C224.309 38.5117 223.909 37.9115 221.108 36.311C219.907 35.6108 218.607 35.1107 218.607 33.5102C218.607 31.7096 219.907 30.9094 223.408 29.909C227.71 28.7087 233.411 26.8081 236.512 26.8081C240.514 26.8081 240.614 32.5098 240.614 36.6111V62.219C240.614 67.1205 240.614 68.3209 242.114 69.4212C243.715 70.1215 244.615 70.8217 244.615 72.5222C244.615 75.6232 242.114 75.7232 239.913 75.7232H225.009C222.808 75.7232 220.307 75.6232 220.307 72.5222C220.307 70.8217 221.208 70.1215 222.808 69.4212C224.309 68.3209 224.309 67.1205 224.309 62.219Z" fill="#FFD60A"/>
-            <path d="M195.588 30.1093V20.6064C195.588 11.7036 195.188 11.1034 192.387 9.50293C191.187 8.80272 189.886 8.30256 189.886 6.70207C189.886 4.90152 191.187 4.10127 194.688 3.10096C198.989 1.90059 204.691 0 207.792 0C211.793 0 211.893 5.70176 211.893 9.80303V62.0191C211.893 67.1207 212.293 68.3211 214.594 69.4214C215.994 70.1217 217.095 70.8219 217.095 72.5224C217.095 75.6234 213.994 75.7234 211.693 75.7234H201.49C196.288 75.7234 196.288 74.0229 196.288 69.5215C192.887 75.2232 187.686 77.2238 181.584 77.2238C167.98 77.2238 158.377 66.3205 158.377 52.8163C158.377 38.1118 169.18 26.8083 183.885 26.8083C188.386 26.8083 191.687 27.9086 195.588 30.1093ZM195.588 57.9179V44.5137C195.588 41.8129 195.388 39.3121 193.487 37.1115C191.887 35.2109 189.386 34.1105 186.885 34.1105C177.983 34.1105 175.682 45.0139 175.682 52.1161C175.682 59.0182 177.583 69.2214 186.385 69.2214C189.486 69.2214 192.387 67.6209 194.088 65.0201C195.488 62.7194 195.588 60.5187 195.588 57.9179Z" fill="#FFD60A"/>
-            <path d="M152.067 46.2145V62.0193C152.067 66.7208 152.167 68.1212 153.967 69.0215C156.168 70.1218 157.268 70.8221 157.268 72.5226C157.268 75.7236 154.267 75.7236 151.867 75.7236H141.463C136.462 75.7236 136.462 74.0231 136.462 69.5217C133.061 75.1234 127.059 77.224 120.957 77.224C111.554 77.224 102.952 72.0224 102.952 61.7193C102.952 47.5149 120.957 44.0138 131.961 44.0138H135.362C135.362 38.0119 132.461 33.5105 126.059 33.5105C119.957 33.5105 119.057 39.9125 112.755 39.9125C109.854 39.9125 106.553 38.6121 106.553 35.111C106.553 28.1089 122.358 26.8085 127.259 26.8085C144.664 26.8085 152.067 34.5108 152.067 46.2145ZM135.862 50.3157H134.061C126.959 50.3157 119.757 53.8168 119.757 61.8193C119.757 65.6205 121.957 69.0215 126.059 69.0215C129.36 69.0215 131.961 66.9209 133.761 64.22C135.862 60.819 135.862 60.7189 135.862 50.3157Z" fill="#FFD60A"/>
-            <path d="M71.3301 77.224C54.825 77.224 43.0214 67.1209 43.0214 52.2163C43.0214 39.9125 53.4246 26.8085 72.2304 26.8085C86.3347 26.8085 99.9389 36.7115 99.9389 51.7162C99.9389 67.421 85.8346 77.224 71.3301 77.224ZM71.4301 70.2219C81.4332 70.2219 82.7336 58.8184 82.7336 51.0159C82.7336 43.8137 80.5329 33.9107 71.6302 33.9107C62.5274 33.9107 60.2267 44.1138 60.2267 51.5161C60.2267 59.0184 61.8272 70.2219 71.4301 70.2219Z" fill="#FFD60A"/>
-            <path d="M6.90216 62.2194V43.9138C6.90216 41.513 5.90182 39.0122 2.70083 37.5118C1.20037 36.8116 0 36.0113 0 34.2108C0 31.71 3.00095 30.5096 4.90154 29.7094C7.00219 28.9091 13.2041 26.8085 15.4048 26.8085C18.5057 26.8085 20.5063 29.9094 21.1065 37.2117C23.5073 32.3102 28.4088 26.8085 34.2106 26.8085C38.5119 26.8085 41.7129 29.9094 41.7129 34.2108C41.7129 37.3117 39.9124 41.1129 36.4113 41.1129C33.8105 41.1129 31.8098 39.8125 29.7092 39.8125C27.6085 39.8125 23.2072 42.2132 23.2072 54.317V62.2194C23.2072 67.521 23.2072 68.1212 25.908 69.5217C27.2084 70.2219 28.3087 70.9221 28.3087 72.5226C28.3087 75.7236 25.3078 75.7236 22.9071 75.7236H7.20223C4.80149 75.7236 1.80057 75.7236 1.80057 72.5226C1.80057 70.9221 2.90093 70.2219 4.20133 69.5217C6.50204 68.3213 6.90216 67.9212 6.90216 62.2194Z" fill="#FFD60A"/>
+            <path d="M264.802 58.5183C266.202 64.8202 271.204 69.2216 277.706 69.2216C283.107 69.2216 287.209 66.8208 291.21 63.2197C292.61 62.0193 293.31 61.019 295.311 61.019C296.712 61.019 298.212 62.2194 298.212 63.7199C298.212 67.321 292.81 71.5223 290.109 73.0227C284.908 76.1237 279.706 77.224 273.504 77.224C259.9 77.224 246.596 68.3213 246.596 53.6167C246.596 36.8116 261.101 26.8085 276.705 26.8085C285.608 26.8085 297.212 30.9097 297.212 41.413C297.212 48.8153 290.109 55.9175 264.802 58.5183ZM263.901 51.8162C270.503 51.316 281.607 48.6152 281.607 40.3126C281.607 36.5115 279.606 33.8106 275.605 33.8106C267.202 33.8106 263.401 44.814 263.901 51.8162Z" fill="currentColor"/>
+            <path d="M230.811 21.1063C226.409 21.1063 221.308 18.5055 221.308 13.604C221.308 8.30237 226.209 5.20142 231.011 5.20142C235.912 5.20142 240.814 7.80222 240.814 13.2039C240.814 18.4055 235.312 21.1063 230.811 21.1063ZM224.309 62.219V47.4144C224.309 38.5117 223.909 37.9115 221.108 36.311C219.907 35.6108 218.607 35.1107 218.607 33.5102C218.607 31.7096 219.907 30.9094 223.408 29.909C227.71 28.7087 233.411 26.8081 236.512 26.8081C240.514 26.8081 240.614 32.5098 240.614 36.6111V62.219C240.614 67.1205 240.614 68.3209 242.114 69.4212C243.715 70.1215 244.615 70.8217 244.615 72.5222C244.615 75.6232 242.114 75.7232 239.913 75.7232H225.009C222.808 75.7232 220.307 75.6232 220.307 72.5222C220.307 70.8217 221.208 70.1215 222.808 69.4212C224.309 68.3209 224.309 67.1205 224.309 62.219Z" fill="currentColor"/>
+            <path d="M195.588 30.1093V20.6064C195.588 11.7036 195.188 11.1034 192.387 9.50293C191.187 8.80272 189.886 8.30256 189.886 6.70207C189.886 4.90152 191.187 4.10127 194.688 3.10096C198.989 1.90059 204.691 0 207.792 0C211.793 0 211.893 5.70176 211.893 9.80303V62.0191C211.893 67.1207 212.293 68.3211 214.594 69.4214C215.994 70.1217 217.095 70.8219 217.095 72.5224C217.095 75.6234 213.994 75.7234 211.693 75.7234H201.49C196.288 75.7234 196.288 74.0229 196.288 69.5215C192.887 75.2232 187.686 77.2238 181.584 77.2238C167.98 77.2238 158.377 66.3205 158.377 52.8163C158.377 38.1118 169.18 26.8083 183.885 26.8083C188.386 26.8083 191.687 27.9086 195.588 30.1093ZM195.588 57.9179V44.5137C195.588 41.8129 195.388 39.3121 193.487 37.1115C191.887 35.2109 189.386 34.1105 186.885 34.1105C177.983 34.1105 175.682 45.0139 175.682 52.1161C175.682 59.0182 177.583 69.2214 186.385 69.2214C189.486 69.2214 192.387 67.6209 194.088 65.0201C195.488 62.7194 195.588 60.5187 195.588 57.9179Z" fill="currentColor"/>
+            <path d="M152.067 46.2145V62.0193C152.067 66.7208 152.167 68.1212 153.967 69.0215C156.168 70.1218 157.268 70.8221 157.268 72.5226C157.268 75.7236 154.267 75.7236 151.867 75.7236H141.463C136.462 75.7236 136.462 74.0231 136.462 69.5217C133.061 75.1234 127.059 77.224 120.957 77.224C111.554 77.224 102.952 72.0224 102.952 61.7193C102.952 47.5149 120.957 44.0138 131.961 44.0138H135.362C135.362 38.0119 132.461 33.5105 126.059 33.5105C119.957 33.5105 119.057 39.9125 112.755 39.9125C109.854 39.9125 106.553 38.6121 106.553 35.111C106.553 28.1089 122.358 26.8085 127.259 26.8085C144.664 26.8085 152.067 34.5108 152.067 46.2145ZM135.862 50.3157H134.061C126.959 50.3157 119.757 53.8168 119.757 61.8193C119.757 65.6205 121.957 69.0215 126.059 69.0215C129.36 69.0215 131.961 66.9209 133.761 64.22C135.862 60.819 135.862 60.7189 135.862 50.3157Z" fill="currentColor"/>
+            <path d="M71.3301 77.224C54.825 77.224 43.0214 67.1209 43.0214 52.2163C43.0214 39.9125 53.4246 26.8085 72.2304 26.8085C86.3347 26.8085 99.9389 36.7115 99.9389 51.7162C99.9389 67.421 85.8346 77.224 71.3301 77.224ZM71.4301 70.2219C81.4332 70.2219 82.7336 58.8184 82.7336 51.0159C82.7336 43.8137 80.5329 33.9107 71.6302 33.9107C62.5274 33.9107 60.2267 44.1138 60.2267 51.5161C60.2267 59.0184 61.8272 70.2219 71.4301 70.2219Z" fill="currentColor"/>
+            <path d="M6.90216 62.2194V43.9138C6.90216 41.513 5.90182 39.0122 2.70083 37.5118C1.20037 36.8116 0 36.0113 0 34.2108C0 31.71 3.00095 30.5096 4.90154 29.7094C7.00219 28.9091 13.2041 26.8085 15.4048 26.8085C18.5057 26.8085 20.5063 29.9094 21.1065 37.2117C23.5073 32.3102 28.4088 26.8085 34.2106 26.8085C38.5119 26.8085 41.7129 29.9094 41.7129 34.2108C41.7129 37.3117 39.9124 41.1129 36.4113 41.1129C33.8105 41.1129 31.8098 39.8125 29.7092 39.8125C27.6085 39.8125 23.2072 42.2132 23.2072 54.317V62.2194C23.2072 67.521 23.2072 68.1212 25.908 69.5217C27.2084 70.2219 28.3087 70.9221 28.3087 72.5226C28.3087 75.7236 25.3078 75.7236 22.9071 75.7236H7.20223C4.80149 75.7236 1.80057 75.7236 1.80057 72.5226C1.80057 70.9221 2.90093 70.2219 4.20133 69.5217C6.50204 68.3213 6.90216 67.9212 6.90216 62.2194Z" fill="currentColor"/>
         </svg>
         <div class="nav-right">
             <a href="#features" class="nav-link">Features</a>
-            <a href="#download" class="btn">Download</a>
+            <a href="#new" class="nav-link">New in 1.1</a>
+            <div class="theme-switch">
+                <button type="button" class="theme-toggle" aria-expanded="false" aria-controls="theme-panel">
+                    <span class="theme-toggle-dot" aria-hidden="true"></span>Theme
+                </button>
+                <div class="theme-panel" id="theme-panel" role="group" aria-labelledby="theme-panel-title" hidden>
+                    <p class="theme-panel-title" id="theme-panel-title">Try a theme &mdash; just like in the app.</p>
+                    <div class="theme-options" role="group" aria-label="Theme">
+                        <button type="button" data-set-theme="pop" aria-pressed="false"><span class="sw" style="--sw-bg: #14081A; --sw-bg2: #FFFFFF; --sw-ac: #FF4FA3;" aria-hidden="true"></span>Pop</button>
+                        <button type="button" data-set-theme="indie" aria-pressed="false"><span class="sw" style="--sw-bg: #1A1714; --sw-bg2: #F6F1E7; --sw-ac: #FF6B52;" aria-hidden="true"></span>Indie</button>
+                        <button type="button" data-set-theme="roadie" aria-pressed="false"><span class="sw" style="--sw-bg: #000000; --sw-bg2: #FFFFFF; --sw-ac: #FFD60A;" aria-hidden="true"></span>Roadie</button>
+                        <button type="button" data-set-theme="club" aria-pressed="false"><span class="sw" style="--sw-bg: #0B0B2A; --sw-bg2: #F1F0FF; --sw-ac: #B6FF00;" aria-hidden="true"></span>Club</button>
+                        <button type="button" data-set-theme="punk" aria-pressed="false"><span class="sw" style="--sw-bg: #000000; --sw-bg2: #FFFFFF; --sw-ac: #FF2A2A;" aria-hidden="true"></span>Punk</button>
+                        <button type="button" data-set-theme="goth" aria-pressed="false"><span class="sw" style="--sw-bg: #0E0A12; --sw-bg2: #EDE6DA; --sw-ac: #B5334A;" aria-hidden="true"></span>Goth</button>
+                    </div>
+                    <div class="appearance-options" role="group" aria-label="Appearance">
+                        <button type="button" data-set-appearance="light" aria-pressed="false">Light</button>
+                        <button type="button" data-set-appearance="dark" aria-pressed="false">Dark</button>
+                        <button type="button" data-set-appearance="auto" aria-pressed="false">Auto</button>
+                    </div>
+                </div>
+            </div>
+            <a href="#download" class="btn" data-app-store>Download on the App Store</a>
         </div>
     </nav>
+
+    <p class="sr-only" id="theme-status" aria-live="polite"></p>
 
     <main id="main">
 
     <!-- HERO -->
     <section class="hero" aria-label="Introduction">
         <div class="hero-bg-cards" aria-hidden="true">
-            <div class="floating-card" style="width: 120px; height: 120px; background: rgba(255,214,10,0.06); top: 15%; left: 8%; animation-delay: 0s;"></div>
-            <div class="floating-card" style="width: 90px; height: 90px; background: rgba(255,214,10,0.04); top: 25%; right: 12%; animation-delay: -5s;"></div>
-            <div class="floating-card" style="width: 140px; height: 140px; background: rgba(255,214,10,0.05); bottom: 20%; left: 15%; animation-delay: -10s;"></div>
-            <div class="floating-card" style="width: 100px; height: 100px; background: rgba(255,214,10,0.03); bottom: 30%; right: 8%; animation-delay: -15s;"></div>
-            <div class="floating-card" style="width: 80px; height: 80px; background: rgba(255,214,10,0.04); top: 40%; left: 45%; animation-delay: -7s;"></div>
+            <div class="floating-card" style="width: 120px; height: 120px; background: color-mix(in srgb, var(--ink) 6%, transparent); top: 15%; left: 8%; animation-delay: 0s;"></div>
+            <div class="floating-card" style="width: 90px; height: 90px; background: color-mix(in srgb, var(--ink) 4%, transparent); top: 25%; right: 12%; animation-delay: -5s;"></div>
+            <div class="floating-card" style="width: 140px; height: 140px; background: color-mix(in srgb, var(--ink) 5%, transparent); bottom: 20%; left: 15%; animation-delay: -10s;"></div>
+            <div class="floating-card" style="width: 100px; height: 100px; background: color-mix(in srgb, var(--ink) 3%, transparent); bottom: 30%; right: 8%; animation-delay: -15s;"></div>
+            <div class="floating-card" style="width: 80px; height: 80px; background: color-mix(in srgb, var(--ink) 4%, transparent); top: 40%; left: 45%; animation-delay: -7s;"></div>
         </div>
 
         <div class="hero-content">
-            <div class="hero-badge">In beta on iPhone — TestFlight open</div>
+            <a class="hero-badge" href="#new">New in 1.1 &middot; Now on iPad</a>
             <h1>Track it.<br>Crate it.<br><span class="yellow">Share it.</span></h1>
             <p class="hero-sub">The album-first music companion. Build your queue, curate your crates, show the world your Top 4.</p>
             <div class="hero-cta">
-                <a href="#download" class="btn btn-lg">
+                <a href="#download" class="btn btn-lg" data-app-store>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-                    Get Roadie
+                    Download on the App Store
                 </a>
-                <a href="#features" class="btn btn-lg btn-ghost">See Features</a>
+                <a href="#new" class="btn btn-lg btn-ghost">What&rsquo;s new</a>
             </div>
         </div>
     </section>
 
     <!-- FEATURES -->
+    <!-- SCREENS -->
+    <!-- NOTE(terry): these are real app screens and show real album covers
+         (fair for now; swap for cleared artwork if a label ever asks). -->
+    <section class="showcase" aria-labelledby="screens-title">
+        <div class="features-header reveal">
+            <h2 id="screens-title">See it on your screen</h2>
+            <p>Real screens from Roadie 1.1. The iPhone ones wear whichever theme this page has on.</p>
+        </div>
+        <div class="screens-scroller" role="region" aria-label="App screens (scrolls sideways)" tabindex="0">
+            <ul class="screens">
+                <li>
+                    <figure>
+                        <img src="images/screens/roadie-dark-upnext.jpg" data-shot="upnext"
+                             width="600" height="1304" loading="lazy" decoding="async"
+                             alt="Up Next on iPhone: a grid of album covers to play next, with crates below.">
+                        <figcaption>Up Next</figcaption>
+                    </figure>
+                </li>
+                <li>
+                    <figure>
+                        <img src="images/screens/roadie-dark-crew.jpg" data-shot="crew"
+                             width="600" height="1304" loading="lazy" decoding="async"
+                             alt="Road Crew on iPhone: your card and a friend&rsquo;s card, each showing their Top 4 albums.">
+                        <figcaption>Road Crew</figcaption>
+                    </figure>
+                </li>
+                <li class="tablet">
+                    <figure>
+                        <img src="images/screens/01-ipadPro13-up-next-600.jpg"
+                             srcset="images/screens/01-ipadPro13-up-next-600.jpg 600w, images/screens/01-ipadPro13-up-next.jpg 1050w"
+                             sizes="(max-width: 768px) 226px, 300px" width="1050" height="1400" loading="lazy" decoding="async"
+                             alt="Roadie on iPad: two rows of album covers in Up Next, and the crates Sunday Morning and Loud.">
+                        <figcaption>iPad</figcaption>
+                    </figure>
+                </li>
+                <li>
+                    <figure>
+                        <img src="images/screens/roadie-dark-profile.jpg" data-shot="profile"
+                             width="600" height="1304" loading="lazy" decoding="async"
+                             alt="Profile on iPhone: four album covers as your Top 4, with Theme and App icon settings below.">
+                        <figcaption>Top 4</figcaption>
+                    </figure>
+                </li>
+            </ul>
+        </div>
+        <script>window.RoadieTheme && RoadieTheme.syncShots();</script>
+    </section>
+
     <section class="features" id="features" aria-label="Features">
         <div class="features-header reveal">
             <h2>Everything you need to<br>live with music</h2>
@@ -622,7 +1350,7 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
                 </div>
                 <h3>Crates</h3>
-                <p>Organize albums by mood, genre, season — whatever moves you. Like digging through bins at a record shop. And when a friend’s crate is that good? Steal it — one tap lifts the whole thing into your library.</p>
+                <p>Organise albums by mood, genre, season — whatever moves you. Like digging through bins at a record shop. And when a friend’s crate is that good? Steal it — one tap lifts the whole thing into your library.</p>
                 <div class="phone-mini">
                     <div class="mini-header">Crates</div>
                     <div class="mini-grid">
@@ -642,10 +1370,10 @@
                 <div class="phone-mini">
                     <div class="mini-header">Your Top 4</div>
                     <div class="mini-grid">
-                        <div class="mini-grid-item" style="background: linear-gradient(135deg, rgba(255,214,10,0.18), rgba(255,214,10,0.05));"></div>
-                        <div class="mini-grid-item" style="background: linear-gradient(135deg, rgba(255,214,10,0.14), rgba(255,214,10,0.04));"></div>
-                        <div class="mini-grid-item" style="background: linear-gradient(135deg, rgba(255,214,10,0.1), rgba(255,214,10,0.03));"></div>
-                        <div class="mini-grid-item" style="background: linear-gradient(135deg, rgba(255,214,10,0.08), rgba(255,214,10,0.02));"></div>
+                        <div class="mini-grid-item" style="background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 18%, transparent), color-mix(in srgb, var(--ink) 5%, transparent));"></div>
+                        <div class="mini-grid-item" style="background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 14%, transparent), color-mix(in srgb, var(--ink) 4%, transparent));"></div>
+                        <div class="mini-grid-item" style="background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 10%, transparent), color-mix(in srgb, var(--ink) 3%, transparent));"></div>
+                        <div class="mini-grid-item" style="background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 8%, transparent), color-mix(in srgb, var(--ink) 2%, transparent));"></div>
                     </div>
                 </div>
             </div>
@@ -672,7 +1400,173 @@
         </div>
     </section>
 
-    <!-- PRIVACY + PRO -->
+    <!-- NEW IN 1.1 -->
+    <section class="features" id="new" aria-labelledby="new-title">
+        <div class="features-header reveal">
+            <h2 id="new-title">New in 1.1</h2>
+            <p>A proper player, iPad, and a lot more colour.</p>
+        </div>
+
+        <div class="features-grid reveal-stagger">
+
+            <!-- PLAYER -->
+            <div class="feature-card wide">
+                <div>
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    </div>
+                    <h3>A proper player</h3>
+                    <p>Tap Now Playing for the full player, plus what&rsquo;s up next. When an album finishes, the next one in Up Next starts.</p>
+                    <ul class="chips" aria-label="In the player">
+                        <li>Scrubber</li>
+                        <li>AirPlay</li>
+                        <li>Shuffle and repeat</li>
+                        <li>Rate</li>
+                        <li>Crates</li>
+                        <li>Share</li>
+                    </ul>
+                </div>
+                <figure class="shot">
+                    <img src="images/screens/roadie-dark-10-player-400.jpg"
+                         srcset="images/screens/roadie-dark-10-player-400.jpg 400w, images/screens/roadie-dark-10-player.jpg 800w"
+                         sizes="240px" width="800" height="1739" loading="lazy" decoding="async"
+                         alt="The full player on iPhone: album art, a scrubber at 1:23, playback controls, volume and AirPlay, then shuffle, repeat, rate, crates and share buttons.">
+                    <figcaption>The player on iPhone, in Roadie dark</figcaption>
+                </figure>
+            </div>
+
+            <!-- IPAD + DUO -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18h2"/></svg>
+                </div>
+                <h3>iPad and iPhone Duo</h3>
+                <p>Roadie now runs natively on iPad, with a sidebar for your crates and keyboard shortcuts. On iPhone Duo it works folded, open or half open, with screens split around the fold.</p>
+                <div class="phone-mini" aria-hidden="true">
+                    <div class="mini-header">iPad &middot; iPhone Duo</div>
+                    <div class="mini-device-row">
+                        <div class="mini-ipad">
+                            <div class="mini-sidebar"><i></i><i></i><i></i><i></i><i></i></div>
+                            <div class="mini-tiles"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        </div>
+                        <div class="mini-duo">
+                            <div><i class="art"></i><i></i><i style="width: 60%;"></i></div>
+                            <div><i></i><i style="width: 70%;"></i><i></i><i style="width: 50%;"></i></div>
+                        </div>
+                    </div>
+                    <div class="mini-caption"><span>Sidebar</span><span>Half open</span></div>
+                </div>
+            </div>
+
+            <!-- ACCESSIBILITY -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+                </div>
+                <h3>Easier to read and use</h3>
+                <p>Text grows with your text size setting, colours have more contrast, every control is easier to hit, and VoiceOver reads it all.</p>
+                <div class="phone-mini" aria-hidden="true">
+                    <div class="mini-header">Text size</div>
+                    <div class="mini-text-sizes">
+                        <span style="font-size: 14px;">Aa</span>
+                        <span style="font-size: 20px;">Aa</span>
+                        <span style="font-size: 28px;">Aa</span>
+                        <span style="font-size: 38px;">Aa</span>
+                    </div>
+                    <div class="mini-toggle-row"><div class="mini-l1"></div><div class="mini-toggle"></div></div>
+                    <div class="mini-toggle-row"><div class="mini-l1" style="width: 70px;"></div><div class="mini-toggle"></div></div>
+                </div>
+            </div>
+
+            <!-- THEMES -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" style="fill: var(--ink);"/></svg>
+                </div>
+                <h3>Six themes</h3>
+                <p>Six looks from Pop to Goth, each in light and dark.</p>
+                <p class="howto">Profile &rarr; Theme. Or tap one here to try it on this page.</p>
+                <ul class="themes" aria-label="Themes, each in dark and light. Choose one to use it on this page.">
+                    <li class="theme pop"><button type="button" class="theme-tile" data-set-theme="pop" aria-pressed="false" aria-label="Pop"><span style="--sw-bg: #14081A; --sw-ac: #FF4FA3; --sw-ink: #FF6BB3;">Pop</span><span style="--sw-bg: #FFFFFF; --sw-ac: #FF2D87; --sw-ink: #D1006A;" aria-hidden="true">Pop</span></button></li>
+                    <li class="theme indie"><button type="button" class="theme-tile" data-set-theme="indie" aria-pressed="false" aria-label="Indie"><span style="--sw-bg: #1A1714; --sw-ac: #FF6B52; --sw-ink: #FF7D66;">Indie</span><span style="--sw-bg: #F6F1E7; --sw-ac: #D83A24; --sw-ink: #B5301C;" aria-hidden="true">Indie</span></button></li>
+                    <li class="theme roadie"><button type="button" class="theme-tile" data-set-theme="roadie" aria-pressed="false" aria-label="Roadie"><span style="--sw-bg: #000000; --sw-ac: #FFD60A; --sw-ink: #FFD60A;">Roadie</span><span style="--sw-bg: #FFFFFF; --sw-ac: #000000; --sw-ink: #7A5E00;" aria-hidden="true">Roadie</span></button></li>
+                    <li class="theme club"><button type="button" class="theme-tile" data-set-theme="club" aria-pressed="false" aria-label="Club"><span style="--sw-bg: #0B0B2A; --sw-ac: #B6FF00; --sw-ink: #B6FF00;">Club</span><span style="--sw-bg: #F1F0FF; --sw-ac: #3B2BD9; --sw-ink: #3B2BD9;" aria-hidden="true">Club</span></button></li>
+                    <li class="theme punk"><button type="button" class="theme-tile" data-set-theme="punk" aria-pressed="false" aria-label="Punk"><span style="--sw-bg: #000000; --sw-ac: #FF2A2A; --sw-ink: #FF4040;">Punk</span><span style="--sw-bg: #FFFFFF; --sw-ac: #E00000; --sw-ink: #CC0000;" aria-hidden="true">Punk</span></button></li>
+                    <li class="theme goth"><button type="button" class="theme-tile" data-set-theme="goth" aria-pressed="false" aria-label="Goth"><span style="--sw-bg: #0E0A12; --sw-ac: #B5334A; --sw-ink: #D9647A;">Goth</span><span style="--sw-bg: #EDE6DA; --sw-ac: #6E0F1F; --sw-ink: #6E0F1F;" aria-hidden="true">Goth</span></button></li>
+                </ul>
+            </div>
+
+            <!-- APP ICONS -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+                </div>
+                <h3>Sixteen app icons</h3>
+                <p>Fifteen colourways of the two-note mark, and a tooth.</p>
+                <p class="howto">Profile &rarr; App icon</p>
+                <ul class="icons" aria-label="The sixteen app icons">
+                    <li><img src="images/icons/classic.png" width="120" height="120" loading="lazy" decoding="async" alt="Classic: yellow notes on midnight blue"></li>
+                    <li><img src="images/icons/inverse.png" width="120" height="120" loading="lazy" decoding="async" alt="Inverse: midnight notes on yellow"></li>
+                    <li><img src="images/icons/tomato.png" width="120" height="120" loading="lazy" decoding="async" alt="Tomato: cream notes on tomato red"></li>
+                    <li><img src="images/icons/forest-pink.png" width="120" height="120" loading="lazy" decoding="async" alt="Forest pink: pink notes on forest green"></li>
+                    <li><img src="images/icons/mint.png" width="120" height="120" loading="lazy" decoding="async" alt="Mint: mint notes on black"></li>
+                    <li><img src="images/icons/cobalt-cream.png" width="120" height="120" loading="lazy" decoding="async" alt="Cobalt cream: cobalt notes on cream"></li>
+                    <li><img src="images/icons/plum-orange.png" width="120" height="120" loading="lazy" decoding="async" alt="Plum orange: orange notes on plum"></li>
+                    <li><img src="images/icons/lilac.png" width="120" height="120" loading="lazy" decoding="async" alt="Lilac: lilac notes on deep indigo"></li>
+                    <li><img src="images/icons/lime.png" width="120" height="120" loading="lazy" decoding="async" alt="Lime: black notes on lime"></li>
+                    <li><img src="images/icons/cobalt.png" width="120" height="120" loading="lazy" decoding="async" alt="Cobalt: white notes on cobalt blue"></li>
+                    <li><img src="images/icons/blush.png" width="120" height="120" loading="lazy" decoding="async" alt="Blush: tomato notes on blush pink"></li>
+                    <li><img src="images/icons/sky.png" width="120" height="120" loading="lazy" decoding="async" alt="Sky: sky-blue notes on navy"></li>
+                    <li><img src="images/icons/oxblood.png" width="120" height="120" loading="lazy" decoding="async" alt="Oxblood: gold notes on oxblood"></li>
+                    <li><img src="images/icons/sage.png" width="120" height="120" loading="lazy" decoding="async" alt="Sage: forest-green notes on sage"></li>
+                    <li><img src="images/icons/mono.png" width="120" height="120" loading="lazy" decoding="async" alt="Mono: white notes on black"></li>
+                    <li><img src="images/icons/tooth.png" width="120" height="120" loading="lazy" decoding="async" alt="Tooth: a white tooth on navy"></li>
+                </ul>
+            </div>
+
+            <!-- WIDGETS -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg>
+                </div>
+                <h3>Widgets</h3>
+                <p>Your Top 4 on your Home Screen, plus two new ones: a random album from your library, and what a friend last played.</p>
+                <div class="phone-mini" aria-hidden="true">
+                    <div class="mini-header">Home Screen</div>
+                    <div class="mini-widgets">
+                        <div class="mini-widget cover"><div class="mini-l1"></div><div class="mini-l2"></div></div>
+                        <div class="mini-widget"><div class="mini-avatar" style="width: 22px; height: 22px;"></div><div class="mini-l1"></div><div class="mini-l2"></div></div>
+                        <div class="mini-widget wide">
+                            <div class="mini-grid"><div class="mini-grid-item"></div><div class="mini-grid-item"></div><div class="mini-grid-item"></div><div class="mini-grid-item"></div></div>
+                            <div class="mini-lines"><div class="mini-l1" style="width: 50px;"></div><div class="mini-l2" style="width: 34px;"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IMPORT -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+                </div>
+                <h3>Import a whole list</h3>
+                <p>Paste a list of albums or a link, or share screenshots to Roadie. Crates and imports are now unlimited.</p>
+                <div class="phone-mini" aria-hidden="true">
+                    <div class="mini-header">Paste a list</div>
+                    <div class="mini-paste">
+                        <div class="mini-l1" style="width: 70%;"></div>
+                        <div class="mini-l1" style="width: 55%;"></div>
+                        <div class="mini-l1" style="width: 80%;"></div>
+                        <div class="mini-l1" style="width: 45%;"></div>
+                    </div>
+                    <div class="mini-buttons"><i></i><i></i></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PRIVACY + PRICING -->
     <section class="features" id="privacy" aria-label="Privacy and pricing">
         <div class="features-header reveal">
             <h2>No account. No server.<br>No catch.</h2>
@@ -690,15 +1584,15 @@
                 <div class="feature-icon">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20"/></svg>
                 </div>
-                <h3>Free now. Pro later.</h3>
-                <p>Everything you see today is free — and stays free. Down the track, Roadie Pro adds the power-user extras: unlimited crates, listening stats, library export. Your Top 4, your crew, and sharing will never sit behind a paywall.</p>
+                <h3>Free. Properly.</h3>
+                <p>No ads, no account, no trial. Unlimited crates and imports are included. Everything in Roadie today is free and stays free &mdash; your Top 4, your crew and sharing will never sit behind a paywall.</p>
             </div>
         </div>
     </section>
 
     <!-- TAGLINE -->
     <section class="tagline-band reveal" aria-label="About Roadie">
-        <h2><strong>Letterboxd for music.</strong><br>Track what you listen to. Curate what matters.<br>Show the world <span class="y">your sound.</span></h2>
+        <h2><strong>Social music.</strong><br>Track what you listen to. Curate what matters.<br>Show the world <span class="y">your sound.</span></h2>
     </section>
 
     <!-- CTA -->
@@ -708,13 +1602,15 @@
                 <img src="appIcon.png" alt="Roadie app icon">
             </div>
             <h2>Get Roadie</h2>
-            <p>Roadie is in open beta. The App Store release lands later this year — beta listeners keep everything.</p>
-            <!-- TODO(terry): paste the public TestFlight link below -->
-            <a href="#" class="btn btn-lg">
+            <p>Free on the App Store. Your Top 4 is waiting.</p>
+            <!-- TODO(terry): replace APPSTOREID in the href below with Roadie's numeric App Store ID.
+                 This is the one place the App Store URL lives: every other download link
+                 (marked data-app-store) copies it from here, and falls back to #download without JS. -->
+            <a href="https://apps.apple.com/app/roadie/idAPPSTOREID" class="btn btn-lg" id="app-store-link">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-                Join the TestFlight beta
+                Download on the App Store
             </a>
-            <div class="platforms">iPhone &bull; iOS 18+ &bull; Free in beta</div>
+            <div class="platforms">iPhone and iPad &middot; iOS 18 or later &middot; Free</div>
         </div>
     </section>
 
@@ -722,26 +1618,94 @@
 
     <!-- MOBILE STICKY CTA -->
     <div class="mobile-cta-bar">
-        <a href="#download" class="btn btn-lg">
+        <a href="#download" class="btn btn-lg" data-app-store>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-            Get Roadie
+            Download on the App Store
         </a>
     </div>
 
     <!-- FOOTER -->
     <footer>
         <svg viewBox="0 0 299 78" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M264.802 58.5183C266.202 64.8202 271.204 69.2216 277.706 69.2216C283.107 69.2216 287.209 66.8208 291.21 63.2197C292.61 62.0193 293.31 61.019 295.311 61.019C296.712 61.019 298.212 62.2194 298.212 63.7199C298.212 67.321 292.81 71.5223 290.109 73.0227C284.908 76.1237 279.706 77.224 273.504 77.224C259.9 77.224 246.596 68.3213 246.596 53.6167C246.596 36.8116 261.101 26.8085 276.705 26.8085C285.608 26.8085 297.212 30.9097 297.212 41.413C297.212 48.8153 290.109 55.9175 264.802 58.5183ZM263.901 51.8162C270.503 51.316 281.607 48.6152 281.607 40.3126C281.607 36.5115 279.606 33.8106 275.605 33.8106C267.202 33.8106 263.401 44.814 263.901 51.8162Z" fill="#FFD60A"/>
-            <path d="M230.811 21.1063C226.409 21.1063 221.308 18.5055 221.308 13.604C221.308 8.30237 226.209 5.20142 231.011 5.20142C235.912 5.20142 240.814 7.80222 240.814 13.2039C240.814 18.4055 235.312 21.1063 230.811 21.1063ZM224.309 62.219V47.4144C224.309 38.5117 223.909 37.9115 221.108 36.311C219.907 35.6108 218.607 35.1107 218.607 33.5102C218.607 31.7096 219.907 30.9094 223.408 29.909C227.71 28.7087 233.411 26.8081 236.512 26.8081C240.514 26.8081 240.614 32.5098 240.614 36.6111V62.219C240.614 67.1205 240.614 68.3209 242.114 69.4212C243.715 70.1215 244.615 70.8217 244.615 72.5222C244.615 75.6232 242.114 75.7232 239.913 75.7232H225.009C222.808 75.7232 220.307 75.6232 220.307 72.5222C220.307 70.8217 221.208 70.1215 222.808 69.4212C224.309 68.3209 224.309 67.1205 224.309 62.219Z" fill="#FFD60A"/>
-            <path d="M195.588 30.1093V20.6064C195.588 11.7036 195.188 11.1034 192.387 9.50293C191.187 8.80272 189.886 8.30256 189.886 6.70207C189.886 4.90152 191.187 4.10127 194.688 3.10096C198.989 1.90059 204.691 0 207.792 0C211.793 0 211.893 5.70176 211.893 9.80303V62.0191C211.893 67.1207 212.293 68.3211 214.594 69.4214C215.994 70.1217 217.095 70.8219 217.095 72.5224C217.095 75.6234 213.994 75.7234 211.693 75.7234H201.49C196.288 75.7234 196.288 74.0229 196.288 69.5215C192.887 75.2232 187.686 77.2238 181.584 77.2238C167.98 77.2238 158.377 66.3205 158.377 52.8163C158.377 38.1118 169.18 26.8083 183.885 26.8083C188.386 26.8083 191.687 27.9086 195.588 30.1093ZM195.588 57.9179V44.5137C195.588 41.8129 195.388 39.3121 193.487 37.1115C191.887 35.2109 189.386 34.1105 186.885 34.1105C177.983 34.1105 175.682 45.0139 175.682 52.1161C175.682 59.0182 177.583 69.2214 186.385 69.2214C189.486 69.2214 192.387 67.6209 194.088 65.0201C195.488 62.7194 195.588 60.5187 195.588 57.9179Z" fill="#FFD60A"/>
-            <path d="M152.067 46.2145V62.0193C152.067 66.7208 152.167 68.1212 153.967 69.0215C156.168 70.1218 157.268 70.8221 157.268 72.5226C157.268 75.7236 154.267 75.7236 151.867 75.7236H141.463C136.462 75.7236 136.462 74.0231 136.462 69.5217C133.061 75.1234 127.059 77.224 120.957 77.224C111.554 77.224 102.952 72.0224 102.952 61.7193C102.952 47.5149 120.957 44.0138 131.961 44.0138H135.362C135.362 38.0119 132.461 33.5105 126.059 33.5105C119.957 33.5105 119.057 39.9125 112.755 39.9125C109.854 39.9125 106.553 38.6121 106.553 35.111C106.553 28.1089 122.358 26.8085 127.259 26.8085C144.664 26.8085 152.067 34.5108 152.067 46.2145ZM135.862 50.3157H134.061C126.959 50.3157 119.757 53.8168 119.757 61.8193C119.757 65.6205 121.957 69.0215 126.059 69.0215C129.36 69.0215 131.961 66.9209 133.761 64.22C135.862 60.819 135.862 60.7189 135.862 50.3157Z" fill="#FFD60A"/>
-            <path d="M71.3301 77.224C54.825 77.224 43.0214 67.1209 43.0214 52.2163C43.0214 39.9125 53.4246 26.8085 72.2304 26.8085C86.3347 26.8085 99.9389 36.7115 99.9389 51.7162C99.9389 67.421 85.8346 77.224 71.3301 77.224ZM71.4301 70.2219C81.4332 70.2219 82.7336 58.8184 82.7336 51.0159C82.7336 43.8137 80.5329 33.9107 71.6302 33.9107C62.5274 33.9107 60.2267 44.1138 60.2267 51.5161C60.2267 59.0184 61.8272 70.2219 71.4301 70.2219Z" fill="#FFD60A"/>
-            <path d="M6.90216 62.2194V43.9138C6.90216 41.513 5.90182 39.0122 2.70083 37.5118C1.20037 36.8116 0 36.0113 0 34.2108C0 31.71 3.00095 30.5096 4.90154 29.7094C7.00219 28.9091 13.2041 26.8085 15.4048 26.8085C18.5057 26.8085 20.5063 29.9094 21.1065 37.2117C23.5073 32.3102 28.4088 26.8085 34.2106 26.8085C38.5119 26.8085 41.7129 29.9094 41.7129 34.2108C41.7129 37.3117 39.9124 41.1129 36.4113 41.1129C33.8105 41.1129 31.8098 39.8125 29.7092 39.8125C27.6085 39.8125 23.2072 42.2132 23.2072 54.317V62.2194C23.2072 67.521 23.2072 68.1212 25.908 69.5217C27.2084 70.2219 28.3087 70.9221 28.3087 72.5226C28.3087 75.7236 25.3078 75.7236 22.9071 75.7236H7.20223C4.80149 75.7236 1.80057 75.7236 1.80057 72.5226C1.80057 70.9221 2.90093 70.2219 4.20133 69.5217C6.50204 68.3213 6.90216 67.9212 6.90216 62.2194Z" fill="#FFD60A"/>
+            <path d="M264.802 58.5183C266.202 64.8202 271.204 69.2216 277.706 69.2216C283.107 69.2216 287.209 66.8208 291.21 63.2197C292.61 62.0193 293.31 61.019 295.311 61.019C296.712 61.019 298.212 62.2194 298.212 63.7199C298.212 67.321 292.81 71.5223 290.109 73.0227C284.908 76.1237 279.706 77.224 273.504 77.224C259.9 77.224 246.596 68.3213 246.596 53.6167C246.596 36.8116 261.101 26.8085 276.705 26.8085C285.608 26.8085 297.212 30.9097 297.212 41.413C297.212 48.8153 290.109 55.9175 264.802 58.5183ZM263.901 51.8162C270.503 51.316 281.607 48.6152 281.607 40.3126C281.607 36.5115 279.606 33.8106 275.605 33.8106C267.202 33.8106 263.401 44.814 263.901 51.8162Z" fill="currentColor"/>
+            <path d="M230.811 21.1063C226.409 21.1063 221.308 18.5055 221.308 13.604C221.308 8.30237 226.209 5.20142 231.011 5.20142C235.912 5.20142 240.814 7.80222 240.814 13.2039C240.814 18.4055 235.312 21.1063 230.811 21.1063ZM224.309 62.219V47.4144C224.309 38.5117 223.909 37.9115 221.108 36.311C219.907 35.6108 218.607 35.1107 218.607 33.5102C218.607 31.7096 219.907 30.9094 223.408 29.909C227.71 28.7087 233.411 26.8081 236.512 26.8081C240.514 26.8081 240.614 32.5098 240.614 36.6111V62.219C240.614 67.1205 240.614 68.3209 242.114 69.4212C243.715 70.1215 244.615 70.8217 244.615 72.5222C244.615 75.6232 242.114 75.7232 239.913 75.7232H225.009C222.808 75.7232 220.307 75.6232 220.307 72.5222C220.307 70.8217 221.208 70.1215 222.808 69.4212C224.309 68.3209 224.309 67.1205 224.309 62.219Z" fill="currentColor"/>
+            <path d="M195.588 30.1093V20.6064C195.588 11.7036 195.188 11.1034 192.387 9.50293C191.187 8.80272 189.886 8.30256 189.886 6.70207C189.886 4.90152 191.187 4.10127 194.688 3.10096C198.989 1.90059 204.691 0 207.792 0C211.793 0 211.893 5.70176 211.893 9.80303V62.0191C211.893 67.1207 212.293 68.3211 214.594 69.4214C215.994 70.1217 217.095 70.8219 217.095 72.5224C217.095 75.6234 213.994 75.7234 211.693 75.7234H201.49C196.288 75.7234 196.288 74.0229 196.288 69.5215C192.887 75.2232 187.686 77.2238 181.584 77.2238C167.98 77.2238 158.377 66.3205 158.377 52.8163C158.377 38.1118 169.18 26.8083 183.885 26.8083C188.386 26.8083 191.687 27.9086 195.588 30.1093ZM195.588 57.9179V44.5137C195.588 41.8129 195.388 39.3121 193.487 37.1115C191.887 35.2109 189.386 34.1105 186.885 34.1105C177.983 34.1105 175.682 45.0139 175.682 52.1161C175.682 59.0182 177.583 69.2214 186.385 69.2214C189.486 69.2214 192.387 67.6209 194.088 65.0201C195.488 62.7194 195.588 60.5187 195.588 57.9179Z" fill="currentColor"/>
+            <path d="M152.067 46.2145V62.0193C152.067 66.7208 152.167 68.1212 153.967 69.0215C156.168 70.1218 157.268 70.8221 157.268 72.5226C157.268 75.7236 154.267 75.7236 151.867 75.7236H141.463C136.462 75.7236 136.462 74.0231 136.462 69.5217C133.061 75.1234 127.059 77.224 120.957 77.224C111.554 77.224 102.952 72.0224 102.952 61.7193C102.952 47.5149 120.957 44.0138 131.961 44.0138H135.362C135.362 38.0119 132.461 33.5105 126.059 33.5105C119.957 33.5105 119.057 39.9125 112.755 39.9125C109.854 39.9125 106.553 38.6121 106.553 35.111C106.553 28.1089 122.358 26.8085 127.259 26.8085C144.664 26.8085 152.067 34.5108 152.067 46.2145ZM135.862 50.3157H134.061C126.959 50.3157 119.757 53.8168 119.757 61.8193C119.757 65.6205 121.957 69.0215 126.059 69.0215C129.36 69.0215 131.961 66.9209 133.761 64.22C135.862 60.819 135.862 60.7189 135.862 50.3157Z" fill="currentColor"/>
+            <path d="M71.3301 77.224C54.825 77.224 43.0214 67.1209 43.0214 52.2163C43.0214 39.9125 53.4246 26.8085 72.2304 26.8085C86.3347 26.8085 99.9389 36.7115 99.9389 51.7162C99.9389 67.421 85.8346 77.224 71.3301 77.224ZM71.4301 70.2219C81.4332 70.2219 82.7336 58.8184 82.7336 51.0159C82.7336 43.8137 80.5329 33.9107 71.6302 33.9107C62.5274 33.9107 60.2267 44.1138 60.2267 51.5161C60.2267 59.0184 61.8272 70.2219 71.4301 70.2219Z" fill="currentColor"/>
+            <path d="M6.90216 62.2194V43.9138C6.90216 41.513 5.90182 39.0122 2.70083 37.5118C1.20037 36.8116 0 36.0113 0 34.2108C0 31.71 3.00095 30.5096 4.90154 29.7094C7.00219 28.9091 13.2041 26.8085 15.4048 26.8085C18.5057 26.8085 20.5063 29.9094 21.1065 37.2117C23.5073 32.3102 28.4088 26.8085 34.2106 26.8085C38.5119 26.8085 41.7129 29.9094 41.7129 34.2108C41.7129 37.3117 39.9124 41.1129 36.4113 41.1129C33.8105 41.1129 31.8098 39.8125 29.7092 39.8125C27.6085 39.8125 23.2072 42.2132 23.2072 54.317V62.2194C23.2072 67.521 23.2072 68.1212 25.908 69.5217C27.2084 70.2219 28.3087 70.9221 28.3087 72.5226C28.3087 75.7236 25.3078 75.7236 22.9071 75.7236H7.20223C4.80149 75.7236 1.80057 75.7236 1.80057 72.5226C1.80057 70.9221 2.90093 70.2219 4.20133 69.5217C6.50204 68.3213 6.90216 67.9212 6.90216 62.2194Z" fill="currentColor"/>
         </svg>
+        <nav aria-label="Footer">
+            <ul class="footer-links">
+                <li><a href="privacy.html">Privacy</a></li>
+                <li><a href="#download" data-app-store>App Store</a></li>
+            </ul>
+        </nav>
         <p>&copy; 2026 Roadie. Made for music lovers.</p>
     </footer>
 
     <script>
+        // Every download link (data-app-store) points at the App Store URL on the
+        // #download button, so the ID only lives in one place. Without JS they
+        // still land on that button via #download.
+        const APP_STORE_URL = document.getElementById('app-store-link').href;
+        document.querySelectorAll('[data-app-store]').forEach(a => { a.href = APP_STORE_URL; });
+
+        // THEME SWITCHER
+        (function () {
+            if (!window.RoadieTheme) return;
+            const root = document.documentElement;
+            const NAMES = { pop: 'Pop', indie: 'Indie', roadie: 'Roadie', club: 'Club', punk: 'Punk', goth: 'Goth' };
+            const toggle = document.querySelector('.theme-toggle');
+            const panel = document.getElementById('theme-panel');
+            const status = document.getElementById('theme-status');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+            function sync() {
+                const t = RoadieTheme.get();
+                document.querySelectorAll('[data-set-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setTheme === t.theme)));
+                document.querySelectorAll('[data-set-appearance]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setAppearance === t.appearance)));
+                themeColor.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim());
+            }
+
+            function choose(key, value) {
+                if (!reduceMotion.matches) {
+                    root.classList.add('theme-fade');
+                    clearTimeout(choose.timer);
+                    choose.timer = setTimeout(() => root.classList.remove('theme-fade'), 250);
+                }
+                RoadieTheme.set(key, value);
+                const t = RoadieTheme.get();
+                status.textContent = 'Theme: ' + NAMES[t.theme] + ', ' + (t.appearance === 'auto' ? 'automatic, ' + t.resolved + ' now' : t.resolved) + '.';
+            }
+
+            document.addEventListener('click', e => {
+                const themeBtn = e.target.closest('[data-set-theme]');
+                const appearanceBtn = e.target.closest('[data-set-appearance]');
+                if (themeBtn) choose('theme', themeBtn.dataset.setTheme);
+                if (appearanceBtn) choose('appearance', appearanceBtn.dataset.setAppearance);
+                if (!panel.hidden && !e.target.closest('.theme-switch')) setOpen(false);
+            });
+
+            function setOpen(open, focusToggle) {
+                panel.hidden = !open;
+                toggle.setAttribute('aria-expanded', String(open));
+                if (open) (panel.querySelector('[data-set-theme][aria-pressed="true"]') || panel.querySelector('button')).focus();
+                else if (focusToggle) toggle.focus();
+            }
+
+            toggle.addEventListener('click', () => setOpen(panel.hidden));
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && !panel.hidden) setOpen(false, true);
+            });
+            document.querySelector('.theme-switch').addEventListener('focusout', e => {
+                if (!panel.hidden && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+            });
+
+            root.addEventListener('roadie:theme', sync);
+            sync();
+        })();
+
         // Check reduced motion preference
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -756,7 +1720,9 @@
                 entries.forEach(entry => {
                     if (entry.isIntersecting) entry.target.classList.add('visible');
                 });
-            }, { threshold: 0.15 });
+            // Trigger on the element's top edge, not a share of its height:
+            // the stacked card grids on phones are taller than 0.15 x viewport allows.
+            }, { threshold: 0, rootMargin: '0px 0px -15% 0px' });
             reveals.forEach(el => observer.observe(el));
         }
 

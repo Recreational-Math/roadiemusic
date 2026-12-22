@@ -16,6 +16,7 @@
   .wordmark { font: 700 48px/1 "Iowan Old Style", Palatino, Georgia, serif; color: var(--yellow); }
   h1 { font-size: 20px; margin-top: 18px; }
   p  { color: rgba(235,235,245,0.6); max-width: 40ch; margin: 10px auto 0; }
+  a.badge:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
   a.badge {
     display: inline-block; margin-top: 26px; padding: 12px 22px;
     background: var(--yellow); color: #000; border-radius: 999px;
@@ -28,9 +29,17 @@
   <div class="wordmark">roadie</div>
   <h1 id="headline">This page wandered off</h1>
   <p id="sub">Head back to the start.</p>
-  <a class="badge" href="/">roadiemusic.com.au</a>
+  <a class="badge" id="badge" href="/">roadiemusic.com.au</a>
 </main>
 <script>
+  // TODO(terry): replace APPSTOREID with Roadie's numeric App Store ID (same ID as index.html).
+  const APP_STORE_URL = "https://apps.apple.com/app/roadie/idAPPSTOREID";
+  function showAppStoreBadge() {
+    const badge = document.getElementById("badge");
+    badge.href = APP_STORE_URL;
+    badge.textContent = "Download on the App Store";
+  }
+
   // Crew invite links (/crew/<id>) open the app or App Clip on iPhone.
   // Anyone else lands here — turn the 404 into an invitation.
   if (location.pathname.startsWith("/crew/")) {
@@ -38,6 +47,17 @@
     document.getElementById("sub").textContent =
       "Open this link on an iPhone to see their Top 4 and join them on Roadie.";
     document.title = "You're invited to Roadie";
+    showAppStoreBadge();
+  }
+
+  // Album import links (/add…) open the app on iPhone or iPad, which imports
+  // the albums. Anyone without Roadie lands here.
+  if (location.pathname.startsWith("/add")) {
+    document.getElementById("headline").textContent = "Albums to add to Roadie";
+    document.getElementById("sub").textContent =
+      "Open this link on an iPhone or iPad with Roadie installed to import these albums.";
+    document.title = "Albums to add to Roadie";
+    showAppStoreBadge();
   }
 </script>
 </body>
