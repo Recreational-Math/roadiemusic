@@ -1,0 +1,114 @@
+/* ROADIE THEMES, shared by every page.
+   The app's six themes, light and dark, straight from Theme.swift
+   (contrast-tested there). Fills use --accent with --on-accent text;
+   links, icons and highlighted words use --ink; the wordmark uses --logo.
+   --dim is --secondary faded only as far as 4.5:1 on --bg and --surface allows.
+
+   Each theme also has a shape and a type voice, as in the app:
+   --rs        corner-radius scale (Theme.radiusScale)
+   --display   names and titles (Theme.displayFace); body text is always SF
+   --label-*   section labels (Theme.label): system sans everywhere except
+               Punk (mono, uppercase) and Goth (serif small caps)
+
+   :root is Roadie dark, which is also what shows with JS off. */
+:root {
+    color-scheme: dark;
+    --bg: #000000; --surface: #121212; --surface-raised: #1F1F1F;
+    --text: #FFFFFF; --secondary: #EBEBF5; --dim: #86868C;
+    --accent: #FFD60A; --on-accent: #000000; --ink: #FFD60A; --logo: #FFD60A;
+
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif;
+    --rs: 1;
+    --display: var(--font); --display-stretch: normal; --display-caps: normal; --display-scale: 1;
+    --label-font: var(--font); --label-case: none; --label-track: 0; --label-caps: normal; --label-size: 13px;
+}
+
+[data-theme="pop"]    { --rs: 1.6;  --display: ui-rounded, "SF Pro Rounded", var(--font); }
+[data-theme="indie"]  { --rs: 0.5;  --display: ui-serif, "New York", Georgia, serif; }
+[data-theme="roadie"] { --rs: 1;    --display: var(--font); }
+[data-theme="club"]   { --rs: 1.25; --display: var(--font); --display-stretch: expanded; --display-scale: 0.92; }
+[data-theme="punk"]   { --rs: 0;    --display: ui-monospace, "SF Mono", Menlo, monospace; --display-scale: 0.9;
+                        --label-font: ui-monospace, "SF Mono", Menlo, monospace; --label-case: uppercase;
+                        --label-track: 0.6px; --label-size: 12px; }
+[data-theme="goth"]   { --rs: 0.25; --display: ui-serif, "New York", Georgia, serif; --display-caps: small-caps;
+                        --label-font: ui-serif, "New York", Georgia, serif; --label-caps: small-caps;
+                        --label-track: 0.8px; --label-size: 14px; }
+
+[data-theme="pop"][data-appearance="dark"] {
+    color-scheme: dark;
+    --bg: #14081A; --surface: #200F29; --surface-raised: #2E1739;
+    --text: #FFFFFF; --secondary: #F6E9FF; --dim: #908498;
+    --accent: #FF4FA3; --on-accent: #1A0010; --ink: #FF6BB3; --logo: #FF4FA3;
+}
+[data-theme="pop"][data-appearance="light"] {
+    color-scheme: light;
+    --bg: #FFFFFF; --surface: #FFF0F6; --surface-raised: #FFE0EC;
+    --text: #1A1A1F; --secondary: #1A1A1F; --dim: #68686B;
+    --accent: #FF2D87; --on-accent: #1A0010; --ink: #D1006A; --logo: #FF2D87;
+}
+[data-theme="indie"][data-appearance="dark"] {
+    color-scheme: dark;
+    --bg: #1A1714; --surface: #231F1B; --surface-raised: #2E2924;
+    --text: #F3ECDD; --secondary: #F3ECDD; --dim: #969087;
+    --accent: #FF6B52; --on-accent: #1A1714; --ink: #FF7D66; --logo: #FF6B52;
+}
+[data-theme="indie"][data-appearance="light"] {
+    color-scheme: light;
+    --bg: #F6F1E7; --surface: #EEE7D9; --surface-raised: #E4DBC9;
+    --text: #1E1B16; --secondary: #1E1B16; --dim: #635F59;
+    --accent: #D83A24; --on-accent: #FFFFFF; --ink: #B5301C; --logo: #D83A24;
+}
+[data-theme="roadie"][data-appearance="dark"] {
+    color-scheme: dark;
+    --bg: #000000; --surface: #121212; --surface-raised: #1F1F1F;
+    --text: #FFFFFF; --secondary: #EBEBF5; --dim: #86868C;
+    --accent: #FFD60A; --on-accent: #000000; --ink: #FFD60A; --logo: #FFD60A;
+}
+[data-theme="roadie"][data-appearance="light"] {
+    color-scheme: light;
+    --bg: #FFFFFF; --surface: #F4F4F2; --surface-raised: #E9E9E6;
+    --text: #000000; --secondary: #1C1C1E; --dim: #69696A;
+    --accent: #000000; --on-accent: #FFD60A; --ink: #7A5E00; --logo: #7A5E00;
+}
+[data-theme="club"][data-appearance="dark"] {
+    color-scheme: dark;
+    --bg: #0B0B2A; --surface: #13133D; --surface-raised: #1C1C52;
+    --text: #F2F4FF; --secondary: #F2F4FF; --dim: #88899D;
+    --accent: #B6FF00; --on-accent: #0B0B2A; --ink: #B6FF00; --logo: #B6FF00;
+}
+[data-theme="club"][data-appearance="light"] {
+    color-scheme: light;
+    --bg: #F1F0FF; --surface: #E6E4FF; --surface-raised: #D8D5FF;
+    --text: #0B0B2A; --secondary: #0B0B2A; --dim: #5B5B75;
+    --accent: #3B2BD9; --on-accent: #B6FF00; --ink: #3B2BD9; --logo: #3B2BD9;
+}
+[data-theme="punk"][data-appearance="dark"] {
+    color-scheme: dark;
+    --bg: #000000; --surface: #111111; --surface-raised: #1E1E1E;
+    --text: #FFFFFF; --secondary: #FFFFFF; --dim: #858585;
+    --accent: #FF2A2A; --on-accent: #000000; --ink: #FF4040; --logo: #FF2A2A;
+}
+[data-theme="punk"][data-appearance="light"] {
+    color-scheme: light;
+    --bg: #FFFFFF; --surface: #F0F0F0; --surface-raised: #E2E2E2;
+    --text: #000000; --secondary: #000000; --dim: #636363;
+    --accent: #E00000; --on-accent: #FFFFFF; --ink: #CC0000; --logo: #E00000;
+}
+[data-theme="goth"][data-appearance="dark"] {
+    color-scheme: dark;
+    --bg: #0E0A12; --surface: #17111D; --surface-raised: #221A2A;
+    --text: #E8E0D0; --secondary: #F6EEDD; --dim: #8B8580;
+    --accent: #B5334A; --on-accent: #FFF6E6; --ink: #D9647A; --logo: #D9647A;
+}
+[data-theme="goth"][data-appearance="light"] {
+    color-scheme: light;
+    --bg: #EDE6DA; --surface: #E3DACB; --surface-raised: #D6CBB9;
+    --text: #1A1218; --secondary: #1A1218; --dim: #5B5454;
+    --accent: #6E0F1F; --on-accent: #F2EADB; --ink: #6E0F1F; --logo: #6E0F1F;
+}
+
+/* Tints derived from the theme (resolved on <html>, where the theme is set) */
+:root, [data-theme] {
+    --line: color-mix(in srgb, var(--text) 8%, transparent);
+    --line-strong: color-mix(in srgb, var(--text) 12%, transparent);
+}

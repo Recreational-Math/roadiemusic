@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="roadie" data-appearance="dark">
+<html lang="en-AU" data-theme="roadie" data-appearance="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Roadie is where people who care about albums keep their taste: set your Top 4, line up what to play next, and see what your crew is listening to. Now on iPhone and iPad. Free, no account, no algorithm.">
+    <meta name="description" content="Roadie is social music for people who care about albums: set your Top 4, line up what to play next, and see what your crew is listening to. Now on iPhone and iPad. Free, no account, no algorithm.">
     <title>Roadie — Your albums. Your crew. Your taste.</title>
     <link rel="canonical" href="https://roadiemusic.com.au/">
     <meta name="theme-color" content="#000000">
@@ -11,26 +11,35 @@
     <!-- Link previews -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Roadie">
+    <meta property="og:locale" content="en_AU">
     <meta property="og:title" content="Roadie — Your albums. Your crew. Your taste.">
-    <meta property="og:description" content="Set your Top 4, keep Up Next and follow your Road Crew. Now on iPad, with a full player, six themes and sixteen app icons.">
+    <meta property="og:description" content="Social music for album people. Set your Top 4, keep Up Next and follow your Road Crew. Now on iPad, with a full player, six themes and sixteen app icons.">
     <meta property="og:url" content="https://roadiemusic.com.au/">
-    <meta property="og:image" content="https://roadiemusic.com.au/images/screens/01-ipadPro13-up-next.jpg">
-    <meta property="og:image:width" content="1050">
-    <meta property="og:image:height" content="1400">
-    <meta property="og:image:alt" content="Roadie on iPad: a grid of albums in Up Next above two crates.">
+    <meta property="og:image" content="https://roadiemusic.com.au/images/og.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Roadie: social music. Three iPhone screens showing Up Next, Road Crew and a Top 4.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Roadie — Your albums. Your crew. Your taste.">
-    <meta name="twitter:description" content="Set your Top 4, keep Up Next and follow your Road Crew. Now on iPad, with a full player, six themes and sixteen app icons.">
-    <meta name="twitter:image" content="https://roadiemusic.com.au/images/screens/01-ipadPro13-up-next.jpg">
+    <meta name="twitter:description" content="Social music for album people. Set your Top 4, keep Up Next and follow your Road Crew. Now on iPad, with a full player, six themes and sixteen app icons.">
+    <meta name="twitter:image" content="https://roadiemusic.com.au/images/og.png">
+    <meta name="twitter:image:alt" content="Roadie: social music. Three iPhone screens showing Up Next, Road Crew and a Top 4.">
     <meta name="apple-itunes-app" content="app-id=6759518803">
 
-    <link rel="icon" type="image/png" href="appIcon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://is1-ssl.mzstatic.com">
     <script>
         // Theme before first paint (no flash). A theme or appearance the visitor
         // picked is remembered; otherwise the theme is random on each visit and
         // the appearance follows the system. Without JS the page stays Roadie dark.
         (function () {
             var THEMES = ['pop', 'indie', 'roadie', 'club', 'punk', 'goth'];
+            // Background of each theme, for the browser's theme-color (from Theme.swift)
+            var BG = { 'pop-dark': '#14081A', 'pop-light': '#FFFFFF', 'indie-dark': '#1A1714', 'indie-light': '#F6F1E7',
+                       'roadie-dark': '#000000', 'roadie-light': '#FFFFFF', 'club-dark': '#0B0B2A', 'club-light': '#F1F0FF',
+                       'punk-dark': '#000000', 'punk-light': '#FFFFFF', 'goth-dark': '#0E0A12', 'goth-light': '#EDE6DA' };
             var root = document.documentElement;
             var store = {};
             try { store.theme = localStorage.getItem('roadie-theme'); store.appearance = localStorage.getItem('roadie-appearance'); } catch (e) {}
@@ -39,6 +48,8 @@
                 theme: THEMES.indexOf(store.theme) >= 0 ? store.theme : THEMES[Math.floor(Math.random() * THEMES.length)],
                 appearance: store.appearance === 'light' || store.appearance === 'dark' ? store.appearance : 'auto'
             };
+            // The privacy page wears the same theme for the rest of this visit.
+            try { sessionStorage.setItem('roadie-visit-theme', state.theme); } catch (e) {}
             function resolved() { return state.appearance === 'auto' ? (dark.matches ? 'dark' : 'light') : state.appearance; }
             function syncShots() {
                 var imgs = document.querySelectorAll('img[data-shot]');
@@ -50,10 +61,14 @@
             function apply() {
                 root.setAttribute('data-theme', state.theme);
                 root.setAttribute('data-appearance', resolved());
+                var m = document.querySelector('meta[name="theme-color"]');
+                if (m) m.setAttribute('content', BG[state.theme + '-' + resolved()]);
                 syncShots();
                 root.dispatchEvent(new CustomEvent('roadie:theme'));
             }
             root.classList.add('js');
+            // Scroll reveals only hide content when they can be revealed again.
+            if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('io');
             apply();
             dark.addEventListener('change', function () { if (state.appearance === 'auto') apply(); });
             window.RoadieTheme = {
@@ -62,108 +77,21 @@
                 set: function (key, value) {
                     state[key] = value;
                     try { localStorage.setItem(key === 'theme' ? 'roadie-theme' : 'roadie-appearance', value); } catch (e) {}
+                    try { if (key === 'theme') sessionStorage.setItem('roadie-visit-theme', value); } catch (e) {}
                     apply();
                 },
                 syncShots: syncShots
             };
+            // Start fetching the album picks now; the covers script at the end uses them.
+            try {
+                if (window.fetch) window.RoadiePicks = fetch('images/covers/picks.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+                if (window.RoadiePicks) window.RoadiePicks.catch(function () {});
+            } catch (e) {}
         })();
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-        /* THEMES
-           The app's six themes, light and dark, straight from Theme.swift
-           (contrast-tested there). Fills use --accent with --on-accent text;
-           links, icons and highlighted words use --ink; the wordmark uses --logo.
-           --dim is --secondary faded only as far as 4.5:1 on --bg and --surface allows.
-           :root is Roadie dark, which is also what shows with JS off. */
-        :root {
-            color-scheme: dark;
-            --bg: #000000; --surface: #121212; --surface-raised: #1F1F1F;
-            --text: #FFFFFF; --secondary: #EBEBF5; --dim: #86868C;
-            --accent: #FFD60A; --on-accent: #000000; --ink: #FFD60A; --logo: #FFD60A;
-            --font: 'Plus Jakarta Sans', system-ui, sans-serif;
-        }
-
-        [data-theme="pop"][data-appearance="dark"] {
-            color-scheme: dark;
-            --bg: #14081A; --surface: #200F29; --surface-raised: #2E1739;
-            --text: #FFFFFF; --secondary: #F6E9FF; --dim: #908498;
-            --accent: #FF4FA3; --on-accent: #1A0010; --ink: #FF6BB3; --logo: #FF4FA3;
-        }
-        [data-theme="pop"][data-appearance="light"] {
-            color-scheme: light;
-            --bg: #FFFFFF; --surface: #FFF0F6; --surface-raised: #FFE0EC;
-            --text: #1A1A1F; --secondary: #1A1A1F; --dim: #68686B;
-            --accent: #FF2D87; --on-accent: #1A0010; --ink: #D1006A; --logo: #FF2D87;
-        }
-        [data-theme="indie"][data-appearance="dark"] {
-            color-scheme: dark;
-            --bg: #1A1714; --surface: #231F1B; --surface-raised: #2E2924;
-            --text: #F3ECDD; --secondary: #F3ECDD; --dim: #969087;
-            --accent: #FF6B52; --on-accent: #1A1714; --ink: #FF7D66; --logo: #FF6B52;
-        }
-        [data-theme="indie"][data-appearance="light"] {
-            color-scheme: light;
-            --bg: #F6F1E7; --surface: #EEE7D9; --surface-raised: #E4DBC9;
-            --text: #1E1B16; --secondary: #1E1B16; --dim: #635F59;
-            --accent: #D83A24; --on-accent: #FFFFFF; --ink: #B5301C; --logo: #D83A24;
-        }
-        [data-theme="roadie"][data-appearance="dark"] {
-            color-scheme: dark;
-            --bg: #000000; --surface: #121212; --surface-raised: #1F1F1F;
-            --text: #FFFFFF; --secondary: #EBEBF5; --dim: #86868C;
-            --accent: #FFD60A; --on-accent: #000000; --ink: #FFD60A; --logo: #FFD60A;
-        }
-        [data-theme="roadie"][data-appearance="light"] {
-            color-scheme: light;
-            --bg: #FFFFFF; --surface: #F4F4F2; --surface-raised: #E9E9E6;
-            --text: #000000; --secondary: #1C1C1E; --dim: #69696A;
-            --accent: #000000; --on-accent: #FFD60A; --ink: #7A5E00; --logo: #7A5E00;
-        }
-        [data-theme="club"][data-appearance="dark"] {
-            color-scheme: dark;
-            --bg: #0B0B2A; --surface: #13133D; --surface-raised: #1C1C52;
-            --text: #F2F4FF; --secondary: #F2F4FF; --dim: #88899D;
-            --accent: #B6FF00; --on-accent: #0B0B2A; --ink: #B6FF00; --logo: #B6FF00;
-        }
-        [data-theme="club"][data-appearance="light"] {
-            color-scheme: light;
-            --bg: #F1F0FF; --surface: #E6E4FF; --surface-raised: #D8D5FF;
-            --text: #0B0B2A; --secondary: #0B0B2A; --dim: #5B5B75;
-            --accent: #3B2BD9; --on-accent: #B6FF00; --ink: #3B2BD9; --logo: #3B2BD9;
-        }
-        [data-theme="punk"][data-appearance="dark"] {
-            color-scheme: dark;
-            --bg: #000000; --surface: #111111; --surface-raised: #1E1E1E;
-            --text: #FFFFFF; --secondary: #FFFFFF; --dim: #858585;
-            --accent: #FF2A2A; --on-accent: #000000; --ink: #FF4040; --logo: #FF2A2A;
-        }
-        [data-theme="punk"][data-appearance="light"] {
-            color-scheme: light;
-            --bg: #FFFFFF; --surface: #F0F0F0; --surface-raised: #E2E2E2;
-            --text: #000000; --secondary: #000000; --dim: #636363;
-            --accent: #E00000; --on-accent: #FFFFFF; --ink: #CC0000; --logo: #E00000;
-        }
-        [data-theme="goth"][data-appearance="dark"] {
-            color-scheme: dark;
-            --bg: #0E0A12; --surface: #17111D; --surface-raised: #221A2A;
-            --text: #E8E0D0; --secondary: #F6EEDD; --dim: #8B8580;
-            --accent: #B5334A; --on-accent: #FFF6E6; --ink: #D9647A; --logo: #D9647A;
-        }
-        [data-theme="goth"][data-appearance="light"] {
-            color-scheme: light;
-            --bg: #EDE6DA; --surface: #E3DACB; --surface-raised: #D6CBB9;
-            --text: #1A1218; --secondary: #1A1218; --dim: #5B5454;
-            --accent: #6E0F1F; --on-accent: #F2EADB; --ink: #6E0F1F; --logo: #6E0F1F;
-        }
-
-        /* Tints derived from the theme (resolved on <html>, where the theme is set) */
-        :root, [data-theme] {
-            --line: color-mix(in srgb, var(--text) 8%, transparent);
-            --line-strong: color-mix(in srgb, var(--text) 12%, transparent);
-        }
 
         /* A short colour fade when the visitor switches theme (never with reduced motion) */
         @media (prefers-reduced-motion: no-preference) {
@@ -173,7 +101,8 @@
             }
         }
 
-        html { scroll-behavior: smooth; }
+        /* Anchor jumps and focus never land under the fixed nav (or the phone download bar) */
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
         body {
             background: var(--bg);
@@ -182,6 +111,16 @@
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
         }
+
+        /* Display type: each theme's own face, as in the app */
+        h1, h2, h3, .display {
+            font-family: var(--display);
+            font-stretch: var(--display-stretch);
+            font-variant-caps: var(--display-caps);
+        }
+
+        h1, h2, h3, .hero-sub, .features-header p, .cta-card p { text-wrap: balance; }
+        .feature-card p, .howto { text-wrap: pretty; }
 
         /* SKIP LINK */
         .skip-link {
@@ -198,9 +137,7 @@
             z-index: 200;
             transition: top 0.2s;
         }
-        .skip-link:focus {
-            top: 0;
-        }
+        .skip-link:focus { top: 0; }
 
         /* FOCUS VISIBLE */
         :focus-visible {
@@ -224,7 +161,7 @@
             border-bottom: 1px solid var(--line);
         }
 
-        .site-nav svg { height: 22px; width: auto; color: var(--logo); display: block; }
+        .site-nav > svg { height: 22px; width: auto; color: var(--logo); display: block; }
 
         .nav-right { display: flex; gap: 24px; align-items: center; }
         .nav-link {
@@ -246,7 +183,7 @@
             text-decoration: none;
             font-weight: 700;
             font-size: 14px;
-            border-radius: 12px;
+            border-radius: calc(12px * var(--rs));
             transition: transform 0.2s, box-shadow 0.2s;
         }
 
@@ -260,66 +197,55 @@
         .btn-lg {
             padding: 16px 32px;
             font-size: 16px;
-            border-radius: 16px;
+            border-radius: calc(16px * var(--rs));
         }
 
         /* HERO */
         .hero {
-            min-height: 100vh;
+            min-height: min(100vh, 900px);
             display: flex;
-            flex-direction: column;
-            justify-content: center;
             align-items: center;
-            text-align: center;
+            justify-content: center;
             padding: 120px 32px 80px;
             position: relative;
             overflow: hidden;
         }
 
-        .hero-bg-cards {
-            position: absolute;
-            inset: 0;
-            overflow: hidden;
-            pointer-events: none;
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1100px;
+            display: grid;
+            justify-items: center;
+            text-align: center;
+            gap: 56px;
         }
-
-        .floating-card {
-            position: absolute;
-            border-radius: 12px;
-            opacity: 0.22;
-            animation: float 20s infinite ease-in-out;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            25% { transform: translateY(-30px) rotate(2deg); }
-            50% { transform: translateY(-15px) rotate(-1deg); }
-            75% { transform: translateY(-40px) rotate(1.5deg); }
-        }
-
-        .hero-content { position: relative; z-index: 2; }
 
         .hero-badge {
+            position: relative;
             display: inline-flex;
             align-items: center;
             gap: 8px;
             padding: 8px 20px;
-            background: color-mix(in srgb, var(--ink) 8%, transparent);
-            border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+            /* Opaque, so nothing behind it can change its contrast */
+            background: color-mix(in srgb, var(--ink) 8%, var(--bg));
+            border: 1px solid color-mix(in srgb, var(--ink) 15%, var(--bg));
             border-radius: 100px;
             font-size: 13px;
             font-weight: 600;
             color: var(--ink);
             text-decoration: none;
             margin-bottom: 32px;
-            opacity: 0;
-            animation: pop 0.6s 0.2s forwards;
+            animation: pop 0.6s 0.2s backwards;
             transition: background 0.3s, border-color 0.3s;
         }
+        /* A taller hit area than the pill shows */
+        .hero-badge::after { content: ''; position: absolute; inset: -5px 0; }
 
         a.hero-badge:hover {
-            background: color-mix(in srgb, var(--ink) 14%, transparent);
-            border-color: color-mix(in srgb, var(--ink) 30%, transparent);
+            background: color-mix(in srgb, var(--ink) 14%, var(--bg));
+            border-color: color-mix(in srgb, var(--ink) 30%, var(--bg));
         }
 
         .hero-badge::before {
@@ -328,7 +254,7 @@
             height: 6px;
             background: var(--ink);
             border-radius: 50%;
-            animation: blink 2s infinite;
+            animation: blink 2s 2;
         }
 
         @keyframes blink {
@@ -337,12 +263,12 @@
         }
 
         .hero h1 {
-            font-size: clamp(40px, 7vw, 80px);
+            font-size: calc(clamp(40px, 7vw, 80px) * var(--display-scale));
             font-weight: 800;
             line-height: 1.05;
+            letter-spacing: -0.03em;
             margin-bottom: 16px;
-            opacity: 0;
-            animation: pop 0.6s 0.4s forwards;
+            animation: pop 0.6s 0.4s backwards;
         }
 
         .hero h1 .yellow { color: var(--ink); }
@@ -350,11 +276,10 @@
         .hero-sub {
             font-size: clamp(16px, 2vw, 20px);
             color: var(--dim);
-            max-width: 480px;
+            max-width: 520px;
             line-height: 1.6;
             margin: 0 auto 40px;
-            opacity: 0;
-            animation: pop 0.6s 0.6s forwards;
+            animation: pop 0.6s 0.6s backwards;
         }
 
         .hero-cta {
@@ -362,19 +287,81 @@
             gap: 12px;
             justify-content: center;
             flex-wrap: wrap;
-            opacity: 0;
-            animation: pop 0.6s 0.8s forwards;
+            animation: pop 0.6s 0.8s backwards;
         }
 
         .btn-ghost {
-            background: color-mix(in srgb, var(--text) 6%, transparent);
+            background: var(--surface);
             color: var(--text);
             border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
         }
 
         .btn-ghost:hover {
-            background: color-mix(in srgb, var(--text) 10%, transparent);
+            background: color-mix(in srgb, var(--text) 6%, var(--surface));
             box-shadow: none;
+        }
+
+        /* The hero shot: a real screen in the page's theme, with album covers
+           floating around the phone (never behind any text). */
+        .hero-shot {
+            position: relative;
+            isolation: isolate;
+            --k: 0.62;
+            animation: pop 0.8s 0.5s backwards;
+        }
+
+        .hero-shot img {
+            display: block;
+            height: 340px;
+            width: auto;
+            aspect-ratio: 600 / 1304;
+            border-radius: 28px;
+            border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+            background: var(--surface);
+            box-shadow: 0 30px 80px color-mix(in srgb, #000 30%, transparent);
+        }
+
+        html:not(.js) .hero-shot img[data-shot] { display: none; }
+
+        .hero-covers { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+
+        .floating-card {
+            position: absolute;
+            width: calc(var(--w) * var(--k) * 1px);
+            height: calc(var(--w) * var(--k) * 1px);
+            border-radius: calc(4px * var(--rs));
+            opacity: 0.85;
+            box-shadow: 0 18px 40px color-mix(in srgb, #000 30%, transparent);
+            animation: float 20s infinite ease-in-out;
+        }
+        /* Drift for a few seconds, then stay still (WCAG 2.2.2) */
+        .hero-covers.still .floating-card { animation-play-state: paused; }
+
+        .floating-card:nth-child(1) { --w: 130; top: 6%;     left:  calc(-110px * var(--k)); animation-delay: 0s; }
+        .floating-card:nth-child(2) { --w: 100; top: 18%;    right: calc(-96px * var(--k));  animation-delay: -5s; }
+        .floating-card:nth-child(3) { --w: 140; bottom: 14%; left:  calc(-126px * var(--k)); animation-delay: -10s; }
+        .floating-card:nth-child(4) { --w: 110; bottom: -3%; right: calc(-74px * var(--k));  animation-delay: -15s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-18px) rotate(2deg); }
+            50% { transform: translateY(-8px) rotate(-1deg); }
+            75% { transform: translateY(-24px) rotate(1.5deg); }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-inner {
+                grid-template-columns: minmax(0, 1fr) auto;
+                align-items: center;
+                justify-items: start;
+                text-align: left;
+                gap: 48px;
+                padding-right: 80px;
+            }
+            .hero-sub { margin-left: 0; }
+            .hero-cta { justify-content: flex-start; }
+            .hero-shot { --k: 1; }
+            .hero-shot img { height: 560px; }
         }
 
         /* FEATURES GRID */
@@ -390,8 +377,9 @@
         }
 
         .features-header h2 {
-            font-size: clamp(28px, 4vw, 44px);
+            font-size: calc(clamp(28px, 4vw, 44px) * var(--display-scale));
             font-weight: 800;
+            letter-spacing: -0.02em;
             margin-bottom: 12px;
         }
 
@@ -409,10 +397,12 @@
         .feature-card {
             background: var(--surface);
             border: 1px solid var(--line);
-            border-radius: 20px;
+            border-radius: calc(20px * var(--rs));
             padding: 32px 32px;
             position: relative;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
             transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
             cursor: default;
         }
@@ -439,11 +429,12 @@
             width: 48px;
             height: 48px;
             background: color-mix(in srgb, var(--ink) 8%, transparent);
-            border-radius: 12px;
+            border-radius: calc(12px * var(--rs));
             display: flex;
             align-items: center;
             justify-content: center;
             margin-bottom: 20px;
+            flex-shrink: 0;
         }
 
         .feature-icon svg {
@@ -457,7 +448,7 @@
         }
 
         .feature-card h3 {
-            font-size: 22px;
+            font-size: calc(22px * var(--display-scale));
             font-weight: 700;
             margin-bottom: 10px;
         }
@@ -466,92 +457,218 @@
             font-size: 15px;
             line-height: 1.6;
             color: var(--secondary);
+            max-width: 62ch;
         }
 
+        /* MOCKUPS: small app screens drawn in the page's theme. They sit at the
+           bottom of their card so a row of cards lines up. */
         .feature-card .phone-mini {
-            margin-top: 28px;
+            margin-top: auto;
             width: 100%;
-            min-height: 200px;
-            height: auto;
-            background: color-mix(in srgb, var(--text) 2%, transparent);
-            border: 1px solid color-mix(in srgb, var(--text) 6%, transparent);
-            border-radius: 16px;
+            background: var(--bg);
+            border: 1px solid var(--line-strong);
+            border-radius: calc(16px * var(--rs));
             overflow: hidden;
             padding: 16px;
+            color: var(--text);
         }
+        .feature-card > :has(+ .phone-mini) { margin-bottom: 28px; }
+        .phone-mini.flush { padding: 0; }
 
-        .mini-header {
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--ink);
-            margin-bottom: 12px;
+        /* Album art: a themed placeholder until the random pick loads; the local
+           cover (in --cover) shows without JS or when a pick can't load. */
+        .cv {
+            display: block;
+            background-color: var(--surface);
+            background-image: linear-gradient(135deg, color-mix(in srgb, var(--ink) 16%, transparent), color-mix(in srgb, var(--ink) 4%, transparent));
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
         }
+        html:not(.js) .cv, .cv.fb { background-image: var(--cover); }
 
-        .mini-row {
-            display: flex; gap: 8px; margin-bottom: 8px; align-items: center;
+        .mk-label {
+            font: 600 var(--label-size)/1.25 var(--label-font);
+            text-transform: var(--label-case);
+            letter-spacing: var(--label-track);
+            font-variant-caps: var(--label-caps);
+            color: var(--dim);
+            margin-bottom: 10px;
         }
-        .mini-thumb { width: 40px; height: 40px; background: color-mix(in srgb, var(--ink) 8%, transparent); border-radius: 4px; flex-shrink: 0; }
-        .mini-lines { display: flex; flex-direction: column; gap: 4px; }
-        .mini-l1 { width: 90px; height: 8px; background: color-mix(in srgb, var(--text) 12%, transparent); border-radius: 2px; }
-        .mini-l2 { width: 60px; height: 6px; background: color-mix(in srgb, var(--text) 6%, transparent); border-radius: 2px; }
+        .mk-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .mk-row .mk-ink { color: var(--ink); }
+        .mk-row .mk-count { color: var(--dim); }
+        .mk-plus { font: 400 20px/0.8 var(--font); color: var(--ink); }
 
-        .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-        .mini-grid-item {
-            aspect-ratio: 1;
-            background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 10%, transparent), color-mix(in srgb, var(--ink) 3%, transparent));
-            border-radius: 6px;
-        }
+        .mk-ic { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+        .mk-nav { display: flex; align-items: center; gap: 10px; padding: 14px 14px 10px; color: var(--ink); }
+        .mk-nav .mk-wm { height: 19px; width: auto; color: var(--logo); }
+        .mk-sp { flex: 1; }
+
+        /* Up Next: the app's edge-to-edge grid of covers */
+        .mk-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+        .mk-grid3 .cv { aspect-ratio: 1; }
+        /* Two rows beside the Crates card; all three when the cards stack */
+        @media (min-width: 701px) { .mk-grid3 .cv:nth-child(n+7) { display: none; } }
+
+        /* Crates: a flush 2x2 mosaic, then the name and count */
+        .mk-crates { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .mk-crate { min-width: 0; }
+        .mk-mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; border-radius: calc(8px * var(--rs)); overflow: hidden; }
+        .mk-mosaic > i { display: block; aspect-ratio: 1; }
+        .mk-mosaic > .mk-empty { background: var(--surface); }
+        .mk-crate b { display: block; margin-top: 6px; font: 600 13px/1.3 var(--display); font-stretch: var(--display-stretch); font-variant-caps: var(--display-caps); color: var(--text); }
+        .mk-crate small { display: block; font-size: 11px; color: var(--dim); }
+
+        /* Top 4 */
+        .mk-top4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 320px; margin-inline: auto; }
+        .mk-top4 .cv { aspect-ratio: 1; border-radius: calc(8px * var(--rs)); }
+        .mk-top4-wrap .mk-row svg { color: var(--ink); }
 
         /* Road Crew card, as in the app: four covers in a row, then the name bar. */
-        .crew-card { border-radius: 10px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
-        .crew-card + .crew-card { margin-top: 8px; }
+        .crew-card { border-radius: calc(10px * var(--rs)); overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+        .crew-card + .mk-label { margin-top: 18px; }
         .crew-strip { display: grid; grid-template-columns: repeat(4, 1fr); }
-        .crew-strip .mini-grid-item { border-radius: 0; box-shadow: none; }
-        .crew-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; }
+        .crew-strip .cv { aspect-ratio: 1; }
+        .crew-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; min-height: 46px; }
         .crew-who { display: flex; flex-direction: column; min-width: 0; }
-        .crew-name { font-weight: 700; font-size: 13px; color: var(--text); line-height: 1.25; }
+        .crew-name { font: 600 14px/1.25 var(--display); font-stretch: var(--display-stretch); font-variant-caps: var(--display-caps); color: var(--text); }
         .crew-handle { font: 11px/1.3 ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink); }
-        .crew-status { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--secondary); white-space: nowrap; }
-        .crew-status svg { width: 6px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+        .crew-status { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--secondary); white-space: nowrap; }
+        .crew-status svg { width: 6px; height: 10px; fill: none; stroke: var(--dim); stroke-width: 1.6; }
+        .crew-you { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 100px; background: var(--surface-raised); color: var(--text); }
 
-        /* Album art in the mockups: covers set inline as background-image. */
-        .mini-thumb, .mini-grid-item, .mini-tiles i, .mini-duo i.art, .floating-card, .mini-widget.cover {
-            background-size: cover; background-position: center; background-repeat: no-repeat;
+        /* Widgets on a Home Screen */
+        .phone-mini.mk-home {
+            background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 28%, var(--bg)), color-mix(in srgb, var(--ink) 10%, var(--bg)));
+            padding: 16px;
         }
-        .mini-thumb[style*="images/covers"], .mini-grid-item[style*="images/covers"], .mini-tiles i[style*="images/covers"] {
-            box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent);
+        .mk-widgets { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 340px; margin-inline: auto; }
+        .wg {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            border-radius: 20px;
+            background: var(--bg);
+            overflow: hidden;
+            box-shadow: 0 4px 18px color-mix(in srgb, #000 14%, transparent);
+            min-width: 0;
         }
+        .wg-s { aspect-ratio: 1; }
+        .wg-m { grid-column: 1 / -1; aspect-ratio: 2.1 / 1; flex-direction: row; gap: 12px; border-radius: 22px; }
+        .wg .mk-wm { height: 12px; width: auto; color: var(--logo); }
+        .wg-s .mk-wm { position: absolute; top: 10px; right: 10px; z-index: 1; }
+        .wg-cover::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.7), transparent 60%); }
+        .wg-cap { position: relative; margin-top: auto; color: #fff; min-width: 0; }
+        .wg b, .wg-cap b { display: block; font: 600 12px/1.25 var(--font); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .wg-cap span { display: block; font-size: 10px; opacity: 0.85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .wg-thumb { width: 42%; aspect-ratio: 1; border-radius: 6px; }
+        .wg-txt { margin-top: auto; min-width: 0; }
+        .wg-dim { display: block; font-size: 10px; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .wg-mosaic { flex-shrink: 0; height: 100%; aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border-radius: 6px; overflow: hidden; }
+        .wg-side { flex: 1; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+        .wg-side .mk-wm { margin-top: auto; align-self: flex-start; }
+        .wg-side b { margin-top: auto; }
 
-        .mini-avatar { width: 32px; height: 32px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 8%, transparent); flex-shrink: 0; }
+        /* Paste a list sheet */
+        .mk-sheetbar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; margin-bottom: 12px; }
+        .mk-sheetbar b { text-align: center; font-size: 13px; font-weight: 600; }
+        .mk-cap { padding: 5px 11px; border-radius: 100px; font-size: 12px; font-weight: 500; color: var(--ink); background: color-mix(in srgb, var(--text) 6%, var(--bg)); border: 1px solid var(--line); }
+        .mk-help { font-size: 11px; line-height: 1.45; color: var(--dim); margin-bottom: 10px; }
+        .mk-field { background: color-mix(in srgb, var(--text) 5%, var(--bg)); border-radius: calc(10px * var(--rs)); padding: 10px 12px; font-size: 12px; line-height: 1.7; color: var(--text); margin-bottom: 10px; }
+        .mk-btn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; border-radius: calc(10px * var(--rs)); background: color-mix(in srgb, var(--text) 6%, var(--bg)); font-size: 12px; font-weight: 600; color: var(--ink); }
+        .mk-btn .mk-ic { width: 14px; height: 14px; }
+        .mk-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+        .mk-btn.go { background: var(--accent); color: var(--on-accent); }
+
+        /* Text size */
+        .mini-text-sizes {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1;
+            margin: 4px 0 10px;
+        }
+        .mk-note { font-size: 11px; line-height: 1.4; color: var(--dim); margin-bottom: 14px; }
+        .mk-toggle-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 12px; background: var(--surface); font-size: 13px; }
+        .mk-toggle-row:first-of-type { border-radius: calc(10px * var(--rs)) calc(10px * var(--rs)) 0 0; }
+        .mk-toggle-row + .mk-toggle-row { border-top: 1px solid var(--line); border-radius: 0 0 calc(10px * var(--rs)) calc(10px * var(--rs)); }
+        .mini-toggle { width: 38px; height: 23px; border-radius: 12px; background: var(--accent); position: relative; flex-shrink: 0; }
+        /* iOS switch knobs are always white */
+        .mini-toggle::after { content: ''; position: absolute; top: 2px; right: 2px; width: 19px; height: 19px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25); }
+
+        /* iPad and iPhone Duo */
+        .mk-devices { display: flex; gap: 14px; align-items: flex-end; }
+        .mk-device { min-width: 0; }
+        .mk-device figcaption { margin-top: 8px; font-size: 11px; color: var(--dim); text-align: center; }
+        .mk-device.ipad { flex: 3.3; }
+        .mk-device.duo { flex: 2; }
+        .mk-ipad, .mk-duo {
+            container-type: inline-size;
+            border: 1px solid var(--line-strong);
+            border-radius: 10px;
+            background: var(--bg);
+            overflow: hidden;
+            font-size: clamp(6px, 2.75cqw, 9px);
+            line-height: 1.3;
+        }
+        .mk-ipad { aspect-ratio: 4 / 3; display: grid; grid-template-columns: 31% 1fr; }
+        .mk-side { background: var(--surface); padding: 5% 4%; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+        .mk-side-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+        .mk-side-top span { padding: 1px 6px; border-radius: 100px; background: var(--surface-raised); }
+        .mk-side-top i { width: 1.6em; height: 1.2em; border: 1px solid var(--dim); border-radius: 3px; }
+        .mk-side ul { list-style: none; }
+        .mk-side li { padding: 2px 5px; border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .mk-side li.on { background: var(--surface-raised); color: var(--ink); font-weight: 600; }
+        .mk-side li.ink { color: var(--ink); }
+        .mk-side .cap { color: var(--dim); padding: 6px 5px 1px; }
+        .mk-main { min-width: 0; overflow: hidden; }
+        .mk-main .mk-nav, .mk-duo .mk-nav { padding: 5% 5% 3%; gap: 6px; }
+        .mk-main .mk-wm, .mk-duo .mk-wm { height: 1.5em; }
+        .mk-main .mk-ic, .mk-duo .mk-ic { width: 1.3em; height: 1.3em; }
+        .mk-grid6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; }
+        .mk-grid6 .cv, .mk-grid2 .cv { aspect-ratio: 1; }
+        .mk-ipad .mk-crates { grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 5px 5% 0; }
+        .mk-ipad .mk-crate b, .mk-duo .mk-crate b { font-size: 1em; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .mk-ipad .mk-crate small, .mk-duo .mk-crate small { font-size: 0.85em; }
+        .mk-ipad .mk-mosaic, .mk-duo .mk-mosaic { border-radius: calc(4px * var(--rs)); }
+
+        .mk-duo { aspect-ratio: 1.42; display: grid; grid-template-columns: 1fr 1fr; position: relative; }
+        .mk-duo::after { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--line-strong); }
+        .mk-pane { min-width: 0; overflow: hidden; }
+        .mk-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; }
+        .mk-pane.right { padding: 5% 26% 0 7%; }
+        .mk-pane.right .mk-row { margin-bottom: 5px; color: var(--dim); font-weight: 600; }
+        .mk-rail { position: absolute; right: 3%; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 0.6em; padding: 0.7em 0.45em; border-radius: 100px; background: var(--surface-raised); }
+        .mk-rail i { width: 1.1em; height: 1.1em; border-radius: 50%; background: var(--dim); }
+        .mk-rail i:first-child { background: var(--ink); }
 
         /* TAGLINE BAND */
         .tagline-band {
-            padding: 100px 32px;
+            padding: 40px 32px 60px;
             text-align: center;
             position: relative;
         }
 
-        .tagline-band::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 15%; right: 15%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 20%, transparent), transparent);
-        }
-
-        .tagline-band h2 {
-            font-size: clamp(24px, 3.5vw, 40px);
+        .tagline {
+            font-family: var(--display);
+            font-stretch: var(--display-stretch);
+            font-variant-caps: var(--display-caps);
+            font-size: calc(clamp(24px, 3.5vw, 40px) * var(--display-scale));
             font-weight: 700;
+            letter-spacing: -0.02em;
             color: var(--secondary);
-            max-width: 700px;
+            max-width: 1000px;
             margin: 0 auto;
             line-height: 1.4;
         }
-
-        .tagline-band h2 strong { color: var(--text); }
-        .tagline-band h2 .y { color: var(--ink); }
+        .tagline .line { display: block; }
+        .tagline strong { color: var(--text); }
+        .tagline .y { color: var(--ink); }
 
         /* CTA SECTION */
         .cta-section {
@@ -564,7 +681,7 @@
             margin: 0 auto;
             background: var(--surface);
             border: 1px solid var(--line);
-            border-radius: 20px;
+            border-radius: calc(20px * var(--rs));
             padding: 64px 48px;
             position: relative;
             overflow: hidden;
@@ -588,15 +705,12 @@
             overflow: hidden;
         }
 
-        .cta-card .app-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+        .cta-card .app-icon img { width: 100%; height: 100%; object-fit: cover; }
 
         .cta-card h2 {
-            font-size: 32px;
+            font-size: calc(32px * var(--display-scale));
             font-weight: 800;
+            letter-spacing: -0.02em;
             margin-bottom: 12px;
         }
 
@@ -626,14 +740,9 @@
         }
 
         /* SCREENS — real app screens, one row; scrolls sideways when it can't fit */
-        .showcase {
-            padding: 40px 0 80px;
-        }
-
+        .showcase { padding: 40px 0 40px; }
         .showcase .features-header { padding: 0 32px; }
 
-        /* One row; centred when it fits, scrolls sideways inside its own box
-           (never the page) when it doesn't. */
         .screens-scroller {
             max-width: 1164px;
             margin: 0 auto;
@@ -652,9 +761,7 @@
             margin: 0 auto;
         }
 
-        .screens li { scroll-snap-align: center; }
-
-        .screens li { flex: 0 0 auto; }
+        .screens li { flex: 0 0 auto; scroll-snap-align: center; }
 
         .screens img {
             display: block;
@@ -665,7 +772,7 @@
             background: var(--surface);
         }
 
-        .screens .tablet img { border-radius: 20px; }
+        .screens .tablet img { border-radius: 18px; }
 
         .screens figcaption,
         .shot figcaption {
@@ -693,6 +800,7 @@
             border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
         }
 
+        /* Tags, not buttons */
         .chips {
             list-style: none;
             display: flex;
@@ -703,11 +811,11 @@
 
         .chips li {
             padding: 6px 14px;
-            border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
             border-radius: 100px;
+            background: color-mix(in srgb, var(--ink) 10%, transparent);
             font-size: 13px;
             font-weight: 600;
-            color: var(--ink);
+            color: var(--text);
         }
 
         .feature-card .howto {
@@ -717,7 +825,7 @@
         }
 
         /* Theme swatches: each tile is the theme's dark (left) and light (right)
-           background, with its accent as the dot and its accent ink as the label. */
+           background, its name in its own face, and the app's Play pill. */
         .themes {
             list-style: none;
             display: grid;
@@ -730,8 +838,9 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             width: 100%;
+            min-height: 70px;
             padding: 0;
-            border-radius: 12px;
+            border-radius: calc(12px * var(--rs));
             overflow: hidden;
             border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
             background: none;
@@ -755,12 +864,12 @@
             padding: 12px 10px;
             background: var(--sw-bg);
             color: var(--sw-ink);
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 700;
             line-height: 1.2;
         }
 
-        .theme-tile span::before {
+        .theme-tile span:first-child::before {
             content: '';
             width: 18px;
             height: 18px;
@@ -768,7 +877,28 @@
             background: var(--sw-ac);
         }
 
-        .theme.punk .theme-tile span { text-transform: uppercase; letter-spacing: 0.5px; }
+        .theme-tile .play {
+            margin-top: auto;
+            align-self: flex-start;
+            padding: 3px 10px;
+            border-radius: 100px;
+            background: var(--sw-ac);
+            color: var(--sw-on);
+            font: 600 11px/1.3 var(--font);
+            font-style: normal;
+        }
+
+        .theme.pop .theme-tile span { font-family: ui-rounded, "SF Pro Rounded", var(--font); }
+        .theme.indie .theme-tile span,
+        .theme.goth .theme-tile span { font-family: ui-serif, "New York", Georgia, serif; }
+        .theme.club .theme-tile span { font-stretch: expanded; }
+        .theme.punk .theme-tile span { font-family: ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase; letter-spacing: 0.5px; }
+        .theme.goth .theme-tile span { font-variant-caps: small-caps; }
+        .theme-tile .play { font-family: var(--font) !important; text-transform: none !important; font-variant-caps: normal !important; letter-spacing: 0 !important; }
+
+        /* Without JS the tiles can't switch anything */
+        html:not(.js) .theme-tile { pointer-events: none; }
+        html:not(.js) .themes-howto-js { display: none; }
 
         /* App icons */
         .icons {
@@ -787,173 +917,12 @@
             box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent);
         }
 
-        /* Mini sketches for the new cards (same family as the ones above) */
-        .mini-device-row { display: flex; gap: 14px; align-items: flex-end; }
-
-        .mini-ipad {
-            flex: 3;
-            aspect-ratio: 4 / 3;
-            border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
-            border-radius: 8px;
-            padding: 6px;
-            display: grid;
-            grid-template-columns: 28% 1fr;
-            gap: 6px;
-        }
-
-        .mini-sidebar {
-            background: color-mix(in srgb, var(--ink) 8%, transparent);
-            border-radius: 4px;
-            padding: 6px 5px;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-
-        .mini-sidebar i { display: block; height: 5px; border-radius: 2px; background: color-mix(in srgb, var(--text) 12%, transparent); }
-        .mini-sidebar i:first-child { background: color-mix(in srgb, var(--ink) 50%, transparent); width: 70%; }
-
-        .mini-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; align-content: start; }
-        .mini-tiles i {
-            display: block;
-            aspect-ratio: 1;
-            border-radius: 3px;
-            background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 14%, transparent), color-mix(in srgb, var(--ink) 4%, transparent));
-        }
-
-        .mini-duo {
-            flex: 2;
-            display: flex;
-            gap: 8px;
-            perspective: 300px;
-        }
-
-        .mini-duo > div {
-            flex: 1;
-            aspect-ratio: 9 / 16;
-            border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
-            border-radius: 8px;
-            padding: 5px;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .mini-duo > div:first-child { transform: rotateY(18deg); transform-origin: right; }
-        .mini-duo > div:last-child { transform: rotateY(-18deg); transform-origin: left; }
-        .mini-duo i { display: block; border-radius: 3px; background: color-mix(in srgb, var(--text) 10%, transparent); height: 5px; }
-        .mini-duo i.art { aspect-ratio: 1; height: auto; background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 18%, transparent), color-mix(in srgb, var(--ink) 5%, transparent)); }
-
-        .mini-caption {
-            margin-top: 10px;
-            display: flex;
-            justify-content: space-between;
-            font-size: 10px;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--dim);
-        }
-
-        .mini-text-sizes {
-            display: flex;
-            align-items: baseline;
-            gap: 14px;
-            font-weight: 800;
-            color: var(--text);
-            line-height: 1;
-            margin: 8px 0 18px;
-        }
-
-        .mini-toggle-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .mini-toggle {
-            width: 34px; height: 20px;
-            border-radius: 10px;
-            background: var(--accent);
-            position: relative;
-            flex-shrink: 0;
-        }
-
-        .mini-toggle::after {
-            content: '';
-            position: absolute;
-            top: 2px; right: 2px;
-            width: 16px; height: 16px;
-            border-radius: 50%;
-            background: var(--on-accent);
-        }
-
-        .mini-widgets {
-            display: grid;
-            grid-template-columns: 1fr 1fr 2fr;
-            gap: 10px;
-            align-items: start;
-        }
-
-        .mini-widget {
-            border-radius: 14px;
-            background: color-mix(in srgb, var(--text) 4%, transparent);
-            border: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
-            padding: 8px;
-            aspect-ratio: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            gap: 4px;
-        }
-
-        .mini-widget.cover {
-            background: linear-gradient(to top, rgb(0 0 0 / .55), transparent 60%), url(images/covers/currents.jpg) center/cover;
-        }
-        .mini-widget.cover .mini-l1 { background: rgb(255 255 255 / .85); }
-        .mini-widget.cover .mini-l2 { background: rgb(255 255 255 / .6); }
-
-        .mini-widget.wide {
-            aspect-ratio: 2 / 1;
-            flex-direction: row;
-            justify-content: flex-start;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .mini-widget.wide .mini-grid { width: 46%; gap: 3px; }
-        .mini-widget.wide .mini-grid-item { border-radius: 3px; }
-        .mini-widget .mini-l1 { width: 80%; max-width: 70px; }
-        .mini-widget .mini-l2 { width: 55%; max-width: 50px; }
-
-        .mini-paste {
-            border-radius: 8px;
-            background: color-mix(in srgb, var(--text) 4%, transparent);
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-
-        .mini-paste .mini-l1 { height: 7px; }
-
-        .mini-buttons { display: flex; gap: 8px; }
-        .mini-buttons i {
-            flex: 1;
-            display: block;
-            height: 24px;
-            border-radius: 8px;
-            background: color-mix(in srgb, var(--text) 6%, transparent);
-        }
-        .mini-buttons i:last-child { background: var(--accent); }
-
         /* THEME SWITCHER (header). Needs JS, so it only shows when JS runs. */
         .theme-switch { position: relative; display: none; }
         .js .theme-switch { display: block; }
 
         .theme-toggle {
+            position: relative;
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -966,6 +935,8 @@
             cursor: pointer;
             transition: border-color 0.3s, background 0.3s;
         }
+        /* 44px hit area without changing the pill */
+        .theme-toggle::after { content: ''; position: absolute; inset: -6px -4px; }
 
         .theme-toggle:hover,
         .theme-toggle[aria-expanded="true"] {
@@ -1021,7 +992,7 @@
             color: var(--text);
             font: 600 13px/1.1 var(--font);
             cursor: pointer;
-            min-height: 40px;
+            min-height: 44px;
         }
 
         .theme-options button:hover,
@@ -1058,27 +1029,32 @@
             background: var(--accent);
             border-color: var(--accent);
             color: var(--on-accent);
+            /* An ink ring as well, so the state never relies on the fill alone */
+            box-shadow: 0 0 0 2px var(--surface-raised), 0 0 0 4px var(--ink);
         }
 
         /* FOOTER */
         footer {
-            padding: 40px 32px;
+            padding: 40px max(32px, calc((100% - 1100px) / 2));
             border-top: 1px solid var(--line);
-            display: flex;
-            justify-content: space-between;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            column-gap: 24px;
             align-items: center;
         }
 
-        footer svg { height: 16px; opacity: 0.3; color: var(--logo); }
-        footer p { font-size: 13px; color: var(--dim); }
+        footer > svg { height: 18px; width: auto; color: var(--logo); }
+        footer p { font-size: 13px; color: var(--dim); justify-self: end; }
 
         .footer-links {
             list-style: none;
             display: flex;
-            gap: 24px;
+            gap: 12px;
         }
 
         .footer-links a {
+            display: inline-block;
+            padding: 14px 6px;
             color: var(--dim);
             text-decoration: none;
             font-size: 13px;
@@ -1088,47 +1064,49 @@
 
         .footer-links a:hover { color: var(--text); }
 
-        /* ANIMATIONS */
+        /* ANIMATIONS — they only move things; content is visible even if they never run */
         @keyframes pop {
-            from { opacity: 0; transform: translateY(16px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+            from { transform: translateY(16px) scale(0.98); }
+            to { transform: none; }
         }
 
-        /* Hidden until revealed only when JS is running (the .js class is set
+        /* Hidden until revealed only when the reveal can run (the .io class is set
            in <head>), so the page reads fine with scripts off. */
-        .js .reveal {
+        .io .reveal {
             opacity: 0;
             transform: translateY(24px);
             transition: opacity 0.6s ease, transform 0.6s ease;
         }
 
-        .js .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        .io .reveal.visible { opacity: 1; transform: translateY(0); }
 
-        /* Stagger children */
-        .js .reveal-stagger .feature-card {
+        .io .reveal-stagger .feature-card {
             opacity: 0;
             transform: translateY(20px);
             transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s, box-shadow 0.3s;
         }
 
-        .js .reveal-stagger.visible .feature-card { opacity: 1; transform: translateY(0); }
-        .js .reveal-stagger.visible .feature-card:nth-child(2) { transition-delay: 0.1s; }
-        .js .reveal-stagger.visible .feature-card:nth-child(3) { transition-delay: 0.2s; }
-        .js .reveal-stagger.visible .feature-card:nth-child(4) { transition-delay: 0.3s; }
-        .js .reveal-stagger.visible .feature-card:nth-child(5) { transition-delay: 0.4s; }
-        .js .reveal-stagger.visible .feature-card:nth-child(6) { transition-delay: 0.5s; }
-        .js .reveal-stagger.visible .feature-card:nth-child(7) { transition-delay: 0.6s; }
+        .io .reveal-stagger.visible .feature-card { opacity: 1; transform: translateY(0); }
+        .io .reveal-stagger.visible .feature-card:nth-child(2) { transition-delay: 0.1s; }
+        .io .reveal-stagger.visible .feature-card:nth-child(3) { transition-delay: 0.2s; }
+        .io .reveal-stagger.visible .feature-card:nth-child(4) { transition-delay: 0.3s; }
+        .io .reveal-stagger.visible .feature-card:nth-child(5) { transition-delay: 0.4s; }
+        .io .reveal-stagger.visible .feature-card:nth-child(6) { transition-delay: 0.5s; }
+        .io .reveal-stagger.visible .feature-card:nth-child(7) { transition-delay: 0.6s; }
 
         /* Keep the hover lift once a card has been revealed. */
-        .js .reveal-stagger.visible .feature-card:hover {
+        .io .reveal-stagger.visible .feature-card:hover {
             transform: translateY(-4px);
             transition-delay: 0s;
         }
 
-        /* MOBILE STICKY CTA */
+        @media print {
+            .io .reveal, .io .reveal-stagger .feature-card { opacity: 1 !important; transform: none !important; }
+            .site-nav, .mobile-cta-bar { position: static; }
+        }
+
+        /* MOBILE STICKY CTA (phones only). With JS it slides in once the hero's
+           download button has scrolled away, and hides by the one at the end. */
         .mobile-cta-bar {
             display: none;
             position: fixed;
@@ -1143,10 +1121,19 @@
             z-index: 100;
         }
 
-        .mobile-cta-bar .btn {
-            width: 100%;
-            justify-content: center;
+        .js .mobile-cta-bar {
+            transform: translateY(110%);
+            visibility: hidden;
+            transition: transform 0.25s, visibility 0s 0.25s;
         }
+
+        .js .mobile-cta-bar.show {
+            transform: none;
+            visibility: visible;
+            transition: transform 0.25s;
+        }
+
+        .mobile-cta-bar .btn { width: 100%; justify-content: center; }
 
         /* REDUCED MOTION */
         @media (prefers-reduced-motion: reduce) {
@@ -1158,89 +1145,92 @@
                 transition-duration: 0.01ms !important;
             }
 
-            .js .reveal,
-            .js .reveal.visible {
-                opacity: 1;
-                transform: none;
-            }
-
-            .js .reveal-stagger .feature-card,
-            .js .reveal-stagger.visible .feature-card,
-            .js .reveal-stagger.visible .feature-card:hover {
-                opacity: 1;
-                transform: none;
-            }
-
-            .hero-badge::before { animation: none; }
-
+            .hero-badge::before, .floating-card { animation: none; }
             .screens-scroller { scroll-behavior: auto; }
-
-            .hero-badge,
-            .hero h1,
-            .hero-sub,
-            .hero-cta {
-                opacity: 1;
-                transform: none;
-            }
-
-            .floating-card {
-                animation: none;
-            }
         }
 
         /* RESPONSIVE */
         @media (max-width: 768px) {
             .site-nav { padding: 16px 20px; }
             .nav-link { display: none; }
-            /* The sticky bar below carries the download button on small screens */
-            .site-nav .btn { display: none; }
-            .hero { padding: 100px 20px 60px; }
+            .hero { padding: 100px 20px 60px; min-height: 0; }
             .features { padding: 60px 20px 80px; }
-            .features-grid { grid-template-columns: 1fr; }
             .feature-card { padding: 32px 24px; }
-            .tagline-band { padding: 80px 20px; }
+            .tagline-band { padding: 32px 20px 48px; }
             .cta-section { padding: 80px 20px; }
             .cta-card { padding: 48px 28px; }
-            footer { padding: 32px 20px; flex-direction: column; gap: 12px; }
-            .mobile-cta-bar { display: block; }
-            /* Room for the sticky bar so the footer isn't hidden behind it */
-            body { padding-bottom: 76px; }
-            .showcase { padding: 20px 0 60px; }
+            footer { padding: 32px 20px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+            footer p { justify-self: auto; }
+            .showcase { padding: 20px 0 40px; }
             .showcase .features-header { padding: 0 20px; }
             .screens-scroller { padding: 0 20px 12px; scroll-padding: 0 20px; }
             .screens img { height: 300px; }
+        }
+
+        @media (max-width: 700px) {
+            .features-grid { grid-template-columns: 1fr; }
             .feature-card.wide { grid-template-columns: 1fr; gap: 28px; }
             .shot img { width: 100%; max-width: 240px; margin: 0 auto; }
         }
 
-        @media (max-width: 520px) {
-            .btn-lg { padding: 16px 20px; font-size: 15px; }
+        /* Two narrow columns on small tablets */
+        @media (min-width: 701px) and (max-width: 960px) {
             .themes { grid-template-columns: 1fr 1fr; }
             .icons { grid-template-columns: repeat(4, 1fr); gap: 14px; }
-            .mini-device-row { gap: 10px; }
+            .mk-devices { flex-direction: column; align-items: stretch; gap: 18px; }
+        }
+
+        @media (max-width: 600px) {
+            /* The sticky bar carries the download button on phones */
+            .site-nav .btn { display: none; }
+            .mobile-cta-bar { display: block; }
+            body { padding-bottom: 80px; }
+            html { scroll-padding-bottom: 96px; }
+            .mk-devices { flex-direction: column; align-items: stretch; gap: 18px; }
+        }
+
+        @media (max-width: 520px) {
+            .btn-lg { padding: 16px 20px; font-size: 15px; }
+            .hero-cta { flex-direction: column; align-items: stretch; max-width: 320px; margin: 0 auto; }
+            .hero-cta .btn { justify-content: center; }
+            .themes { grid-template-columns: 1fr 1fr; }
+            .icons { grid-template-columns: repeat(4, 1fr); gap: 14px; }
         }
     </style>
 </head>
 <body>
 
-    <a href="#main" class="skip-link">Skip to content</a>
-
-    <!-- NAV -->
-    <nav class="site-nav" aria-label="Main navigation">
-        <svg viewBox="0 0 299 78" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Roadie" role="img">
+    <!-- Shared glyphs: the wordmark and the small SF-Symbol-like icons in the mockups -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+        <symbol id="wm" viewBox="0 0 299 78">
             <path d="M264.802 58.5183C266.202 64.8202 271.204 69.2216 277.706 69.2216C283.107 69.2216 287.209 66.8208 291.21 63.2197C292.61 62.0193 293.31 61.019 295.311 61.019C296.712 61.019 298.212 62.2194 298.212 63.7199C298.212 67.321 292.81 71.5223 290.109 73.0227C284.908 76.1237 279.706 77.224 273.504 77.224C259.9 77.224 246.596 68.3213 246.596 53.6167C246.596 36.8116 261.101 26.8085 276.705 26.8085C285.608 26.8085 297.212 30.9097 297.212 41.413C297.212 48.8153 290.109 55.9175 264.802 58.5183ZM263.901 51.8162C270.503 51.316 281.607 48.6152 281.607 40.3126C281.607 36.5115 279.606 33.8106 275.605 33.8106C267.202 33.8106 263.401 44.814 263.901 51.8162Z" fill="currentColor"/>
             <path d="M230.811 21.1063C226.409 21.1063 221.308 18.5055 221.308 13.604C221.308 8.30237 226.209 5.20142 231.011 5.20142C235.912 5.20142 240.814 7.80222 240.814 13.2039C240.814 18.4055 235.312 21.1063 230.811 21.1063ZM224.309 62.219V47.4144C224.309 38.5117 223.909 37.9115 221.108 36.311C219.907 35.6108 218.607 35.1107 218.607 33.5102C218.607 31.7096 219.907 30.9094 223.408 29.909C227.71 28.7087 233.411 26.8081 236.512 26.8081C240.514 26.8081 240.614 32.5098 240.614 36.6111V62.219C240.614 67.1205 240.614 68.3209 242.114 69.4212C243.715 70.1215 244.615 70.8217 244.615 72.5222C244.615 75.6232 242.114 75.7232 239.913 75.7232H225.009C222.808 75.7232 220.307 75.6232 220.307 72.5222C220.307 70.8217 221.208 70.1215 222.808 69.4212C224.309 68.3209 224.309 67.1205 224.309 62.219Z" fill="currentColor"/>
             <path d="M195.588 30.1093V20.6064C195.588 11.7036 195.188 11.1034 192.387 9.50293C191.187 8.80272 189.886 8.30256 189.886 6.70207C189.886 4.90152 191.187 4.10127 194.688 3.10096C198.989 1.90059 204.691 0 207.792 0C211.793 0 211.893 5.70176 211.893 9.80303V62.0191C211.893 67.1207 212.293 68.3211 214.594 69.4214C215.994 70.1217 217.095 70.8219 217.095 72.5224C217.095 75.6234 213.994 75.7234 211.693 75.7234H201.49C196.288 75.7234 196.288 74.0229 196.288 69.5215C192.887 75.2232 187.686 77.2238 181.584 77.2238C167.98 77.2238 158.377 66.3205 158.377 52.8163C158.377 38.1118 169.18 26.8083 183.885 26.8083C188.386 26.8083 191.687 27.9086 195.588 30.1093ZM195.588 57.9179V44.5137C195.588 41.8129 195.388 39.3121 193.487 37.1115C191.887 35.2109 189.386 34.1105 186.885 34.1105C177.983 34.1105 175.682 45.0139 175.682 52.1161C175.682 59.0182 177.583 69.2214 186.385 69.2214C189.486 69.2214 192.387 67.6209 194.088 65.0201C195.488 62.7194 195.588 60.5187 195.588 57.9179Z" fill="currentColor"/>
             <path d="M152.067 46.2145V62.0193C152.067 66.7208 152.167 68.1212 153.967 69.0215C156.168 70.1218 157.268 70.8221 157.268 72.5226C157.268 75.7236 154.267 75.7236 151.867 75.7236H141.463C136.462 75.7236 136.462 74.0231 136.462 69.5217C133.061 75.1234 127.059 77.224 120.957 77.224C111.554 77.224 102.952 72.0224 102.952 61.7193C102.952 47.5149 120.957 44.0138 131.961 44.0138H135.362C135.362 38.0119 132.461 33.5105 126.059 33.5105C119.957 33.5105 119.057 39.9125 112.755 39.9125C109.854 39.9125 106.553 38.6121 106.553 35.111C106.553 28.1089 122.358 26.8085 127.259 26.8085C144.664 26.8085 152.067 34.5108 152.067 46.2145ZM135.862 50.3157H134.061C126.959 50.3157 119.757 53.8168 119.757 61.8193C119.757 65.6205 121.957 69.0215 126.059 69.0215C129.36 69.0215 131.961 66.9209 133.761 64.22C135.862 60.819 135.862 60.7189 135.862 50.3157Z" fill="currentColor"/>
             <path d="M71.3301 77.224C54.825 77.224 43.0214 67.1209 43.0214 52.2163C43.0214 39.9125 53.4246 26.8085 72.2304 26.8085C86.3347 26.8085 99.9389 36.7115 99.9389 51.7162C99.9389 67.421 85.8346 77.224 71.3301 77.224ZM71.4301 70.2219C81.4332 70.2219 82.7336 58.8184 82.7336 51.0159C82.7336 43.8137 80.5329 33.9107 71.6302 33.9107C62.5274 33.9107 60.2267 44.1138 60.2267 51.5161C60.2267 59.0184 61.8272 70.2219 71.4301 70.2219Z" fill="currentColor"/>
             <path d="M6.90216 62.2194V43.9138C6.90216 41.513 5.90182 39.0122 2.70083 37.5118C1.20037 36.8116 0 36.0113 0 34.2108C0 31.71 3.00095 30.5096 4.90154 29.7094C7.00219 28.9091 13.2041 26.8085 15.4048 26.8085C18.5057 26.8085 20.5063 29.9094 21.1065 37.2117C23.5073 32.3102 28.4088 26.8085 34.2106 26.8085C38.5119 26.8085 41.7129 29.9094 41.7129 34.2108C41.7129 37.3117 39.9124 41.1129 36.4113 41.1129C33.8105 41.1129 31.8098 39.8125 29.7092 39.8125C27.6085 39.8125 23.2072 42.2132 23.2072 54.317V62.2194C23.2072 67.521 23.2072 68.1212 25.908 69.5217C27.2084 70.2219 28.3087 70.9221 28.3087 72.5226C28.3087 75.7236 25.3078 75.7236 22.9071 75.7236H7.20223C4.80149 75.7236 1.80057 75.7236 1.80057 72.5226C1.80057 70.9221 2.90093 70.2219 4.20133 69.5217C6.50204 68.3213 6.90216 67.9212 6.90216 62.2194Z" fill="currentColor"/>
-        </svg>
+        </symbol>
+        <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></symbol>
+        <symbol id="ic-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="0.6"/><circle cx="4.5" cy="12" r="0.6"/><circle cx="4.5" cy="18" r="0.6"/></symbol>
+        <symbol id="ic-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="12" r="0.5"/><circle cx="12" cy="12" r="0.5"/><circle cx="16" cy="12" r="0.5"/></symbol>
+        <symbol id="ic-share" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M8 10H6v11h12V10h-2"/></symbol>
+        <symbol id="ic-chev" viewBox="0 0 8 12"><path d="M1.5 1l5 5-5 5"/></symbol>
+        <symbol id="ic-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5-9 8"/></symbol>
+        <symbol id="ic-clip" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1"/></symbol>
+        <symbol id="ic-apple" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></symbol>
+    </svg>
+
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <!-- NAV -->
+    <nav class="site-nav" aria-label="Main navigation">
+        <svg viewBox="0 0 299 78" aria-label="Roadie" role="img"><use href="#wm"/></svg>
         <div class="nav-right">
             <a href="#features" class="nav-link">Features</a>
             <a href="#new" class="nav-link">New in 1.1</a>
             <div class="theme-switch">
                 <button type="button" class="theme-toggle" aria-expanded="false" aria-controls="theme-panel">
-                    <span class="theme-toggle-dot" aria-hidden="true"></span>Theme
+                    <span class="theme-toggle-dot" aria-hidden="true"></span>Theme<span class="sr-only" id="theme-current"></span>
                 </button>
                 <div class="theme-panel" id="theme-panel" role="group" aria-labelledby="theme-panel-title" hidden>
                     <p class="theme-panel-title" id="theme-panel-title">Try a theme &mdash; just like in the app.</p>
@@ -1255,11 +1245,11 @@
                     <div class="appearance-options" role="group" aria-label="Appearance">
                         <button type="button" data-set-appearance="light" aria-pressed="false">Light</button>
                         <button type="button" data-set-appearance="dark" aria-pressed="false">Dark</button>
-                        <button type="button" data-set-appearance="auto" aria-pressed="false">Auto</button>
+                        <button type="button" data-set-appearance="auto" aria-pressed="false" aria-label="Auto, match system appearance">Auto</button>
                     </div>
                 </div>
             </div>
-            <a href="#download" class="btn" data-app-store>Download on the App Store</a>
+            <a href="#download" class="btn" data-app-store>Get Roadie</a>
         </div>
     </nav>
 
@@ -1269,36 +1259,40 @@
 
     <!-- HERO -->
     <section class="hero" aria-label="Introduction">
-        <div class="hero-bg-cards" aria-hidden="true">
-            <div class="floating-card" style="width: 120px; height: 120px; background-image: url(images/covers/in-rainbows.jpg); top: 15%; left: 8%; animation-delay: 0s;"></div>
-            <div class="floating-card" style="width: 90px; height: 90px; background-image: url(images/covers/melodrama.jpg); top: 25%; right: 12%; animation-delay: -5s;"></div>
-            <div class="floating-card" style="width: 140px; height: 140px; background-image: url(images/covers/am.jpg); bottom: 20%; left: 15%; animation-delay: -10s;"></div>
-            <div class="floating-card" style="width: 100px; height: 100px; background-image: url(images/covers/ocean.jpg); bottom: 30%; right: 8%; animation-delay: -15s;"></div>
-            <div class="floating-card" style="width: 80px; height: 80px; background-image: url(images/covers/moon-river.jpg); top: 40%; left: 45%; animation-delay: -7s;"></div>
-        </div>
-
-        <div class="hero-content">
-            <a class="hero-badge" href="#new">New in 1.1 &middot; Now on iPad</a>
-            <h1>Track it.<br>Crate it.<br><span class="yellow">Share it.</span></h1>
-            <p class="hero-sub">The album-first music companion. Build your queue, curate your crates, show the world your Top 4.</p>
-            <div class="hero-cta">
-                <a href="#download" class="btn btn-lg" data-app-store>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-                    Download on the App Store
-                </a>
-                <a href="#new" class="btn btn-lg btn-ghost">What&rsquo;s new</a>
+        <div class="hero-inner">
+            <div class="hero-content">
+                <a class="hero-badge" href="#new">New in 1.1 &middot; Now on iPad</a>
+                <h1>Track it.<br>Crate it.<br><span class="yellow">Share it.</span></h1>
+                <p class="hero-sub">Social music for album people. Show your crew your Top&nbsp;4, see what they&rsquo;re spinning, and line up what&rsquo;s&nbsp;next.</p>
+                <div class="hero-cta">
+                    <a href="#download" class="btn btn-lg" data-app-store>Download on the App Store</a>
+                    <a href="#new" class="btn btn-lg btn-ghost">What&rsquo;s new</a>
+                </div>
             </div>
+            <figure class="hero-shot">
+                <div class="hero-covers" aria-hidden="true">
+                    <div class="floating-card cv" style="--cover: url(images/covers/in-rainbows.jpg)"></div>
+                    <div class="floating-card cv" style="--cover: url(images/covers/melodrama.jpg)"></div>
+                    <div class="floating-card cv" style="--cover: url(images/covers/am.jpg)"></div>
+                    <div class="floating-card cv" style="--cover: url(images/covers/blue-rev.jpg)"></div>
+                </div>
+                <!-- No src here: the theme script fills it in, so only the themed shot loads. -->
+                <img data-shot="profile" width="600" height="1304" fetchpriority="high" decoding="async"
+                     alt="Profile on iPhone: your name and your Top 4 albums, with Theme and App icon settings below.">
+                <script>window.RoadieTheme && RoadieTheme.syncShots();</script>
+                <noscript><img src="images/screens/roadie-dark-profile.jpg" width="600" height="1304"
+                     alt="Profile on iPhone: your name and your Top 4 albums, with Theme and App icon settings below."></noscript>
+            </figure>
         </div>
     </section>
 
-    <!-- FEATURES -->
     <!-- SCREENS -->
     <!-- NOTE(terry): these are real app screens and show real album covers
          (fair for now; swap for cleared artwork if a label ever asks). -->
     <section class="showcase" aria-labelledby="screens-title">
         <div class="features-header reveal">
             <h2 id="screens-title">See it on your screen</h2>
-            <p>Real screens from Roadie 1.1. The iPhone ones wear whichever theme this page has on.</p>
+            <p>Real screens from Roadie&nbsp;1.1, in whichever theme this page has&nbsp;on.</p>
         </div>
         <div class="screens-scroller" role="region" aria-label="App screens (scrolls sideways)" tabindex="0">
             <ul class="screens">
@@ -1310,29 +1304,20 @@
                         <figcaption>Up Next</figcaption>
                     </figure>
                 </li>
-                <li>
-                    <figure>
-                        <img src="images/screens/roadie-dark-crew.jpg" data-shot="crew"
-                             width="600" height="1304" loading="lazy" decoding="async"
-                             alt="Road Crew on iPhone: your card and a friend&rsquo;s card, each showing their Top 4 albums.">
-                        <figcaption>Road Crew</figcaption>
-                    </figure>
-                </li>
                 <li class="tablet">
                     <figure>
-                        <img src="images/screens/01-ipadPro13-up-next-600.jpg"
-                             srcset="images/screens/01-ipadPro13-up-next-600.jpg 600w, images/screens/01-ipadPro13-up-next.jpg 1050w"
-                             sizes="(max-width: 768px) 226px, 300px" width="1050" height="1400" loading="lazy" decoding="async"
+                        <img src="images/screens/roadie-dark-ipad.jpg" data-shot="ipad"
+                             width="899" height="767" loading="lazy" decoding="async"
                              alt="Roadie on iPad: two rows of album covers in Up Next, and the crates Sunday Morning and Loud.">
                         <figcaption>iPad</figcaption>
                     </figure>
                 </li>
                 <li>
                     <figure>
-                        <img src="images/screens/roadie-dark-profile.jpg" data-shot="profile"
+                        <img src="images/screens/roadie-dark-crew.jpg" data-shot="crew"
                              width="600" height="1304" loading="lazy" decoding="async"
-                             alt="Profile on iPhone: four album covers as your Top 4, with Theme and App icon settings below.">
-                        <figcaption>Top 4</figcaption>
+                             alt="Road Crew on iPhone: a card from the Roadie team, your card, and a friend you follow, each showing four albums.">
+                        <figcaption>Road Crew</figcaption>
                     </figure>
                 </li>
             </ul>
@@ -1340,6 +1325,12 @@
         <script>window.RoadieTheme && RoadieTheme.syncShots();</script>
     </section>
 
+    <!-- TAGLINE -->
+    <section class="tagline-band reveal" aria-label="About Roadie">
+        <p class="tagline"><span class="line"><strong>Social music.</strong></span><span class="line">Track what you listen to.</span><span class="line">Curate what matters.</span><span class="line">Show the world <span class="y">your sound.</span></span></p>
+    </section>
+
+    <!-- FEATURES -->
     <section class="features" id="features" aria-label="Features">
         <div class="features-header reveal">
             <h2>Everything you need to<br>live with music</h2>
@@ -1348,6 +1339,45 @@
 
         <div class="features-grid reveal-stagger">
 
+            <!-- ROAD CREW -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                </div>
+                <h3>Road Crew</h3>
+                <p>See what your friends are spinning. Follow people, not playlists. Discover through trust, not&nbsp;trends.</p>
+                <div class="phone-mini" aria-hidden="true">
+                    <div class="mk-label">Your card</div>
+                    <div class="crew-card">
+                        <div class="crew-strip"><i class="cv" data-k="t1" style="--cover: url(images/covers/am.jpg)"></i><i class="cv" data-k="t2" style="--cover: url(images/covers/ok-computer.jpg)"></i><i class="cv" data-k="t3" style="--cover: url(images/covers/funeral.jpg)"></i><i class="cv" data-k="t4" style="--cover: url(images/covers/melodrama.jpg)"></i></div>
+                        <div class="crew-bar"><span class="crew-who"><span class="crew-name">Terry</span></span><span class="crew-status"><span class="crew-you">You</span><svg viewBox="0 0 8 12"><use href="#ic-chev"/></svg></span></div>
+                    </div>
+                    <div class="mk-label mk-row"><span>Road Crew</span><span class="mk-count">3</span></div>
+                    <div class="crew-card">
+                        <div class="crew-strip"><i class="cv" data-k="f1" style="--cover: url(images/covers/discovery.jpg)"></i><i class="cv" data-k="f2" style="--cover: url(images/covers/loveless.jpg)"></i><i class="cv" data-k="f3" style="--cover: url(images/covers/yo-la-tengo.jpg)"></i><i class="cv" data-k="f4" style="--cover: url(images/covers/lonerism.jpg)"></i></div>
+                        <div class="crew-bar"><span class="crew-who"><span class="crew-name">Sam Rivera</span><span class="crew-handle">@sam</span></span><span class="crew-status">Following<svg viewBox="0 0 8 12"><use href="#ic-chev"/></svg></span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TOP 4 -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <h3>Top&nbsp;4</h3>
+                <p>Four albums that define your taste. Your musical identity card — pin what matters and wear it&nbsp;proud.</p>
+                <div class="phone-mini mk-top4-wrap" aria-hidden="true">
+                    <div class="mk-label mk-row"><span>Top 4</span><svg class="mk-ic"><use href="#ic-share"/></svg></div>
+                    <div class="mk-top4">
+                        <i class="cv" data-k="t1" style="--cover: url(images/covers/am.jpg)"></i>
+                        <i class="cv" data-k="t2" style="--cover: url(images/covers/ok-computer.jpg)"></i>
+                        <i class="cv" data-k="t3" style="--cover: url(images/covers/funeral.jpg)"></i>
+                        <i class="cv" data-k="t4" style="--cover: url(images/covers/melodrama.jpg)"></i>
+                    </div>
+                </div>
+            </div>
+
             <!-- UP NEXT -->
             <div class="feature-card">
                 <div class="feature-icon">
@@ -1355,11 +1385,19 @@
                 </div>
                 <h3>Up Next</h3>
                 <p>Your active listening queue. Add albums you want to spin — no algorithmic noise, just your picks.</p>
-                <div class="phone-mini">
-                    <div class="mini-header">Up Next</div>
-                    <div class="mini-row"><div class="mini-thumb" style="background-image: url(images/covers/in-rainbows.jpg)"></div><div class="mini-lines"><div class="mini-l1"></div><div class="mini-l2"></div></div></div>
-                    <div class="mini-row"><div class="mini-thumb" style="background-image: url(images/covers/melodrama.jpg)"></div><div class="mini-lines"><div class="mini-l1"></div><div class="mini-l2"></div></div></div>
-                    <div class="mini-row"><div class="mini-thumb" style="background-image: url(images/covers/tough.jpg)"></div><div class="mini-lines"><div class="mini-l1"></div><div class="mini-l2"></div></div></div>
+                <div class="phone-mini flush" aria-hidden="true">
+                    <div class="mk-nav"><svg class="mk-wm" viewBox="0 0 299 78"><use href="#wm"/></svg><svg class="mk-ic"><use href="#ic-search"/></svg><span class="mk-sp"></span><svg class="mk-ic"><use href="#ic-list"/></svg><svg class="mk-ic"><use href="#ic-more"/></svg></div>
+                    <div class="mk-grid3">
+                        <i class="cv" data-k="u1" style="--cover: url(images/covers/in-rainbows.jpg)"></i>
+                        <i class="cv" data-k="u2" style="--cover: url(images/covers/blue-rev.jpg)"></i>
+                        <i class="cv" data-k="u3" style="--cover: url(images/covers/currents.jpg)"></i>
+                        <i class="cv" data-k="u4" style="--cover: url(images/covers/jubilee.jpg)"></i>
+                        <i class="cv" data-k="u5" style="--cover: url(images/covers/swim.jpg)"></i>
+                        <i class="cv" data-k="u6" style="--cover: url(images/covers/in-colour.jpg)"></i>
+                        <i class="cv" data-k="u7" style="--cover: url(images/covers/souvlaki.jpg)"></i>
+                        <i class="cv" data-k="u8" style="--cover: url(images/covers/discovery.jpg)"></i>
+                        <i class="cv" data-k="u9" style="--cover: url(images/covers/loveless.jpg)"></i>
+                    </div>
                 </div>
             </div>
 
@@ -1370,49 +1408,17 @@
                 </div>
                 <h3>Crates</h3>
                 <p>Organise albums by mood, genre, season — whatever moves you. Like digging through bins at a record shop. And when a friend’s crate is that good? Steal it — one tap lifts the whole thing into your library.</p>
-                <div class="phone-mini">
-                    <div class="mini-header">Crates</div>
-                    <div class="mini-grid">
-                        <div class="mini-grid-item" style="background-image: url(images/covers/ocean.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/currents.jpg)"></div>
-                        <div class="mini-grid-item" style="background-image: url(images/covers/good-kid.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/damn.jpg)"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TOP 4 -->
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                </div>
-                <h3>Top 4</h3>
-                <p>Four albums that define your taste. Your musical identity card — pin what matters and wear it proud.</p>
-                <div class="phone-mini">
-                    <div class="mini-header">Your Top 4</div>
-                    <div class="mini-grid">
-                        <div class="mini-grid-item" style="background-image: url(images/covers/am.jpg); "></div>
-                        <div class="mini-grid-item" style="background-image: url(images/covers/ok-computer.jpg); "></div>
-                        <div class="mini-grid-item" style="background-image: url(images/covers/is-this-it.jpg); "></div>
-                        <div class="mini-grid-item" style="background-image: url(images/covers/funeral.jpg); "></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ROAD CREW -->
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-                </div>
-                <h3>Road Crew</h3>
-                <p>See what your friends are spinning. Follow people, not playlists. Discover through trust, not trends.</p>
-                <div class="phone-mini">
-                    <div class="mini-header">Road Crew</div>
-                    <div class="crew-card">
-                        <div class="crew-strip"><div class="mini-grid-item" style="background-image: url(images/covers/am.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/ok-computer.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/is-this-it.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/funeral.jpg)"></div></div>
-                        <div class="crew-bar"><span class="crew-who"><span class="crew-name">Alex Turner</span><span class="crew-handle">@alex</span></span><span class="crew-status">Following<svg viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1l5 5-5 5"/></svg></span></div>
-                    </div>
-                    <div class="crew-card">
-                        <div class="crew-strip"><div class="mini-grid-item" style="background-image: url(images/covers/ocean.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/currents.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/good-kid.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/moon-river.jpg)"></div></div>
-                        <div class="crew-bar"><span class="crew-who"><span class="crew-name">Jordan Lee</span><span class="crew-handle">@jordan</span></span><span class="crew-status">Following<svg viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1l5 5-5 5"/></svg></span></div>
+                <div class="phone-mini" aria-hidden="true">
+                    <div class="mk-label mk-row"><span>Crates</span><span class="mk-plus">+</span></div>
+                    <div class="mk-crates">
+                        <div class="mk-crate">
+                            <div class="mk-mosaic"><i class="cv" data-k="u1" style="--cover: url(images/covers/in-rainbows.jpg)"></i><i class="cv" data-k="u2" style="--cover: url(images/covers/blue-rev.jpg)"></i><i class="cv" data-k="u3" style="--cover: url(images/covers/currents.jpg)"></i><i class="cv" data-k="u4" style="--cover: url(images/covers/jubilee.jpg)"></i></div>
+                            <b>Sunday Morning</b><small>4 albums</small>
+                        </div>
+                        <div class="mk-crate">
+                            <div class="mk-mosaic"><i class="cv" data-k="u5" style="--cover: url(images/covers/swim.jpg)"></i><i class="cv" data-k="u6" style="--cover: url(images/covers/in-colour.jpg)"></i><i class="cv" data-k="u7" style="--cover: url(images/covers/souvlaki.jpg)"></i><i class="mk-empty"></i></div>
+                            <b>Loud</b><small>3 albums</small>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1449,9 +1455,9 @@
                 <figure class="shot">
                     <img src="images/screens/roadie-dark-10-player-400.jpg"
                          srcset="images/screens/roadie-dark-10-player-400.jpg 400w, images/screens/roadie-dark-10-player.jpg 800w"
-                         sizes="240px" width="800" height="1739" loading="lazy" decoding="async"
+                         sizes="240px" width="800" height="1660" loading="lazy" decoding="async"
                          alt="The full player on iPhone: album art, a scrubber at 1:23, playback controls, volume and AirPlay, then shuffle, repeat, rate, crates and share buttons.">
-                    <figcaption>The player on iPhone, in Roadie dark</figcaption>
+                    <figcaption>The full player, tinted from the album art</figcaption>
                 </figure>
             </div>
 
@@ -1461,20 +1467,48 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18h2"/></svg>
                 </div>
                 <h3>iPad and iPhone Duo</h3>
-                <p>Roadie now runs natively on iPad, with a sidebar for your crates and keyboard shortcuts. On iPhone Duo it works folded, open or half open, with screens split around the fold.</p>
+                <p>Roadie now runs natively on iPad, with a sidebar for your crates and keyboard shortcuts. On iPhone Duo it works folded, open or half open, with screens split around the&nbsp;fold.</p>
                 <div class="phone-mini" aria-hidden="true">
-                    <div class="mini-header">iPad &middot; iPhone Duo</div>
-                    <div class="mini-device-row">
-                        <div class="mini-ipad">
-                            <div class="mini-sidebar"><i></i><i></i><i></i><i></i><i></i></div>
-                            <div class="mini-tiles"><i style="background-image: url(images/covers/am.jpg)"></i><i style="background-image: url(images/covers/ok-computer.jpg)"></i><i style="background-image: url(images/covers/is-this-it.jpg)"></i><i style="background-image: url(images/covers/funeral.jpg)"></i><i style="background-image: url(images/covers/ocean.jpg)"></i><i style="background-image: url(images/covers/currents.jpg)"></i></div>
-                        </div>
-                        <div class="mini-duo">
-                            <div><i class="art" style="background-image: url(images/covers/in-rainbows.jpg)"></i><i></i><i style="width: 60%;"></i></div>
-                            <div><i></i><i style="width: 70%;"></i><i></i><i style="width: 50%;"></i></div>
-                        </div>
+                    <div class="mk-devices">
+                        <figure class="mk-device ipad">
+                            <div class="mk-ipad">
+                                <div class="mk-side">
+                                    <div class="mk-side-top"><span>Edit</span><i></i></div>
+                                    <ul><li class="on">Up Next</li><li>Road Crew</li><li>Profile</li><li>Add</li></ul>
+                                    <div class="cap">Crates</div>
+                                    <ul><li>Sunday Morning</li><li>Loud</li><li class="ink">+ New crate</li></ul>
+                                </div>
+                                <div class="mk-main">
+                                    <div class="mk-nav"><svg class="mk-wm" viewBox="0 0 299 78"><use href="#wm"/></svg><svg class="mk-ic"><use href="#ic-search"/></svg><span class="mk-sp"></span><svg class="mk-ic"><use href="#ic-list"/></svg><svg class="mk-ic"><use href="#ic-more"/></svg></div>
+                                    <div class="mk-grid6">
+                                        <i class="cv" data-k="u1" style="--cover: url(images/covers/in-rainbows.jpg)"></i><i class="cv" data-k="u2" style="--cover: url(images/covers/blue-rev.jpg)"></i><i class="cv" data-k="u3" style="--cover: url(images/covers/currents.jpg)"></i><i class="cv" data-k="u4" style="--cover: url(images/covers/jubilee.jpg)"></i><i class="cv" data-k="u5" style="--cover: url(images/covers/swim.jpg)"></i><i class="cv" data-k="u6" style="--cover: url(images/covers/in-colour.jpg)"></i>
+                                        <i class="cv" data-k="u7" style="--cover: url(images/covers/souvlaki.jpg)"></i><i class="cv" data-k="u8" style="--cover: url(images/covers/discovery.jpg)"></i><i class="cv" data-k="u9" style="--cover: url(images/covers/loveless.jpg)"></i><i class="cv" data-k="u10" style="--cover: url(images/covers/merriweather.jpg)"></i><i class="cv" data-k="u11" style="--cover: url(images/covers/lonerism.jpg)"></i><i class="cv" data-k="u12" style="--cover: url(images/covers/yo-la-tengo.jpg)"></i>
+                                    </div>
+                                    <div class="mk-crates">
+                                        <div class="mk-crate"><div class="mk-mosaic"><i class="cv" data-k="u1" style="--cover: url(images/covers/in-rainbows.jpg)"></i><i class="cv" data-k="u2" style="--cover: url(images/covers/blue-rev.jpg)"></i><i class="cv" data-k="u3" style="--cover: url(images/covers/currents.jpg)"></i><i class="cv" data-k="u4" style="--cover: url(images/covers/jubilee.jpg)"></i></div><b>Sunday Morning</b><small>4 albums</small></div>
+                                        <div class="mk-crate"><div class="mk-mosaic"><i class="cv" data-k="u5" style="--cover: url(images/covers/swim.jpg)"></i><i class="cv" data-k="u6" style="--cover: url(images/covers/in-colour.jpg)"></i><i class="cv" data-k="u7" style="--cover: url(images/covers/souvlaki.jpg)"></i><i class="mk-empty"></i></div><b>Loud</b><small>3 albums</small></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <figcaption>iPad, with the sidebar</figcaption>
+                        </figure>
+                        <figure class="mk-device duo">
+                            <div class="mk-duo">
+                                <div class="mk-pane">
+                                    <div class="mk-nav"><svg class="mk-wm" viewBox="0 0 299 78"><use href="#wm"/></svg><svg class="mk-ic"><use href="#ic-search"/></svg></div>
+                                    <div class="mk-grid2">
+                                        <i class="cv" data-k="u1" style="--cover: url(images/covers/in-rainbows.jpg)"></i><i class="cv" data-k="u2" style="--cover: url(images/covers/blue-rev.jpg)"></i><i class="cv" data-k="u3" style="--cover: url(images/covers/currents.jpg)"></i><i class="cv" data-k="u4" style="--cover: url(images/covers/jubilee.jpg)"></i><i class="cv" data-k="u5" style="--cover: url(images/covers/swim.jpg)"></i><i class="cv" data-k="u6" style="--cover: url(images/covers/in-colour.jpg)"></i>
+                                    </div>
+                                </div>
+                                <div class="mk-pane right">
+                                    <div class="mk-row"><span>Crates</span><span class="mk-plus" style="font-size: 1.6em">+</span></div>
+                                    <div class="mk-crate"><div class="mk-mosaic"><i class="cv" data-k="u1" style="--cover: url(images/covers/in-rainbows.jpg)"></i><i class="cv" data-k="u2" style="--cover: url(images/covers/blue-rev.jpg)"></i><i class="cv" data-k="u3" style="--cover: url(images/covers/currents.jpg)"></i><i class="cv" data-k="u4" style="--cover: url(images/covers/jubilee.jpg)"></i></div><b>Sunday Morning</b><small>4 albums</small></div>
+                                </div>
+                                <div class="mk-rail"><i></i><i></i><i></i><i></i></div>
+                            </div>
+                            <figcaption>iPhone Duo, open</figcaption>
+                        </figure>
                     </div>
-                    <div class="mini-caption"><span>Sidebar</span><span>Half open</span></div>
                 </div>
             </div>
 
@@ -1484,17 +1518,18 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
                 </div>
                 <h3>Easier to read and use</h3>
-                <p>Text grows with your text size setting, colours have more contrast, every control is easier to hit, and VoiceOver reads it all.</p>
+                <p>Text grows with your text size setting, colours have more contrast, every control is easier to hit, and VoiceOver reads it&nbsp;all.</p>
                 <div class="phone-mini" aria-hidden="true">
-                    <div class="mini-header">Text size</div>
+                    <div class="mk-label">Text size</div>
                     <div class="mini-text-sizes">
                         <span style="font-size: 14px;">Aa</span>
                         <span style="font-size: 20px;">Aa</span>
                         <span style="font-size: 28px;">Aa</span>
                         <span style="font-size: 38px;">Aa</span>
                     </div>
-                    <div class="mini-toggle-row"><div class="mini-l1"></div><div class="mini-toggle"></div></div>
-                    <div class="mini-toggle-row"><div class="mini-l1" style="width: 70px;"></div><div class="mini-toggle"></div></div>
+                    <div class="mk-note">Follows Settings &rarr; Display &amp; Brightness &rarr; Text Size, up to the largest accessibility sizes.</div>
+                    <div class="mk-toggle-row"><span>Share my library</span><i class="mini-toggle"></i></div>
+                    <div class="mk-toggle-row"><span>Share what I last played</span><i class="mini-toggle"></i></div>
                 </div>
             </div>
 
@@ -1504,15 +1539,15 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" style="fill: var(--ink);"/></svg>
                 </div>
                 <h3>Six themes</h3>
-                <p>Six looks from Pop to Goth, each in light and dark.</p>
-                <p class="howto">Profile &rarr; Theme. Or tap one here to try it on this page.</p>
+                <p>Six looks from Pop to Goth, each in light and dark, each with its own type and shape.</p>
+                <p class="howto">Profile &rarr; Theme.<span class="themes-howto-js"> Or tap one here to try it on this page.</span></p>
                 <ul class="themes" aria-label="Themes, each in dark and light. Choose one to use it on this page.">
-                    <li class="theme pop"><button type="button" class="theme-tile" data-set-theme="pop" aria-pressed="false" aria-label="Pop"><span style="--sw-bg: #14081A; --sw-ac: #FF4FA3; --sw-ink: #FF6BB3;">Pop</span><span style="--sw-bg: #FFFFFF; --sw-ac: #FF2D87; --sw-ink: #D1006A;" aria-hidden="true">Pop</span></button></li>
-                    <li class="theme indie"><button type="button" class="theme-tile" data-set-theme="indie" aria-pressed="false" aria-label="Indie"><span style="--sw-bg: #1A1714; --sw-ac: #FF6B52; --sw-ink: #FF7D66;">Indie</span><span style="--sw-bg: #F6F1E7; --sw-ac: #D83A24; --sw-ink: #B5301C;" aria-hidden="true">Indie</span></button></li>
-                    <li class="theme roadie"><button type="button" class="theme-tile" data-set-theme="roadie" aria-pressed="false" aria-label="Roadie"><span style="--sw-bg: #000000; --sw-ac: #FFD60A; --sw-ink: #FFD60A;">Roadie</span><span style="--sw-bg: #FFFFFF; --sw-ac: #000000; --sw-ink: #7A5E00;" aria-hidden="true">Roadie</span></button></li>
-                    <li class="theme club"><button type="button" class="theme-tile" data-set-theme="club" aria-pressed="false" aria-label="Club"><span style="--sw-bg: #0B0B2A; --sw-ac: #B6FF00; --sw-ink: #B6FF00;">Club</span><span style="--sw-bg: #F1F0FF; --sw-ac: #3B2BD9; --sw-ink: #3B2BD9;" aria-hidden="true">Club</span></button></li>
-                    <li class="theme punk"><button type="button" class="theme-tile" data-set-theme="punk" aria-pressed="false" aria-label="Punk"><span style="--sw-bg: #000000; --sw-ac: #FF2A2A; --sw-ink: #FF4040;">Punk</span><span style="--sw-bg: #FFFFFF; --sw-ac: #E00000; --sw-ink: #CC0000;" aria-hidden="true">Punk</span></button></li>
-                    <li class="theme goth"><button type="button" class="theme-tile" data-set-theme="goth" aria-pressed="false" aria-label="Goth"><span style="--sw-bg: #0E0A12; --sw-ac: #B5334A; --sw-ink: #D9647A;">Goth</span><span style="--sw-bg: #EDE6DA; --sw-ac: #6E0F1F; --sw-ink: #6E0F1F;" aria-hidden="true">Goth</span></button></li>
+                    <li class="theme pop"><button type="button" class="theme-tile" data-set-theme="pop" aria-pressed="false" aria-label="Pop"><span style="--sw-bg: #14081A; --sw-ac: #FF4FA3; --sw-ink: #FF6BB3;">Pop</span><span style="--sw-bg: #FFFFFF; --sw-ac: #FF2D87; --sw-on: #1A0010;" aria-hidden="true"><em class="play">Play</em></span></button></li>
+                    <li class="theme indie"><button type="button" class="theme-tile" data-set-theme="indie" aria-pressed="false" aria-label="Indie"><span style="--sw-bg: #1A1714; --sw-ac: #FF6B52; --sw-ink: #FF7D66;">Indie</span><span style="--sw-bg: #F6F1E7; --sw-ac: #D83A24; --sw-on: #FFFFFF;" aria-hidden="true"><em class="play">Play</em></span></button></li>
+                    <li class="theme roadie"><button type="button" class="theme-tile" data-set-theme="roadie" aria-pressed="false" aria-label="Roadie"><span style="--sw-bg: #000000; --sw-ac: #FFD60A; --sw-ink: #FFD60A;">Roadie</span><span style="--sw-bg: #FFFFFF; --sw-ac: #000000; --sw-on: #FFD60A;" aria-hidden="true"><em class="play">Play</em></span></button></li>
+                    <li class="theme club"><button type="button" class="theme-tile" data-set-theme="club" aria-pressed="false" aria-label="Club"><span style="--sw-bg: #0B0B2A; --sw-ac: #B6FF00; --sw-ink: #B6FF00;">Club</span><span style="--sw-bg: #F1F0FF; --sw-ac: #3B2BD9; --sw-on: #B6FF00;" aria-hidden="true"><em class="play">Play</em></span></button></li>
+                    <li class="theme punk"><button type="button" class="theme-tile" data-set-theme="punk" aria-pressed="false" aria-label="Punk"><span style="--sw-bg: #000000; --sw-ac: #FF2A2A; --sw-ink: #FF4040;">Punk</span><span style="--sw-bg: #FFFFFF; --sw-ac: #E00000; --sw-on: #FFFFFF;" aria-hidden="true"><em class="play">Play</em></span></button></li>
+                    <li class="theme goth"><button type="button" class="theme-tile" data-set-theme="goth" aria-pressed="false" aria-label="Goth"><span style="--sw-bg: #0E0A12; --sw-ac: #B5334A; --sw-ink: #D9647A;">Goth</span><span style="--sw-bg: #EDE6DA; --sw-ac: #6E0F1F; --sw-on: #F2EADB;" aria-hidden="true"><em class="play">Play</em></span></button></li>
                 </ul>
             </div>
 
@@ -1550,15 +1585,21 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg>
                 </div>
                 <h3>Widgets</h3>
-                <p>Your Top 4 on your Home Screen, plus two new ones: a random album from your library, and what a friend last played.</p>
-                <div class="phone-mini" aria-hidden="true">
-                    <div class="mini-header">Home Screen</div>
-                    <div class="mini-widgets">
-                        <div class="mini-widget cover"><div class="mini-l1"></div><div class="mini-l2"></div></div>
-                        <div class="mini-widget"><div class="mini-avatar" style="width: 22px; height: 22px;"></div><div class="mini-l1"></div><div class="mini-l2"></div></div>
-                        <div class="mini-widget wide">
-                            <div class="mini-grid"><div class="mini-grid-item" style="background-image: url(images/covers/am.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/ok-computer.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/is-this-it.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/funeral.jpg)"></div></div>
-                            <div class="mini-lines"><div class="mini-l1" style="width: 50px;"></div><div class="mini-l2" style="width: 34px;"></div></div>
+                <p>Your Top&nbsp;4 on your Home Screen, plus two new ones: a random album from your library, and what a friend last&nbsp;played.</p>
+                <div class="phone-mini mk-home" aria-hidden="true">
+                    <div class="mk-widgets">
+                        <div class="wg wg-s wg-cover cv" data-k="w1" style="--cover: url(images/covers/currents.jpg)">
+                            <svg class="mk-wm" viewBox="0 0 299 78"><use href="#wm"/></svg>
+                            <div class="wg-cap"><b data-title-for="w1">Currents</b><span data-artist-for="w1">Tame Impala</span></div>
+                        </div>
+                        <div class="wg wg-s">
+                            <i class="wg-thumb cv" data-k="l1" style="--cover: url(images/covers/merriweather.jpg)"></i>
+                            <svg class="mk-wm" viewBox="0 0 299 78"><use href="#wm"/></svg>
+                            <div class="wg-txt"><span class="wg-dim">Sam Rivera</span><b data-title-for="l1">Merriweather Post Pavilion</b><span class="wg-dim" data-artist-for="l1">Animal Collective</span></div>
+                        </div>
+                        <div class="wg wg-m">
+                            <div class="wg-mosaic"><i class="cv" data-k="t1" style="--cover: url(images/covers/am.jpg)"></i><i class="cv" data-k="t2" style="--cover: url(images/covers/ok-computer.jpg)"></i><i class="cv" data-k="t3" style="--cover: url(images/covers/funeral.jpg)"></i><i class="cv" data-k="t4" style="--cover: url(images/covers/melodrama.jpg)"></i></div>
+                            <div class="wg-side"><b>Terry</b><span class="wg-dim">Top 4</span><svg class="mk-wm" viewBox="0 0 299 78"><use href="#wm"/></svg></div>
                         </div>
                     </div>
                 </div>
@@ -1572,14 +1613,11 @@
                 <h3>Import a whole list</h3>
                 <p>Paste a list of albums or a link, or share screenshots to Roadie. Crates and imports are now unlimited.</p>
                 <div class="phone-mini" aria-hidden="true">
-                    <div class="mini-header">Paste a list</div>
-                    <div class="mini-paste">
-                        <div class="mini-l1" style="width: 70%;"></div>
-                        <div class="mini-l1" style="width: 55%;"></div>
-                        <div class="mini-l1" style="width: 80%;"></div>
-                        <div class="mini-l1" style="width: 45%;"></div>
-                    </div>
-                    <div class="mini-buttons"><i></i><i></i></div>
+                    <div class="mk-sheetbar"><span class="mk-cap">Cancel</span><b>Paste a list</b><span class="mk-cap">Find</span></div>
+                    <div class="mk-help">One album per line, like &ldquo;Artist &ndash; Album&rdquo; or &ldquo;Album by Artist&rdquo;. Apple Music links work too. A first line ending in a colon names the crate.</div>
+                    <div class="mk-field">Sunday Morning:<br>Radiohead &ndash; In Rainbows<br>Alvvays &ndash; Blue Rev<br>Caribou &ndash; Swim</div>
+                    <div class="mk-btn"><svg class="mk-ic"><use href="#ic-photo"/></svg>Choose screenshots</div>
+                    <div class="mk-btns"><span class="mk-btn"><svg class="mk-ic"><use href="#ic-clip"/></svg>Paste</span><span class="mk-btn go">Find albums</span></div>
                 </div>
             </div>
 
@@ -1598,35 +1636,27 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 </div>
                 <h3>Private by design</h3>
-                <p>No login. No password. No tracking. Your library lives in your own iCloud — Roadie doesn’t run a server, so your listening history isn’t sitting on one. What you choose to share with your crew is exactly what they see, and nothing more.</p>
+                <p>No login. No password. No tracking. Your library lives in your own iCloud, and Roadie doesn’t run a server of its own, so your listening history isn’t sitting on one. Your crew sees your card, your Top&nbsp;4 and what you choose to share, plus the album you last played unless you switch that off in&nbsp;Profile.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20"/></svg>
                 </div>
                 <h3>Free. Properly.</h3>
-                <p>No ads, no account, no trial. Unlimited crates and imports are included. Everything in Roadie today is free and stays free &mdash; your Top 4, your crew and sharing will never sit behind a paywall.</p>
+                <p>No ads, no account, no trial. Unlimited crates and imports are included. Everything in Roadie today is free and stays free &mdash; your Top&nbsp;4, your crew and sharing will never sit behind a&nbsp;paywall.</p>
             </div>
         </div>
-    </section>
-
-    <!-- TAGLINE -->
-    <section class="tagline-band reveal" aria-label="About Roadie">
-        <h2><strong>Social music.</strong><br>Track what you listen to. Curate what matters.<br>Show the world <span class="y">your sound.</span></h2>
     </section>
 
     <!-- CTA -->
     <section class="cta-section reveal" id="download" aria-label="Download">
         <div class="cta-card">
             <div class="app-icon">
-                <img src="appIcon.png" alt="Roadie app icon">
+                <img src="appIcon.png" alt="">
             </div>
             <h2>Get Roadie</h2>
-            <p>Free on the App Store. Your Top 4 is waiting.</p>
-            <a href="https://apps.apple.com/au/app/roadie-music/id6759518803" class="btn btn-lg" id="app-store-link">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-                Download on the App Store
-            </a>
+            <p>Free on the App Store. Your Top&nbsp;4 is&nbsp;waiting.</p>
+            <a href="https://apps.apple.com/au/app/roadie-music/id6759518803" class="btn btn-lg" id="app-store-link">Download on the App Store</a>
             <div class="platforms">iPhone and iPad &middot; iOS 18 or later &middot; Free</div>
         </div>
     </section>
@@ -1635,30 +1665,39 @@
 
     <!-- MOBILE STICKY CTA -->
     <div class="mobile-cta-bar">
-        <a href="#download" class="btn btn-lg" data-app-store>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-            Download on the App Store
-        </a>
+        <a href="#download" class="btn btn-lg" data-app-store>Download on the App Store</a>
     </div>
 
     <!-- FOOTER -->
     <footer>
-        <svg viewBox="0 0 299 78" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M264.802 58.5183C266.202 64.8202 271.204 69.2216 277.706 69.2216C283.107 69.2216 287.209 66.8208 291.21 63.2197C292.61 62.0193 293.31 61.019 295.311 61.019C296.712 61.019 298.212 62.2194 298.212 63.7199C298.212 67.321 292.81 71.5223 290.109 73.0227C284.908 76.1237 279.706 77.224 273.504 77.224C259.9 77.224 246.596 68.3213 246.596 53.6167C246.596 36.8116 261.101 26.8085 276.705 26.8085C285.608 26.8085 297.212 30.9097 297.212 41.413C297.212 48.8153 290.109 55.9175 264.802 58.5183ZM263.901 51.8162C270.503 51.316 281.607 48.6152 281.607 40.3126C281.607 36.5115 279.606 33.8106 275.605 33.8106C267.202 33.8106 263.401 44.814 263.901 51.8162Z" fill="currentColor"/>
-            <path d="M230.811 21.1063C226.409 21.1063 221.308 18.5055 221.308 13.604C221.308 8.30237 226.209 5.20142 231.011 5.20142C235.912 5.20142 240.814 7.80222 240.814 13.2039C240.814 18.4055 235.312 21.1063 230.811 21.1063ZM224.309 62.219V47.4144C224.309 38.5117 223.909 37.9115 221.108 36.311C219.907 35.6108 218.607 35.1107 218.607 33.5102C218.607 31.7096 219.907 30.9094 223.408 29.909C227.71 28.7087 233.411 26.8081 236.512 26.8081C240.514 26.8081 240.614 32.5098 240.614 36.6111V62.219C240.614 67.1205 240.614 68.3209 242.114 69.4212C243.715 70.1215 244.615 70.8217 244.615 72.5222C244.615 75.6232 242.114 75.7232 239.913 75.7232H225.009C222.808 75.7232 220.307 75.6232 220.307 72.5222C220.307 70.8217 221.208 70.1215 222.808 69.4212C224.309 68.3209 224.309 67.1205 224.309 62.219Z" fill="currentColor"/>
-            <path d="M195.588 30.1093V20.6064C195.588 11.7036 195.188 11.1034 192.387 9.50293C191.187 8.80272 189.886 8.30256 189.886 6.70207C189.886 4.90152 191.187 4.10127 194.688 3.10096C198.989 1.90059 204.691 0 207.792 0C211.793 0 211.893 5.70176 211.893 9.80303V62.0191C211.893 67.1207 212.293 68.3211 214.594 69.4214C215.994 70.1217 217.095 70.8219 217.095 72.5224C217.095 75.6234 213.994 75.7234 211.693 75.7234H201.49C196.288 75.7234 196.288 74.0229 196.288 69.5215C192.887 75.2232 187.686 77.2238 181.584 77.2238C167.98 77.2238 158.377 66.3205 158.377 52.8163C158.377 38.1118 169.18 26.8083 183.885 26.8083C188.386 26.8083 191.687 27.9086 195.588 30.1093ZM195.588 57.9179V44.5137C195.588 41.8129 195.388 39.3121 193.487 37.1115C191.887 35.2109 189.386 34.1105 186.885 34.1105C177.983 34.1105 175.682 45.0139 175.682 52.1161C175.682 59.0182 177.583 69.2214 186.385 69.2214C189.486 69.2214 192.387 67.6209 194.088 65.0201C195.488 62.7194 195.588 60.5187 195.588 57.9179Z" fill="currentColor"/>
-            <path d="M152.067 46.2145V62.0193C152.067 66.7208 152.167 68.1212 153.967 69.0215C156.168 70.1218 157.268 70.8221 157.268 72.5226C157.268 75.7236 154.267 75.7236 151.867 75.7236H141.463C136.462 75.7236 136.462 74.0231 136.462 69.5217C133.061 75.1234 127.059 77.224 120.957 77.224C111.554 77.224 102.952 72.0224 102.952 61.7193C102.952 47.5149 120.957 44.0138 131.961 44.0138H135.362C135.362 38.0119 132.461 33.5105 126.059 33.5105C119.957 33.5105 119.057 39.9125 112.755 39.9125C109.854 39.9125 106.553 38.6121 106.553 35.111C106.553 28.1089 122.358 26.8085 127.259 26.8085C144.664 26.8085 152.067 34.5108 152.067 46.2145ZM135.862 50.3157H134.061C126.959 50.3157 119.757 53.8168 119.757 61.8193C119.757 65.6205 121.957 69.0215 126.059 69.0215C129.36 69.0215 131.961 66.9209 133.761 64.22C135.862 60.819 135.862 60.7189 135.862 50.3157Z" fill="currentColor"/>
-            <path d="M71.3301 77.224C54.825 77.224 43.0214 67.1209 43.0214 52.2163C43.0214 39.9125 53.4246 26.8085 72.2304 26.8085C86.3347 26.8085 99.9389 36.7115 99.9389 51.7162C99.9389 67.421 85.8346 77.224 71.3301 77.224ZM71.4301 70.2219C81.4332 70.2219 82.7336 58.8184 82.7336 51.0159C82.7336 43.8137 80.5329 33.9107 71.6302 33.9107C62.5274 33.9107 60.2267 44.1138 60.2267 51.5161C60.2267 59.0184 61.8272 70.2219 71.4301 70.2219Z" fill="currentColor"/>
-            <path d="M6.90216 62.2194V43.9138C6.90216 41.513 5.90182 39.0122 2.70083 37.5118C1.20037 36.8116 0 36.0113 0 34.2108C0 31.71 3.00095 30.5096 4.90154 29.7094C7.00219 28.9091 13.2041 26.8085 15.4048 26.8085C18.5057 26.8085 20.5063 29.9094 21.1065 37.2117C23.5073 32.3102 28.4088 26.8085 34.2106 26.8085C38.5119 26.8085 41.7129 29.9094 41.7129 34.2108C41.7129 37.3117 39.9124 41.1129 36.4113 41.1129C33.8105 41.1129 31.8098 39.8125 29.7092 39.8125C27.6085 39.8125 23.2072 42.2132 23.2072 54.317V62.2194C23.2072 67.521 23.2072 68.1212 25.908 69.5217C27.2084 70.2219 28.3087 70.9221 28.3087 72.5226C28.3087 75.7236 25.3078 75.7236 22.9071 75.7236H7.20223C4.80149 75.7236 1.80057 75.7236 1.80057 72.5226C1.80057 70.9221 2.90093 70.2219 4.20133 69.5217C6.50204 68.3213 6.90216 67.9212 6.90216 62.2194Z" fill="currentColor"/>
-        </svg>
+        <svg viewBox="0 0 299 78" aria-hidden="true"><use href="#wm"/></svg>
         <nav aria-label="Footer">
             <ul class="footer-links">
                 <li><a href="privacy.html">Privacy</a></li>
                 <li><a href="#download" data-app-store>App Store</a></li>
             </ul>
         </nav>
-        <p>&copy; 2026 Roadie. Made for music lovers.</p>
+        <p>&copy; 2026 Recreational Math. Made for music lovers.</p>
     </footer>
+
+    <script>
+        // Scroll reveal. Its own script, first, so nothing else can stop it running.
+        (function () {
+            var reveals = document.querySelectorAll('.reveal, .reveal-stagger');
+            if (!document.documentElement.classList.contains('io')) {
+                reveals.forEach(function (el) { el.classList.add('visible'); });
+                return;
+            }
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+                });
+            // Trigger on the element's top edge, not a share of its height:
+            // the stacked card grids on phones are taller than 0.15 x viewport allows.
+            }, { threshold: 0, rootMargin: '0px 0px -15% 0px' });
+            reveals.forEach(function (el) { observer.observe(el); });
+        })();
+    </script>
 
     <script>
         // Every download link (data-app-store) points at the App Store URL on the
@@ -1673,16 +1712,17 @@
             const root = document.documentElement;
             const NAMES = { pop: 'Pop', indie: 'Indie', roadie: 'Roadie', club: 'Club', punk: 'Punk', goth: 'Goth' };
             const toggle = document.querySelector('.theme-toggle');
+            const current = document.getElementById('theme-current');
             const panel = document.getElementById('theme-panel');
             const status = document.getElementById('theme-status');
-            const themeColor = document.querySelector('meta[name="theme-color"]');
             const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
             function sync() {
                 const t = RoadieTheme.get();
                 document.querySelectorAll('[data-set-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setTheme === t.theme)));
                 document.querySelectorAll('[data-set-appearance]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setAppearance === t.appearance)));
-                themeColor.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim());
+                // The toggle's name says what's on: "Theme, Goth, dark"
+                current.textContent = ', ' + NAMES[t.theme] + ', ' + t.resolved;
             }
 
             function choose(key, value) {
@@ -1723,50 +1763,88 @@
             sync();
         })();
 
-        // Check reduced motion preference
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        // Scroll reveal
-        const reveals = document.querySelectorAll('.reveal, .reveal-stagger');
-
-        if (prefersReducedMotion) {
-            // Immediately show all reveal elements
-            reveals.forEach(el => el.classList.add('visible'));
-        } else {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) entry.target.classList.add('visible');
+        // The phone download bar shows only while no other download button is on screen.
+        (function () {
+            const bar = document.querySelector('.mobile-cta-bar');
+            const hero = document.querySelector('.hero-cta');
+            const end = document.getElementById('app-store-link');
+            if (!bar || !hero || !end) return;
+            if (!('IntersectionObserver' in window)) { bar.classList.add('show'); return; }
+            let heroGone = false, endSeen = false;
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(e => {
+                    if (e.target === hero) heroGone = !e.isIntersecting && e.boundingClientRect.top < 0;
+                    if (e.target === end) endSeen = e.isIntersecting;
                 });
-            // Trigger on the element's top edge, not a share of its height:
-            // the stacked card grids on phones are taller than 0.15 x viewport allows.
-            }, { threshold: 0, rootMargin: '0px 0px -15% 0px' });
-            reveals.forEach(el => observer.observe(el));
-        }
+                bar.classList.toggle('show', heroGone && !endSeen);
+            });
+            io.observe(hero);
+            io.observe(end);
+        })();
 
-        // No tilt effect — removed to avoid affordance mismatch with cursor: default.
-        // Hover lift + glow are handled purely in CSS.
+        // The hero covers drift for five seconds, then stay put.
+        setTimeout(() => { const c = document.querySelector('.hero-covers'); if (c) c.classList.add('still'); }, 5000);
 
-        // Throttled mousemove handler placeholder (no mousemove handlers remain after tilt removal)
+        // The screens row is only a tab stop when it actually scrolls.
+        (function () {
+            const sc = document.querySelector('.screens-scroller');
+            if (!sc) return;
+            function check() {
+                if (sc.scrollWidth > sc.clientWidth + 1) sc.setAttribute('tabindex', '0');
+                else sc.removeAttribute('tabindex');
+            }
+            check();
+            window.addEventListener('resize', check);
+            sc.querySelectorAll('img').forEach(img => img.addEventListener('load', check));
+        })();
     </script>
 
     <script>
         // Album art: each visit picks random covers from a hand-picked list of
-        // indie, alternative and electronic albums (images/covers/picks.json). A cover only replaces the
-        // local fallback once it has loaded, so nothing ever shows blank.
+        // indie, alternative and electronic albums (images/covers/picks.json).
+        // Squares that share a data-k get the same album, as in the app: your
+        // Top 4 is the same on your card, your profile and the widget, and crates
+        // hold albums from Up Next. A pick that fails to load is swapped for the
+        // next unused one; with no picks at all the local covers show.
         (function () {
-            var squares = Array.prototype.slice.call(document.querySelectorAll('[style*="images/covers/"]'));
-            if (!squares.length || !window.fetch) return;
-            fetch('images/covers/picks.json').then(function (r) { return r.json(); }).then(function (chart) {
-                var albums = chart.albums.slice();
+            var els = Array.prototype.slice.call(document.querySelectorAll('.cv'));
+            if (!els.length) return;
+            function fallbackAll() { els.forEach(function (el) { if (!el.style.backgroundImage) el.classList.add('fb'); }); }
+            if (!window.RoadiePicks) { fallbackAll(); return; }
+            window.RoadiePicks.then(function (chart) {
+                var albums = chart.albums.slice(), next = 0, groups = [], byKey = {};
                 for (var i = albums.length - 1; i > 0; i--) {
                     var j = Math.floor(Math.random() * (i + 1)), t = albums[i]; albums[i] = albums[j]; albums[j] = t;
                 }
-                squares.forEach(function (el, n) {
-                    var album = albums[n % albums.length], img = new Image();
-                    img.onload = function () { el.style.backgroundImage = 'url("' + album.art + '")'; };
-                    img.src = album.art;
+                els.forEach(function (el) {
+                    var k = el.getAttribute('data-k');
+                    if (k && byKey[k]) { byKey[k].els.push(el); return; }
+                    var g = { key: k, els: [el] };
+                    groups.push(g);
+                    if (k) byKey[k] = g;
                 });
-            }).catch(function () {});
+                var dpr = window.devicePixelRatio || 1;
+                function size(g) {
+                    var w = 0;
+                    g.els.forEach(function (el) { w = Math.max(w, el.getBoundingClientRect().width); });
+                    return w * dpr > 200 ? 300 : 200;
+                }
+                function text(attr, key, value) {
+                    document.querySelectorAll('[' + attr + '="' + key + '"]').forEach(function (n) { n.textContent = value; });
+                }
+                function show(g) {
+                    var album = next < albums.length ? albums[next++] : null;
+                    if (!album) { g.els.forEach(function (el) { el.classList.add('fb'); }); return; }
+                    var s = size(g), url = album.art.replace(/\/\d+x\d+bb\.jpg$/, '/' + s + 'x' + s + 'bb.jpg'), img = new Image();
+                    img.onload = function () {
+                        g.els.forEach(function (el) { el.style.backgroundImage = 'url("' + url + '")'; });
+                        if (g.key) { text('data-title-for', g.key, album.title); text('data-artist-for', g.key, album.artist); }
+                    };
+                    img.onerror = function () { show(g); };
+                    img.src = url;
+                }
+                groups.forEach(show);
+            }).catch(fallbackAll);
         })();
     </script>
 </body>
