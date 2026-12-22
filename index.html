@@ -1750,13 +1750,13 @@
     </script>
 
     <script>
-        // Album art: each visit picks random covers from Apple Music's Top Albums
-        // chart (a copy in images/covers/chart.json). A cover only replaces the
+        // Album art: each visit picks random covers from a hand-picked list of
+        // indie, alternative and electronic albums (images/covers/picks.json). A cover only replaces the
         // local fallback once it has loaded, so nothing ever shows blank.
         (function () {
             var squares = Array.prototype.slice.call(document.querySelectorAll('[style*="images/covers/"]'));
             if (!squares.length || !window.fetch) return;
-            fetch('images/covers/chart.json').then(function (r) { return r.json(); }).then(function (chart) {
+            fetch('images/covers/picks.json').then(function (r) { return r.json(); }).then(function (chart) {
                 var albums = chart.albums.slice();
                 for (var i = albums.length - 1; i > 0; i--) {
                     var j = Math.floor(Math.random() * (i + 1)), t = albums[i]; albums[i] = albums[j]; albums[j] = t;

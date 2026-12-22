@@ -1,0 +1,505 @@
+{
+ "source": "Hand-picked indie, alternative and electronic albums; artwork from Apple Music",
+ "albums": [
+  {
+   "title": "Dragon New Warm Mountain I Believe In You",
+   "artist": "Big Thief",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/14/c8/ea/14c8ea65-2155-8d44-f0c5-6faa8f51f95d/191400040878.png/300x300bb.jpg"
+  },
+  {
+   "title": "Jubilee",
+   "artist": "Japanese Breakfast",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/93/8b/8b/938b8b5d-1022-414f-995e-a25608fc68c3/17251.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Blue Rev",
+   "artist": "Alvvays",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/f6/5f/f2/f65ff239-eddb-e806-89c5-f2b093c6287d/9332727122293_cover.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Lush",
+   "artist": "Snail Mail",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e3/f0/b8/e3f0b8b0-88c4-58df-a148-d4714d4fe7dc/744861117957.png/300x300bb.jpg"
+  },
+  {
+   "title": "Funeral",
+   "artist": "Arcade Fire",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2b/09/6e/2b096e8c-ae65-fc42-a4b1-19abb4100433/886446576442.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Modern Vampires of the City",
+   "artist": "Vampire Weekend",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b2/c7/94/b2c79469-1105-1a37-c092-5f889f6ed15a/634904055653.png/300x300bb.jpg"
+  },
+  {
+   "title": "Teen Dream",
+   "artist": "Beach House",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/6c/f3/73/6cf37305-454a-1fd8-d1cc-bada5cbf8ef8/9332727016370_cover.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "In Rainbows",
+   "artist": "Radiohead",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/dd/50/c7/dd50c790-99ac-d3d0-5ab8-e3891fb8fd52/634904032463.png/300x300bb.jpg"
+  },
+  {
+   "title": "Sometimes I Sit and Think, And Sometimes I Just Sit",
+   "artist": "Courtney Barnett",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music1/v4/b3/56/35/b35635ea-fed8-3d49-0499-03a8da6f6b62/cover.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "MY WOMAN",
+   "artist": "Angel Olsen",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/28/e9/d8/28e9d80b-a026-63aa-818d-f02afb2e5532/656605228464.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Fleet Foxes",
+   "artist": "Fleet Foxes",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/b5/13/5d/b5135d6b-97e1-19cb-4234-5f711b77972e/098787077766.png/300x300bb.jpg"
+  },
+  {
+   "title": "Salad Days",
+   "artist": "Mac DeMarco",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e0/04/eb/e004eb2b-754f-4a76-9ecc-87d4eea2a327/cover.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Ants From Up There",
+   "artist": "Black Country, New Road",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8f/6a/c6/8f6ac6c6-5bcd-fa25-94f2-fd9922725215/5054429151442.png/300x300bb.jpg"
+  },
+  {
+   "title": "Titanic Rising",
+   "artist": "Weyes Blood",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/54/f6/fc/54f6fc73-6a18-d97a-a634-a4630ec35593/WeyesBlood_TitanicRising_3600.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Desire, I Want to Turn Into You",
+   "artist": "Caroline Polachek",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/10/51/f2/1051f2cc-195f-ddb6-2d9e-26c74f0387fd/197187988518.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Oracular Spectacular",
+   "artist": "MGMT",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e5/06/cc/e506ccd5-56ec-3d4c-69f7-14900bea74f0/mzi.bbgsikee.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "xx",
+   "artist": "The xx",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/28/44/8e/28448e14-19be-438b-bc9b-8c1d3f68f578/609008295069.png/300x300bb.jpg"
+  },
+  {
+   "title": "Discovery",
+   "artist": "Daft Punk",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fd/4a/77/fd4a77db-0ebc-d043-41a2-f32fa1bb0fb4/dj.qrikkdwj.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "There Is Love in You",
+   "artist": "Four Tet",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/a3/f1/79/a3f17926-28ca-c3a2-6487-77595e677376/5034202025450_cover.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Untrue",
+   "artist": "Burial",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/9d/0f/1c/9d0f1c2b-2fae-d8ac-3920-ce9ec5bc85b5/7982.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Swim",
+   "artist": "Caribou",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/5e/8f/32/5e8f32df-c19f-262a-0d78-382b6c4334d0/4250506824938_cover.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Sound of Silver",
+   "artist": "LCD Soundsystem",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/fb/fe/a5/fbfea51a-0130-d557-c1f4-9e5e98b7bab8/094638511359.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Migration",
+   "artist": "Bonobo",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/be/f1/d0/bef1d063-ed73-bd7d-3899-2217762cdcda/5054429005721.png/300x300bb.jpg"
+  },
+  {
+   "title": "Selected Ambient Works 85-92",
+   "artist": "Aphex Twin",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/5f/b3/e0/5fb3e08d-c2cd-3da4-6ad7-c5dc61803683/cover.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Settle",
+   "artist": "Disclosure",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b3/f2/0d/b3f20d4a-4616-139a-08f6-2e02d4d0da7f/13UMGIM46983.rgb.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Justice",
+   "artist": "Justice",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/62/e4/01/62e40187-e672-17e5-f31f-9aee262703a3/mzi.bifzeufu.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Immunity",
+   "artist": "Jon Hopkins",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/78/c7/d5/78c7d516-d9a7-0cb9-1fee-0b53dfc74d96/887830017664.png/300x300bb.jpg"
+  },
+  {
+   "title": "Bicep",
+   "artist": "Bicep",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/79/cf/44/79cf445f-4b04-7a27-54a4-cdf57cf1d6ac/5054429119084.png/300x300bb.jpg"
+  },
+  {
+   "title": "II",
+   "artist": "Moderat",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/b2/26/51/b2265112-ebfd-a059-5e11-ad8e8be63a18/cover.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Since I Left You",
+   "artist": "The Avalanches",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/dc/38/47/dc3847df-0457-0c03-467c-cf4d1ac57896/19UMGIM71485.rgb.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Punisher",
+   "artist": "Phoebe Bridgers",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/39/91/4f/39914f60-e9aa-4ae9-3962-44b0a5e5d570/656605150062.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "the record",
+   "artist": "boygenius",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/ad/fc/81/adfc819e-00b2-3cb5-deb2-931a5b6da3fa/22UM1IM44998.rgb.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Be the Cowboy",
+   "artist": "Mitski",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/04/bc/5e/04bc5edd-006a-a5d9-0f63-effb5956e44b/656605145068.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Wet Leg",
+   "artist": "Wet Leg",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2c/e9/53/2ce95363-f652-e1aa-de07-d52df30314fa/887828049660.png/300x300bb.jpg"
+  },
+  {
+   "title": "Romance",
+   "artist": "Fontaines D.C.",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4d/3a/76/4d3a7621-8b56-56a3-829f-545dde0b2b6a/191404143674.png/300x300bb.jpg"
+  },
+  {
+   "title": "Rat Saw God",
+   "artist": "Wednesday",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/bc/75/67/bc7567af-115a-ca47-4937-ce1695f7e2e3/37105.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Clean",
+   "artist": "Soccer Mommy",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/b8/48/4e/b8484e90-f76f-4403-36d9-393bf210b386/767981165233.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Twin Fantasy",
+   "artist": "Car Seat Headrest",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/64/53/71/645371f6-e75a-f5b1-f0f8-0ce1b6ee08fe/744861109259.png/300x300bb.jpg"
+  },
+  {
+   "title": "Boxer",
+   "artist": "The National",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d2/1b/6e/d21b6ea8-3cb5-3d94-fd7d-3e5580d97489/607618025267.png/300x300bb.jpg"
+  },
+  {
+   "title": "For Emma, Forever Ago",
+   "artist": "Bon Iver",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/21/2f/ea/212fea18-5fdc-ba4d-5dd7-1b07aaa88b67/656605211565.tif/300x300bb.jpg"
+  },
+  {
+   "title": "Is This It",
+   "artist": "The Strokes",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cf/18/7b/cf187bcd-029d-5167-bab6-87219f32d95a/078636804521.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "The OOZ",
+   "artist": "King Krule",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/62/e2/ca/62e2ca0c-98c7-880e-7cfd-778e597f8c00/191404087251.png/300x300bb.jpg"
+  },
+  {
+   "title": "In Colour",
+   "artist": "Jamie xx",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/b9/dc/ce/b9dcce9c-8cf8-4105-0fab-fb048702bce2/cover.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "99.9%",
+   "artist": "KAYTRANADA",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/03/bc/17/03bc17d6-c072-b62e-f41f-0d1adc311338/634904076566.png/300x300bb.jpg"
+  },
+  {
+   "title": "BRAT",
+   "artist": "Charli xcx",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/88/4e/63/884e6321-ad41-aab1-f6f0-20efcafcfd55/075679666130.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Portishead",
+   "artist": "Portishead",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/20/d1/97/20d1978c-e152-61a0-77cf-119397215d51/06UMGIM15814.rgb.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Mudhoney",
+   "artist": "Mudhoney",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2003/m10/d20/h07/s05.pdbhdckw.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Pony",
+   "artist": "Orville Peck",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/4d/e3/65/4de365cf-cb2c-0357-990a-ed5a11b4ccb3/OrvillePeck_Pony_3600x3600_300.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Love What Survives",
+   "artist": "Mount Kimbie",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/8f/38/62/8f38629e-ff90-2316-349e-07c04288cec7/0801061028831.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Merriweather Post Pavilion",
+   "artist": "Animal Collective",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/64/79/67/64796709-9482-2221-b1b7-64cdbe1b99f2/dj.fuppzyzi.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Homogenic",
+   "artist": "Björk",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d9/29/4c/d9294c59-d35d-1b4f-c904-ff54f5a55b48/5016958995089.png/300x300bb.jpg"
+  },
+  {
+   "title": "Visions",
+   "artist": "Grimes",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/34/99/f5/3499f523-b859-cef0-024e-a6f4b0207632/652637320862.png/300x300bb.jpg"
+  },
+  {
+   "title": "OIL OF EVERY PEARL'S UN-INSIDES",
+   "artist": "SOPHIE",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/86/72/30/86723032-da83-af74-0888-7cb7588130d6/0044003196520_Cover.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Garden of Delete",
+   "artist": "Oneohtrix Point Never",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/9b/ec/3c/9bec3c65-ac42-5d3d-1690-76c107ae051f/WARP266_packshot_3000.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Arca",
+   "artist": "Arca",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/5f/be/33/5fbe33cc-f182-8909-1b0f-1c6b43abc77f/cover.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Music Has the Right to Children",
+   "artist": "Boards of Canada",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/b5/4c/c2/b54cc20d-03f5-f2c4-4a0d-9b51ad65af89/dj.txuslqgv.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Tender Buttons",
+   "artist": "Broadcast",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/51/f4/91/mzi.gcqyntqr.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Dots and Loops",
+   "artist": "Stereolab",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/62/7d/5f/627d5f5a-76b2-f500-6b52-60957d5e170c/5060384612195.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Heaven Or Las Vegas",
+   "artist": "Cocteau Twins",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/76/cd/61/76cd61e7-0714-dce5-c48e-0f05f8fcb84b/652637001280.png/300x300bb.jpg"
+  },
+  {
+   "title": "Souvlaki",
+   "artist": "Slowdive",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/c2/a0/a4/c2a0a495-ec33-27f1-c6db-0dff1c3ba15d/dj.pzrqoswp.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "loveless",
+   "artist": "my bloody valentine",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4c/e1/51/4ce15131-7ac5-daf5-bf62-0202f27d691d/887830015998.png/300x300bb.jpg"
+  },
+  {
+   "title": "Remain In Light",
+   "artist": "Talking Heads",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/87/5f/5b/mzi.zzquknhm.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Mezzanine",
+   "artist": "Massive Attack",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/0a/98/55/0a98555b-8d9d-3b46-660a-b91261557d17/00724384559953.rgb.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Ágætis Byrjun",
+   "artist": "Sigur Rós",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/f7/34/fd/f734fd6c-aeca-8052-825c-706d1c665a8b/190296941856.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "In the Aeroplane Over the Sea",
+   "artist": "Neutral Milk Hotel",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/12/e3/5c/12e35c39-de5c-b501-3ef0-00f19fb3d513/56627.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Person Pitch",
+   "artist": "Panda Bear",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/8c/68/18/8c6818e7-df33-f282-f7fd-b4f586ab1da1/194606000967.png/300x300bb.jpg"
+  },
+  {
+   "title": "Halcyon Digest",
+   "artist": "Deerhunter",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/c8/93/80/c8938060-b785-3f40-5cc5-6464265f10d6/652637303865.png/300x300bb.jpg"
+  },
+  {
+   "title": "Safe in the Hands of Love",
+   "artist": "Yves Tumor",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/5f/d9/6e/5fd96ec0-4bc7-6892-3801-82c7c848118d/0801061029333.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Inner Song",
+   "artist": "Kelly Lee Owens",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b4/6a/bc/b46abc53-1632-7310-78af-57d753afd06e/35595.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "PAINLESS",
+   "artist": "Nilüfer Yanya",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/88/ca/ef/88caefa1-4384-3843-4a29-4169faf61506/5400863070113_cover.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Bright Green Field",
+   "artist": "Squid",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f7/1f/cd/f71fcd9d-0705-687e-d31e-5580355c8ba8/0801061031435.png/300x300bb.jpg"
+  },
+  {
+   "title": "New Long Leg",
+   "artist": "Dry Cleaning",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/97/88/77/978877e3-628d-3b5a-4108-e8112e3df12e/191400025479.png/300x300bb.jpg"
+  },
+  {
+   "title": "False Lankum",
+   "artist": "Lankum",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/2a/e0/52/2ae0528d-6761-6aa4-99a9-b5a79802d58a/191402039276.png/300x300bb.jpg"
+  },
+  {
+   "title": "I Love You Jennifer B",
+   "artist": "Jockstrap",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/5e/a2/7f/5ea27f1e-b652-6da2-fbc2-9a004836db6f/191402032970.png/300x300bb.jpg"
+  },
+  {
+   "title": "Natural Brown Prom Queen",
+   "artist": "Sudan Archives",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/f6/7d/00/f67d00ce-6913-31b7-0246-25e96da106b2/1614.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Devotion",
+   "artist": "Tirzah",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/cc/f7/42/ccf742e6-d991-8f8d-7a70-8b5c1e53c1b6/887828039463.png/300x300bb.jpg"
+  },
+  {
+   "title": "On Your Own Love Again",
+   "artist": "Jessica Pratt",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/94/03/1a/94031af0-f128-9818-2966-c23bb8d93221/539774.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Reward",
+   "artist": "Cate Le Bon",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3d/0c/41/3d0c41e8-1f19-ce87-524a-0a2cbd9a79cf/184923125061_cover.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Designer",
+   "artist": "Aldous Harding",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c3/02/6c/c3026c53-598c-e31b-c452-419677a0e6d5/dj.bzknjjtt.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Have You in My Wilderness",
+   "artist": "Julia Holter",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/aa/ee/11/aaee1181-2bfa-31bf-44e9-c15f67df43ca/887828034192.png/300x300bb.jpg"
+  },
+  {
+   "title": "Fever Ray",
+   "artist": "Fever Ray",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/f2/aa/12/f2aa120c-70d1-be33-6737-c2d1658ccb49/602517966116.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Silent Shout",
+   "artist": "The Knife",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/dd/21/98/dd2198d3-7d38-f3ee-4801-efecfd25b024/5060236630209_1.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Drunk",
+   "artist": "Thundercat",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0a/e8/0c/0ae80cc1-e4c2-5e14-4dc2-3dfefb013896/5054429007756.png/300x300bb.jpg"
+  },
+  {
+   "title": "Con Todo El Mundo",
+   "artist": "Khruangbin",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/31/43/fb/3143fb40-ef2f-559a-6c13-720b4cd63dde/5060391091372.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Multi-Love",
+   "artist": "Unknown Mortal Orchestra",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/93/61/5d/93615d50-5623-7703-28fc-e4298e191cba/656605226262.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Mood Valiant",
+   "artist": "Hiatus Kaiyote",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/11/a3/70/11a37079-8d3b-a414-0319-9426b70bab2a/5054429148053.png/300x300bb.jpg"
+  },
+  {
+   "title": "Nonagon Infinity",
+   "artist": "King Gizzard & The Lizard Wizard",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/c4/b7/c2/c4b7c268-38db-d52a-f63f-953e6ea52826/9332727058639_cover.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "TILT",
+   "artist": "Confidence Man",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/bd/1f/10/bd1f1041-c8cd-78d6-efdf-ff34b70e7bfb/4423.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Day/Night",
+   "artist": "Parcels",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/34/f9/48/34f948ce-6b13-7df4-f662-e6bfce74f9dd/5060899077335_cover.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Two Star & The Dream Police",
+   "artist": "Mk.gee",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1a/78/c9/1a78c9fb-667e-9f77-61b6-35c2f7eabf81/193436368681_Cover.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Promises",
+   "artist": "Floating Points, Pharoah Sanders, London Symphony Orchestra & Sam Shepherd",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/45/6b/a7/456ba7ec-2dda-55fd-a55d-c7311ccf32b3/0680899009720.png/300x300bb.jpg"
+  },
+  {
+   "title": "With A Hammer",
+   "artist": "Yaeji",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/44/58/59/445859b2-dfac-c0fc-956a-e8467c814964/191404129173.png/300x300bb.jpg"
+  },
+  {
+   "title": "Heaven knows",
+   "artist": "PinkPantheress",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/05/59/17/0559179a-9f72-3384-2bc0-ebfee2c5c9e3/5054197835070.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Imaginal Disk",
+   "artist": "Magdalena Bay",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8f/e3/6c/8fe36c7a-d280-2d0e-8e67-4ee0fd4523cd/810090095448.png/300x300bb.jpg"
+  },
+  {
+   "title": "Freetown Sound",
+   "artist": "Blood Orange",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c7/d0/eb/c7d0eb2b-05ed-132d-5d47-e65ee3770485/887828036967.png/300x300bb.jpg"
+  },
+  {
+   "title": "A Seat at the Table",
+   "artist": "Solange",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/76/2b/c4/762bc430-fae3-3262-ef16-bd74bad9cdea/886446143170.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Blonde",
+   "artist": "Frank Ocean",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/bb/45/68/bb4568f3-68cd-619d-fbcb-4e179916545d/BlondCover-Final.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Untourable Album",
+   "artist": "Men I Trust",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/9a/9a/31/9a9a31b8-9667-188c-ff8f-d7b73f2aa9a9/artwork.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Jinx",
+   "artist": "Crumb",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/83/13/f1/8313f143-ba0e-ee4c-eb85-5c259b1ec5e3/656605343648.jpg/300x300bb.jpg"
+  },
+  {
+   "title": "Oshin",
+   "artist": "DIIV",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/46/1e/29/461e29e2-5f73-8524-396e-70e123fe4031/cover.jpg/300x300bb.jpg"
+  }
+ ]
+}
