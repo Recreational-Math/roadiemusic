@@ -518,7 +518,8 @@
         .mk-mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; border-radius: calc(8px * var(--rs)); overflow: hidden; }
         .mk-mosaic > i { display: block; aspect-ratio: 1; }
         .mk-mosaic > .mk-empty { background: var(--surface); }
-        .mk-crate b { display: block; margin-top: 6px; font: 600 13px/1.3 var(--display); font-stretch: var(--display-stretch); font-variant-caps: var(--display-caps); color: var(--text); }
+        /* Crate names are body text in every theme, as in the app (13 pt semibold, up to two lines). */
+        .mk-crate b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 6px; font: 600 13px/1.3 var(--font); color: var(--text); }
         .mk-crate small { display: block; font-size: 11px; color: var(--dim); }
 
         /* Top 4 */
@@ -564,13 +565,24 @@
         .wg-cap { position: relative; margin-top: auto; color: #fff; min-width: 0; }
         .wg b, .wg-cap b { display: block; font: 600 12px/1.25 var(--font); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .wg-cap span { display: block; font-size: 10px; opacity: 0.85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .wg-thumb { width: 42%; aspect-ratio: 1; border-radius: 6px; }
-        .wg-txt { margin-top: auto; min-width: 0; }
         .wg-dim { display: block; font-size: 10px; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .wg-mosaic { flex-shrink: 0; height: 100%; aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border-radius: 6px; overflow: hidden; }
-        .wg-side { flex: 1; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
-        .wg-side .mk-wm { margin-top: auto; align-self: flex-start; }
-        .wg-side b { margin-top: auto; }
+        /* Top 4, small: the 2 x 2 grid with the wordmark over its corner */
+        .wg-top4 .wg-mosaic { width: 100%; height: auto; }
+        .wg-top4 .mk-wm { top: 16px; right: 16px; opacity: 0.7; }
+        /* What a friend last played, medium: cover, then name, when, album */
+        /* As tall as the widget's content box: (width + padding) / 2.1 - padding.
+           A percentage height would resolve against the border box in WebKit. */
+        .wg-art { flex-shrink: 0; width: calc((100% + 20px) / 2.1 - 20px); aspect-ratio: 1; border-radius: 6px; }
+        .wg-friend { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-top: 2px; }
+        .wg .wg-name, .wg .wg-title { font: 600 13px/1.2 var(--display); font-stretch: var(--display-stretch); font-variant-caps: var(--display-caps); color: var(--text); }
+        .wg .wg-title { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin-top: 3px; }
+        .wg-by { display: block; font-size: 11px; color: var(--secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .wg-friend .mk-wm { margin-top: auto; align-self: flex-start; }
+        /* The app's relative time ("1 hr, 30 min.") where the widget is wide enough for it on one line */
+        .wg-m { container-type: inline-size; }
+        .wg-long { display: none; }
+        @container (min-width: 275px) { .wg-long { display: inline; } .wg-short { display: none; } }
 
         /* Paste a list sheet */
         .mk-sheetbar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; margin-bottom: 12px; }
@@ -616,13 +628,13 @@
             font-size: clamp(6px, 2.75cqw, 9px);
             line-height: 1.3;
         }
-        .mk-ipad { aspect-ratio: 4 / 3; display: grid; grid-template-columns: 31% 1fr; }
-        .mk-side { background: var(--surface); padding: 5% 4%; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+        .mk-ipad { aspect-ratio: 4 / 3; display: grid; grid-template-columns: 36% 1fr; }
+        .mk-side { background: var(--surface); padding: 5% 4%; display: flex; flex-direction: column; gap: 1px; min-width: 0; font-size: 0.9em; }
         .mk-side-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
         .mk-side-top span { padding: 1px 6px; border-radius: 100px; background: var(--surface-raised); }
         .mk-side-top i { width: 1.6em; height: 1.2em; border: 1px solid var(--dim); border-radius: 3px; }
         .mk-side ul { list-style: none; }
-        .mk-side li { padding: 2px 5px; border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .mk-side li { padding: 2px 4px; border-radius: 5px; white-space: nowrap; overflow: hidden; }
         .mk-side li.on { background: var(--surface-raised); color: var(--ink); font-weight: 600; }
         .mk-side li.ink { color: var(--ink); }
         .mk-side .cap { color: var(--dim); padding: 6px 5px 1px; }
@@ -632,9 +644,10 @@
         .mk-main .mk-ic, .mk-duo .mk-ic { width: 1.3em; height: 1.3em; }
         .mk-grid6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; }
         .mk-grid6 .cv, .mk-grid2 .cv { aspect-ratio: 1; }
-        .mk-ipad .mk-crates { grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 5px 5% 0; }
-        .mk-ipad .mk-crate b, .mk-duo .mk-crate b { font-size: 1em; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .mk-ipad .mk-crate small, .mk-duo .mk-crate small { font-size: 0.85em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        /* Sketch crates: names wrap to a second line rather than truncate. */
+        .mk-ipad .mk-crates { grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 5px 5% 0; }
+        .mk-ipad .mk-crate b, .mk-duo .mk-crate b { font-size: 1em; line-height: 1.2; margin-top: 2px; overflow-wrap: normal; }
+        .mk-ipad .mk-crate small, .mk-duo .mk-crate small { font-size: 0.85em; white-space: nowrap; }
         .mk-ipad .mk-mosaic, .mk-duo .mk-mosaic { border-radius: calc(4px * var(--rs)); }
 
         .mk-duo { aspect-ratio: 1.42; display: grid; grid-template-columns: 1fr 1fr; position: relative; }
@@ -666,7 +679,7 @@
             margin: 0 auto;
             line-height: 1.4;
         }
-        .tagline .line { display: block; }
+        .tagline .line { display: block; text-wrap: balance; }
         .tagline strong { color: var(--text); }
         .tagline .y { color: var(--ink); }
 
@@ -1173,11 +1186,23 @@
             .shot img { width: 100%; max-width: 240px; margin: 0 auto; }
         }
 
-        /* Two narrow columns on small tablets */
+        /* Two narrow columns on small tablets. The iPad card and the
+           accessibility card take the full row here: squeezed into a half
+           column the devices stack and leave their row partner half empty. */
         @media (min-width: 701px) and (max-width: 960px) {
             .themes { grid-template-columns: 1fr 1fr; }
             .icons { grid-template-columns: repeat(4, 1fr); gap: 14px; }
-            .mk-devices { flex-direction: column; align-items: stretch; gap: 18px; }
+            .feature-card.span-md { grid-column: 1 / -1; }
+            .feature-card.split-md {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                grid-template-rows: auto auto auto 1fr;
+                column-gap: 32px;
+            }
+            .feature-card.split-md > * { grid-column: 1; }
+            .feature-card.split-md > .phone-mini { grid-column: 2; grid-row: 1 / -1; margin: 0; align-self: center; }
+            .feature-card.split-md > :has(+ .phone-mini) { margin-bottom: 0; }
         }
 
         @media (max-width: 600px) {
@@ -1327,7 +1352,7 @@
 
     <!-- TAGLINE -->
     <section class="tagline-band reveal" aria-label="About Roadie">
-        <p class="tagline"><span class="line"><strong>Social music.</strong></span><span class="line">Track what you listen to.</span><span class="line">Curate what matters.</span><span class="line">Show the world <span class="y">your sound.</span></span></p>
+        <p class="tagline"><span class="line"><strong>Social&nbsp;music.</strong></span><span class="line">Track what you listen&nbsp;to.</span><span class="line">Curate what&nbsp;matters.</span><span class="line">Show the world <span class="y">your&nbsp;sound.</span></span></p>
     </section>
 
     <!-- FEATURES -->
@@ -1462,7 +1487,7 @@
             </div>
 
             <!-- IPAD + DUO -->
-            <div class="feature-card">
+            <div class="feature-card span-md">
                 <div class="feature-icon">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18h2"/></svg>
                 </div>
@@ -1513,7 +1538,7 @@
             </div>
 
             <!-- ACCESSIBILITY -->
-            <div class="feature-card">
+            <div class="feature-card split-md">
                 <div class="feature-icon">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
                 </div>
@@ -1592,14 +1617,19 @@
                             <svg class="mk-wm" viewBox="0 0 299 78"><use href="#wm"/></svg>
                             <div class="wg-cap"><b data-title-for="w1">Currents</b><span data-artist-for="w1">Tame Impala</span></div>
                         </div>
-                        <div class="wg wg-s">
-                            <i class="wg-thumb cv" data-k="l1" style="--cover: url(images/covers/merriweather.jpg)"></i>
+                        <div class="wg wg-s wg-top4">
+                            <div class="wg-mosaic"><i class="cv" data-k="t1" style="--cover: url(images/covers/am.jpg)"></i><i class="cv" data-k="t2" style="--cover: url(images/covers/ok-computer.jpg)"></i><i class="cv" data-k="t3" style="--cover: url(images/covers/funeral.jpg)"></i><i class="cv" data-k="t4" style="--cover: url(images/covers/melodrama.jpg)"></i></div>
                             <svg class="mk-wm" viewBox="0 0 299 78"><use href="#wm"/></svg>
-                            <div class="wg-txt"><span class="wg-dim">Sam Rivera</span><b data-title-for="l1">Merriweather Post Pavilion</b><span class="wg-dim" data-artist-for="l1">Animal Collective</span></div>
                         </div>
                         <div class="wg wg-m">
-                            <div class="wg-mosaic"><i class="cv" data-k="t1" style="--cover: url(images/covers/am.jpg)"></i><i class="cv" data-k="t2" style="--cover: url(images/covers/ok-computer.jpg)"></i><i class="cv" data-k="t3" style="--cover: url(images/covers/funeral.jpg)"></i><i class="cv" data-k="t4" style="--cover: url(images/covers/melodrama.jpg)"></i></div>
-                            <div class="wg-side"><b>Terry</b><span class="wg-dim">Top 4</span><svg class="mk-wm" viewBox="0 0 299 78"><use href="#wm"/></svg></div>
+                            <i class="wg-art cv" data-k="l1" style="--cover: url(images/covers/merriweather.jpg)"></i>
+                            <div class="wg-friend">
+                                <b class="wg-name">Sam Rivera</b>
+                                <span class="wg-dim">Last played <span class="wg-long">1&nbsp;hr, 30&nbsp;min.</span><span class="wg-short">1&nbsp;hr</span> ago</span>
+                                <b class="wg-title" data-title-for="l1">Merriweather Post Pavilion</b>
+                                <span class="wg-by" data-artist-for="l1">Animal Collective</span>
+                                <svg class="mk-wm" viewBox="0 0 299 78"><use href="#wm"/></svg>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1696,6 +1726,31 @@
             // the stacked card grids on phones are taller than 0.15 x viewport allows.
             }, { threshold: 0, rootMargin: '0px 0px -15% 0px' });
             reveals.forEach(function (el) { observer.observe(el); });
+
+            // Failsafe: some renderers (offscreen snapshots, crawlers, background
+            // tabs) never deliver observer callbacks or never run the frames a CSS
+            // transition needs, which would leave sections invisible. If either is
+            // missing ~1.5 s after start or at 'load' + 1.5 s, drop the .io class:
+            // everything shows at once, with no transition to wait on.
+            var observed = false, painted = false, done = false;
+            var probe = new IntersectionObserver(function () { observed = true; probe.disconnect(); });
+            probe.observe(document.body);
+            if (window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(function () { painted = true; }); });
+            function check() {
+                if (done || (observed && painted)) return;
+                done = true;
+                observer.disconnect();
+                reveals.forEach(function (el) { el.classList.add('visible'); });
+                document.documentElement.classList.remove('io');
+                // Rebuild the revealed boxes so no half-run, frozen fade is left
+                // composited on screen.
+                reveals.forEach(function (el) { el.style.display = 'none'; });
+                void document.body.offsetHeight;
+                reveals.forEach(function (el) { el.style.display = ''; });
+            }
+            setTimeout(check, 1500);
+            window.addEventListener('load', function () { setTimeout(check, 1500); });
+            window.addEventListener('beforeprint', function () { painted = false; check(); });
         })();
     </script>
 
