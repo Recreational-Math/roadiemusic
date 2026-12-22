@@ -1147,6 +1147,14 @@
         }
 
         .mobile-cta-bar .btn { width: 100%; justify-content: center; }
+        /* Apple's official App Store badge (images/badges, from Apple's marketing tools):
+           black on light appearances, white on dark; never recoloured. */
+        .store-badge { display: inline-flex; align-items: center; justify-content: center; line-height: 0; border-radius: 10px; }
+        .store-badge img { display: block; }
+        .store-badge .b-white, :root[data-appearance="dark"] .store-badge .b-black { display: none; }
+        :root[data-appearance="dark"] .store-badge .b-white { display: block; }
+        .store-badge:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+        .mobile-cta-bar .store-badge { width: 100%; }
 
         /* REDUCED MOTION */
         @media (prefers-reduced-motion: reduce) {
@@ -1290,7 +1298,7 @@
                 <h1>Track it.<br>Crate it.<br><span class="yellow">Share it.</span></h1>
                 <p class="hero-sub">Social music for album people. Show your crew your Top&nbsp;4, see what they&rsquo;re spinning, and line up what&rsquo;s&nbsp;next.</p>
                 <div class="hero-cta">
-                    <a href="#download" class="btn btn-lg" data-app-store>Download on the App Store</a>
+                    <a href="#download" class="store-badge" data-app-store aria-label="Download Roadie on the App Store"><img class="b-black" src="images/badges/app-store-black.svg" alt="" width="162" height="54"><img class="b-white" src="images/badges/app-store-white.svg" alt="" width="162" height="54"></a>
                     <a href="#new" class="btn btn-lg btn-ghost">What&rsquo;s new</a>
                 </div>
             </div>
@@ -1686,7 +1694,7 @@
             </div>
             <h2>Get Roadie</h2>
             <p>Free on the App Store. Your Top&nbsp;4 is&nbsp;waiting.</p>
-            <a href="https://apps.apple.com/au/app/roadie-music/id6759518803" class="btn btn-lg" id="app-store-link">Download on the App Store</a>
+            <a href="https://apps.apple.com/au/app/roadie-music/id6759518803" class="store-badge" id="app-store-link" aria-label="Download Roadie on the App Store"><img class="b-black" src="images/badges/app-store-black.svg" alt="" width="179" height="60"><img class="b-white" src="images/badges/app-store-white.svg" alt="" width="179" height="60"></a>
             <div class="platforms">iPhone and iPad &middot; iOS 18 or later &middot; Free</div>
         </div>
     </section>
@@ -1695,7 +1703,7 @@
 
     <!-- MOBILE STICKY CTA -->
     <div class="mobile-cta-bar">
-        <a href="#download" class="btn btn-lg" data-app-store>Download on the App Store</a>
+        <a href="#download" class="store-badge" data-app-store aria-label="Download Roadie on the App Store"><img class="b-black" src="images/badges/app-store-black.svg" alt="" width="144" height="48"><img class="b-white" src="images/badges/app-store-white.svg" alt="" width="144" height="48"></a>
     </div>
 
     <!-- FOOTER -->
