@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Roadie is social music for people who care about albums: set your Top 4, line up what to play next, and see what your crew is listening to. Now on iPhone and iPad. Free, no account, no algorithm.">
+    <meta name="description" content="Roadie is social music for people who care about albums: set your Top 4, line up what to play next, and see what your crew is listening to. Now on iPhone and iPad. Free, no account, no algorithm. Designed for Apple Music.">
     <title>Roadie — Your albums. Your crew. Your taste.</title>
     <link rel="canonical" href="https://roadiemusic.com.au/">
     <meta name="theme-color" content="#000000">
@@ -1153,6 +1153,17 @@
             border: 1px solid var(--line); box-shadow: 0 18px 40px rgb(0 0 0 / .22); background: var(--surface); }
         .dev-shot figcaption { margin-top: 8px; font-size: 12px; color: var(--dim); text-align: center; }
         .mobile-cta-bar .btn { width: 100%; justify-content: center; }
+        .hero-note { margin-top: 22px; font-size: 15px; }
+        .hero-note a { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 10px; border-radius: 999px;
+            color: var(--text); text-decoration: none; background: var(--surface); border: 1px solid var(--line); }
+        .hero-note a:hover { border-color: var(--line-strong); }
+        .hero-note a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+        .hero-note svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .hero-note strong { font-weight: 700; display: block; line-height: 1.25; }
+        .hero-note .hn-text { display: flex; flex-direction: column; text-align: left; }
+        .hero-note small { font-size: 12px; color: var(--dim); line-height: 1.3; }
+        .hero-note a { padding: 9px 18px 9px 12px; border-radius: 16px; }
+        footer .legal { margin-top: 6px; font-size: 11px; color: var(--dim); }
         /* Apple's official App Store badge (images/badges, from Apple's marketing tools):
            black on light appearances, white on dark; never recoloured. */
         .store-badge { display: inline-flex; align-items: center; justify-content: center; line-height: 0; border-radius: 10px; }
@@ -1307,6 +1318,7 @@
                     <a href="#download" class="store-badge" data-app-store aria-label="Download Roadie on the App Store"><img class="b-black" src="images/badges/app-store-black.svg" alt="" width="162" height="54"><img class="b-white" src="images/badges/app-store-white.svg" alt="" width="162" height="54"></a>
                     <a href="#new" class="btn btn-lg btn-ghost">What&rsquo;s new</a>
                 </div>
+                <p class="hero-note"><a href="#apple-music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span class="hn-text"><strong>Designed for Apple&nbsp;Music</strong><small>More services coming</small></span></a></p>
             </div>
             <figure class="hero-shot">
                 <div class="hero-covers" aria-hidden="true">
@@ -1370,6 +1382,30 @@
     </section>
 
     <!-- FEATURES -->
+    <!-- APPLE MUSIC -->
+    <section class="features" id="apple-music" aria-label="Designed for Apple Music">
+        <div class="features-header reveal">
+            <h2>Designed for<br>Apple&nbsp;Music</h2>
+            <p>Your albums, straight from the catalogue you already listen to.</p>
+        </div>
+        <div class="features-grid reveal-stagger">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                </div>
+                <h3>Built on Apple&nbsp;Music</h3>
+                <p>Search the Apple Music catalogue, paste Apple Music links or scan a cover to add an album. With an Apple Music subscription, whole albums play right in Roadie, with AirPlay and your Lock Screen controls.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </div>
+                <h3>More services coming</h3>
+                <p>Apple Music is first. Support for more streaming services is on the way, so your crew can share their taste wherever they&nbsp;listen.</p>
+            </div>
+        </div>
+    </section>
+
     <section class="features" id="features" aria-label="Features">
         <div class="features-header reveal">
             <h2>Everything you need to<br>live with music</h2>
@@ -1672,7 +1708,7 @@
             <h2>Get Roadie</h2>
             <p>Free on the App Store. Your Top&nbsp;4 is&nbsp;waiting.</p>
             <a href="https://apps.apple.com/au/app/roadie-music/id6759518803" class="store-badge" id="app-store-link" aria-label="Download Roadie on the App Store"><img class="b-black" src="images/badges/app-store-black.svg" alt="" width="179" height="60"><img class="b-white" src="images/badges/app-store-white.svg" alt="" width="179" height="60"></a>
-            <div class="platforms">iPhone and iPad &middot; iOS 18 or later &middot; Free</div>
+            <div class="platforms">iPhone and iPad &middot; iOS 18 or later &middot; Apple Music &middot; Free</div>
         </div>
     </section>
 
@@ -1693,6 +1729,7 @@
             </ul>
         </nav>
         <p>&copy; 2026 Recreational Math. Made for music lovers.</p>
+        <p class="legal">Apple Music is a trademark of Apple Inc., registered in the U.S. and other countries.</p>
     </footer>
 
     <script>
