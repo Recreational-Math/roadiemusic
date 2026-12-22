@@ -1,20 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>You're invited to Roadie</title>
+<!-- GitHub Pages serves this page for /crew/<id> invite links, and link
+     previews read this static title without running JS, so it stays an
+     invitation. The script below retitles ordinary missing pages. -->
+<title>You&rsquo;re invited to Roadie</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Social music: share your Top 4 and see what your crew is playing.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Roadie">
+<meta property="og:title" content="Roadie">
+<meta property="og:description" content="Social music: share your Top 4 and see what your crew is playing.">
+<meta property="og:image" content="https://roadiemusic.com.au/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6759518803">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
   :root { --yellow: #FFD60A; }
   * { box-sizing: border-box; margin: 0; }
   body {
     background: #000; color: #fff; min-height: 100svh;
     display: grid; place-items: center; text-align: center;
-    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
     padding: 24px;
   }
-  .wordmark { font: 700 48px/1 "Iowan Old Style", Palatino, Georgia, serif; color: var(--yellow); }
-  h1 { font-size: 20px; margin-top: 18px; }
+  .wordmark { display: block; height: 44px; width: auto; margin: 0 auto; color: var(--yellow); }
+  h1 { font-size: 20px; margin-top: 22px; }
   p  { color: rgba(235,235,245,0.6); max-width: 40ch; margin: 10px auto 0; }
   a.badge:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
   a.badge {
@@ -26,7 +42,14 @@
 </head>
 <body>
 <main>
-  <div class="wordmark">roadie</div>
+  <svg class="wordmark" viewBox="0 0 299 78" role="img" aria-label="Roadie">
+    <path d="M264.802 58.5183C266.202 64.8202 271.204 69.2216 277.706 69.2216C283.107 69.2216 287.209 66.8208 291.21 63.2197C292.61 62.0193 293.31 61.019 295.311 61.019C296.712 61.019 298.212 62.2194 298.212 63.7199C298.212 67.321 292.81 71.5223 290.109 73.0227C284.908 76.1237 279.706 77.224 273.504 77.224C259.9 77.224 246.596 68.3213 246.596 53.6167C246.596 36.8116 261.101 26.8085 276.705 26.8085C285.608 26.8085 297.212 30.9097 297.212 41.413C297.212 48.8153 290.109 55.9175 264.802 58.5183ZM263.901 51.8162C270.503 51.316 281.607 48.6152 281.607 40.3126C281.607 36.5115 279.606 33.8106 275.605 33.8106C267.202 33.8106 263.401 44.814 263.901 51.8162Z" fill="currentColor"/>
+    <path d="M230.811 21.1063C226.409 21.1063 221.308 18.5055 221.308 13.604C221.308 8.30237 226.209 5.20142 231.011 5.20142C235.912 5.20142 240.814 7.80222 240.814 13.2039C240.814 18.4055 235.312 21.1063 230.811 21.1063ZM224.309 62.219V47.4144C224.309 38.5117 223.909 37.9115 221.108 36.311C219.907 35.6108 218.607 35.1107 218.607 33.5102C218.607 31.7096 219.907 30.9094 223.408 29.909C227.71 28.7087 233.411 26.8081 236.512 26.8081C240.514 26.8081 240.614 32.5098 240.614 36.6111V62.219C240.614 67.1205 240.614 68.3209 242.114 69.4212C243.715 70.1215 244.615 70.8217 244.615 72.5222C244.615 75.6232 242.114 75.7232 239.913 75.7232H225.009C222.808 75.7232 220.307 75.6232 220.307 72.5222C220.307 70.8217 221.208 70.1215 222.808 69.4212C224.309 68.3209 224.309 67.1205 224.309 62.219Z" fill="currentColor"/>
+    <path d="M195.588 30.1093V20.6064C195.588 11.7036 195.188 11.1034 192.387 9.50293C191.187 8.80272 189.886 8.30256 189.886 6.70207C189.886 4.90152 191.187 4.10127 194.688 3.10096C198.989 1.90059 204.691 0 207.792 0C211.793 0 211.893 5.70176 211.893 9.80303V62.0191C211.893 67.1207 212.293 68.3211 214.594 69.4214C215.994 70.1217 217.095 70.8219 217.095 72.5224C217.095 75.6234 213.994 75.7234 211.693 75.7234H201.49C196.288 75.7234 196.288 74.0229 196.288 69.5215C192.887 75.2232 187.686 77.2238 181.584 77.2238C167.98 77.2238 158.377 66.3205 158.377 52.8163C158.377 38.1118 169.18 26.8083 183.885 26.8083C188.386 26.8083 191.687 27.9086 195.588 30.1093ZM195.588 57.9179V44.5137C195.588 41.8129 195.388 39.3121 193.487 37.1115C191.887 35.2109 189.386 34.1105 186.885 34.1105C177.983 34.1105 175.682 45.0139 175.682 52.1161C175.682 59.0182 177.583 69.2214 186.385 69.2214C189.486 69.2214 192.387 67.6209 194.088 65.0201C195.488 62.7194 195.588 60.5187 195.588 57.9179Z" fill="currentColor"/>
+    <path d="M152.067 46.2145V62.0193C152.067 66.7208 152.167 68.1212 153.967 69.0215C156.168 70.1218 157.268 70.8221 157.268 72.5226C157.268 75.7236 154.267 75.7236 151.867 75.7236H141.463C136.462 75.7236 136.462 74.0231 136.462 69.5217C133.061 75.1234 127.059 77.224 120.957 77.224C111.554 77.224 102.952 72.0224 102.952 61.7193C102.952 47.5149 120.957 44.0138 131.961 44.0138H135.362C135.362 38.0119 132.461 33.5105 126.059 33.5105C119.957 33.5105 119.057 39.9125 112.755 39.9125C109.854 39.9125 106.553 38.6121 106.553 35.111C106.553 28.1089 122.358 26.8085 127.259 26.8085C144.664 26.8085 152.067 34.5108 152.067 46.2145ZM135.862 50.3157H134.061C126.959 50.3157 119.757 53.8168 119.757 61.8193C119.757 65.6205 121.957 69.0215 126.059 69.0215C129.36 69.0215 131.961 66.9209 133.761 64.22C135.862 60.819 135.862 60.7189 135.862 50.3157Z" fill="currentColor"/>
+    <path d="M71.3301 77.224C54.825 77.224 43.0214 67.1209 43.0214 52.2163C43.0214 39.9125 53.4246 26.8085 72.2304 26.8085C86.3347 26.8085 99.9389 36.7115 99.9389 51.7162C99.9389 67.421 85.8346 77.224 71.3301 77.224ZM71.4301 70.2219C81.4332 70.2219 82.7336 58.8184 82.7336 51.0159C82.7336 43.8137 80.5329 33.9107 71.6302 33.9107C62.5274 33.9107 60.2267 44.1138 60.2267 51.5161C60.2267 59.0184 61.8272 70.2219 71.4301 70.2219Z" fill="currentColor"/>
+    <path d="M6.90216 62.2194V43.9138C6.90216 41.513 5.90182 39.0122 2.70083 37.5118C1.20037 36.8116 0 36.0113 0 34.2108C0 31.71 3.00095 30.5096 4.90154 29.7094C7.00219 28.9091 13.2041 26.8085 15.4048 26.8085C18.5057 26.8085 20.5063 29.9094 21.1065 37.2117C23.5073 32.3102 28.4088 26.8085 34.2106 26.8085C38.5119 26.8085 41.7129 29.9094 41.7129 34.2108C41.7129 37.3117 39.9124 41.1129 36.4113 41.1129C33.8105 41.1129 31.8098 39.8125 29.7092 39.8125C27.6085 39.8125 23.2072 42.2132 23.2072 54.317V62.2194C23.2072 67.521 23.2072 68.1212 25.908 69.5217C27.2084 70.2219 28.3087 70.9221 28.3087 72.5226C28.3087 75.7236 25.3078 75.7236 22.9071 75.7236H7.20223C4.80149 75.7236 1.80057 75.7236 1.80057 72.5226C1.80057 70.9221 2.90093 70.2219 4.20133 69.5217C6.50204 68.3213 6.90216 67.9212 6.90216 62.2194Z" fill="currentColor"/>
+  </svg>
   <h1 id="headline">This page wandered off</h1>
   <p id="sub">Head back to the start.</p>
   <a class="badge" id="badge" href="/">roadiemusic.com.au</a>
@@ -39,24 +62,29 @@
     badge.textContent = "Download on the App Store";
   }
 
-  // Crew invite links (/crew/<id>) open the app or App Clip on iPhone.
+  // Crew invite links (/crew/<id>) open the app or App Clip on iPhone and iPad.
   // Anyone else lands here — turn the 404 into an invitation.
   if (location.pathname.startsWith("/crew/")) {
     document.getElementById("headline").textContent = "Someone wants you on their Road Crew";
     document.getElementById("sub").textContent =
-      "Open this link on an iPhone to see their Top 4 and join them on Roadie.";
-    document.title = "You're invited to Roadie";
+      "Open this link on your iPhone or iPad to see their Top 4 and join them on Roadie.";
+    document.title = "You\u2019re invited to Roadie";
     showAppStoreBadge();
   }
 
   // Album import links (/add…) open the app on iPhone or iPad, which imports
   // the albums. Anyone without Roadie lands here.
-  if (location.pathname.startsWith("/add")) {
+  else if (location.pathname.startsWith("/add")) {
     document.getElementById("headline").textContent = "Albums to add to Roadie";
     document.getElementById("sub").textContent =
       "Open this link on an iPhone or iPad with Roadie installed to import these albums.";
     document.title = "Albums to add to Roadie";
     showAppStoreBadge();
+  }
+
+  // Anything else really is missing.
+  else {
+    document.title = "Page not found \u00b7 Roadie";
   }
 </script>
 </body>
