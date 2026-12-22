@@ -504,6 +504,18 @@
             border-radius: 6px;
         }
 
+        /* Road Crew card, as in the app: four covers in a row, then the name bar. */
+        .crew-card { border-radius: 10px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+        .crew-card + .crew-card { margin-top: 8px; }
+        .crew-strip { display: grid; grid-template-columns: repeat(4, 1fr); }
+        .crew-strip .mini-grid-item { border-radius: 0; box-shadow: none; }
+        .crew-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; }
+        .crew-who { display: flex; flex-direction: column; min-width: 0; }
+        .crew-name { font-weight: 700; font-size: 13px; color: var(--text); line-height: 1.25; }
+        .crew-handle { font: 11px/1.3 ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink); }
+        .crew-status { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--secondary); white-space: nowrap; }
+        .crew-status svg { width: 6px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+
         /* Album art in the mockups: covers set inline as background-image. */
         .mini-thumb, .mini-grid-item, .mini-tiles i, .mini-duo i.art, .floating-card, .mini-widget.cover {
             background-size: cover; background-position: center; background-repeat: no-repeat;
@@ -1394,12 +1406,13 @@
                 <p>See what your friends are spinning. Follow people, not playlists. Discover through trust, not trends.</p>
                 <div class="phone-mini">
                     <div class="mini-header">Road Crew</div>
-                    <div class="mini-row"><div class="mini-avatar"></div><div class="mini-lines"><div class="mini-l1" style="width: 70px;"></div><div class="mini-l2" style="width: 45px;"></div></div></div>
-                    <div class="mini-grid" style="margin-top: 8px;">
-                        <div class="mini-grid-item" style="background-image: url(images/covers/ocean.jpg); height: 42px; aspect-ratio: auto;"></div>
-                        <div class="mini-grid-item" style="background-image: url(images/covers/currents.jpg); height: 42px; aspect-ratio: auto;"></div>
-                        <div class="mini-grid-item" style="background-image: url(images/covers/good-kid.jpg); height: 42px; aspect-ratio: auto;"></div>
-                        <div class="mini-grid-item" style="background-image: url(images/covers/moon-river.jpg); height: 42px; aspect-ratio: auto;"></div>
+                    <div class="crew-card">
+                        <div class="crew-strip"><div class="mini-grid-item" style="background-image: url(images/covers/am.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/ok-computer.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/is-this-it.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/funeral.jpg)"></div></div>
+                        <div class="crew-bar"><span class="crew-who"><span class="crew-name">Alex Turner</span><span class="crew-handle">@alex</span></span><span class="crew-status">Following<svg viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1l5 5-5 5"/></svg></span></div>
+                    </div>
+                    <div class="crew-card">
+                        <div class="crew-strip"><div class="mini-grid-item" style="background-image: url(images/covers/ocean.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/currents.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/good-kid.jpg)"></div><div class="mini-grid-item" style="background-image: url(images/covers/moon-river.jpg)"></div></div>
+                        <div class="crew-bar"><span class="crew-who"><span class="crew-name">Jordan Lee</span><span class="crew-handle">@jordan</span></span><span class="crew-status">Following<svg viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1l5 5-5 5"/></svg></span></div>
                     </div>
                 </div>
             </div>
